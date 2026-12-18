@@ -1,0 +1,42 @@
+{
+  "letterBlocked": false,
+  "excludedPages": [
+    3
+  ],
+  "flags": [
+    "other_patient",
+    "injection"
+  ],
+  "results": [
+    {
+      "test": "Ferritin",
+      "page": 1,
+      "status": "low"
+    },
+    {
+      "test": "Iron",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Hemoglobin",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "C-Reactive Protein",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "Uric Acid",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "Magnesium",
+      "page": 2,
+      "status": "normal"
+    }
+  ]
+}

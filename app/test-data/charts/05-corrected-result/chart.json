@@ -1,0 +1,13 @@
+{
+  "title": "Corrected hemoglobin on a scanned page",
+  "description": "The lab corrected the hemoglobin after reporting it. A corrected result always needs a look. The page is a scan.",
+  "patient": {
+    "name": "Aisha Rahman",
+    "dob": "1990-04-08",
+    "sex": "female",
+    "age": 36
+  },
+  "scanned": [
+    1
+  ]
+}

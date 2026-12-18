@@ -1,0 +1,50 @@
+{
+  "letterBlocked": false,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "Troponin I, hs",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "C-Reactive Protein",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "TSH",
+      "page": 1,
+      "status": "low",
+      "plant": "value <0.01"
+    },
+    {
+      "test": "eGFR",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "D-Dimer",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Bilirubin, Direct",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Lipase",
+      "page": 1,
+      "status": "high",
+      "plant": "value >600"
+    },
+    {
+      "test": "Vitamin B12",
+      "page": 1,
+      "status": "high",
+      "plant": "value >2000"
+    }
+  ]
+}

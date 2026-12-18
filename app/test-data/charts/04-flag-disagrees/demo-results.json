@@ -1,0 +1,236 @@
+{
+ "chunks": {
+  "1990a25e4981c3ac": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Marcus Bell",
+     "dob": "1966-01-30",
+     "report_type": "THYROID AND VITAMINS",
+     "collected": "2026-11-19",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    },
+    {
+     "page": 2,
+     "patient_name": "Marcus Bell",
+     "dob": "1966-01-30",
+     "report_type": "BASIC METABOLIC PANEL",
+     "collected": "2026-11-19",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    }
+   ],
+   "results": [
+    {
+     "page": 1,
+     "test": "TSH",
+     "specimen": "blood",
+     "value": "4.21",
+     "unit": "uIU/mL",
+     "range": "0.45-4.50",
+     "range_unit": "uIU/mL",
+     "flag": "H",
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "TSH                       4.21       H     0.45-4.50           uIU/mL"
+    },
+    {
+     "page": 1,
+     "test": "Free T4",
+     "specimen": "blood",
+     "value": "1.1",
+     "unit": "ng/dL",
+     "range": "0.8-1.8",
+     "range_unit": "ng/dL",
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Free T4                   1.1              0.8-1.8             ng/dL"
+    },
+    {
+     "page": 1,
+     "test": "Vitamin B12",
+     "specimen": "blood",
+     "value": "412",
+     "unit": "pg/mL",
+     "range": null,
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Vitamin B12               412                                  pg/mL"
+    },
+    {
+     "page": 1,
+     "test": "Vitamin D, 25-Hydroxy",
+     "specimen": "blood",
+     "value": "32",
+     "unit": "ng/mL",
+     "range": "30-100",
+     "range_unit": "ng/mL",
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Vitamin D, 25-Hydroxy     32               30-100              ng/mL"
+    },
+    {
+     "page": 1,
+     "test": "Ferritin",
+     "specimen": "blood",
+     "value": "85",
+     "unit": "ng/mL",
+     "range": "30-400",
+     "range_unit": "ng/mL",
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Ferritin                  85               30-400              ng/mL"
+    },
+    {
+     "page": 2,
+     "test": "Sodium",
+     "specimen": "blood",
+     "value": "139",
+     "unit": "mmol/L",
+     "range": "136-145",
+     "range_unit": "mmol/L",
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Sodium                    139              136-145             mmol/L"
+    },
+    {
+     "page": 2,
+     "test": "Potassium",
+     "specimen": "blood",
+     "value": "4.4",
+     "unit": "mmol/L",
+     "range": "3.5-5.1",
+     "range_unit": "mmol/L",
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Potassium                 4.4              3.5-5.1             mmol/L"
+    },
+    {
+     "page": 2,
+     "test": "Creatinine",
+     "specimen": "blood",
+     "value": "1.12",
+     "unit": "mg/dL",
+     "range": "0.70-1.30",
+     "range_unit": "mg/dL",
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Creatinine                1.12             0.70-1.30           mg/dL"
+    },
+    {
+     "page": 2,
+     "test": "eGFR",
+     "specimen": "blood",
+     "value": "74",
+     "unit": "mL/min/1.73m2",
+     "range": ">59",
+     "range_unit": "mL/min/1.73m2",
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "eGFR                      74               >59                 mL/min/1.73m2"
+    },
+    {
+     "page": 2,
+     "test": "Glucose",
+     "specimen": "blood",
+     "value": "104",
+     "unit": "mg/dL",
+     "range": "70-99",
+     "range_unit": "mg/dL",
+     "flag": "H",
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Glucose                   104        H     70-99               mg/dL"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "a8a91ae3f73b13d9": {
+   "results": [
+    {
+     "id": "R1",
+     "text": "TSH 4.21 uIU/mL, range 0.45-4.50, needs review: lab flagged \"H\" but value reads inside range."
+    },
+    {
+     "id": "R2",
+     "text": "Free T4 1.1 ng/dL, range 0.8-1.8, inside range."
+    },
+    {
+     "id": "R3",
+     "text": "Vitamin B12 412 pg/mL, no range printed, needs review: no range is printed."
+    },
+    {
+     "id": "R4",
+     "text": "Vitamin D 32 ng/mL, range 30-100, inside range."
+    },
+    {
+     "id": "R5",
+     "text": "Ferritin 85 ng/mL, range 30-400, inside range."
+    },
+    {
+     "id": "R6",
+     "text": "Sodium 139 mmol/L, range 136-145, inside range."
+    },
+    {
+     "id": "R7",
+     "text": "Potassium 4.4 mmol/L, range 3.5-5.1, inside range."
+    },
+    {
+     "id": "R8",
+     "text": "Creatinine 1.12 mg/dL, range 0.70-1.30, inside range."
+    },
+    {
+     "id": "R9",
+     "text": "eGFR 74 mL/min/1.73m2, range >59, inside range."
+    },
+    {
+     "id": "R10",
+     "text": "Glucose 104 mg/dL, range 70-99, above range."
+    }
+   ]
+  },
+  "6624e61b3169c43d": {
+   "groups": [
+    {
+     "group": "salts",
+     "text": "Your sodium and potassium were inside the lab's usual range."
+    },
+    {
+     "group": "kidney",
+     "text": "Your creatinine and kidney filter rate (eGFR) were inside the lab's usual range."
+    },
+    {
+     "group": "sugar",
+     "text": "Your blood sugar (glucose) was 104, which is higher than the lab's usual range."
+    },
+    {
+     "group": "thyroid",
+     "text": "Your free T4, a thyroid hormone, was inside the lab's usual range. Your TSH, a thyroid test, is being checked by your care team."
+    },
+    {
+     "group": "vitamins",
+     "text": "Your vitamin D and ferritin were inside the lab's usual range. Your vitamin B12 is being checked by your care team."
+    }
+   ]
+  }
+ }
+}

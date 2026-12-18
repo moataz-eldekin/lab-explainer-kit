@@ -1,0 +1,38 @@
+{
+  "letterBlocked": false,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "WBC",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Hemoglobin",
+      "page": 1,
+      "status": "look",
+      "plant": "corrected result"
+    },
+    {
+      "test": "Hematocrit",
+      "page": 1,
+      "status": "low"
+    },
+    {
+      "test": "Platelets",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Iron",
+      "page": 1,
+      "status": "low"
+    },
+    {
+      "test": "Ferritin",
+      "page": 1,
+      "status": "normal"
+    }
+  ]
+}

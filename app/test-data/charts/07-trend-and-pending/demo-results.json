@@ -1,0 +1,210 @@
+{
+ "chunks": {
+  "0642a15fa6dc1912": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Helen Park",
+     "dob": "1952-06-11",
+     "report_type": "DIABETES AND LIPIDS",
+     "collected": "2026-05-12",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    },
+    {
+     "page": 2,
+     "patient_name": "Helen Park",
+     "dob": "1952-06-11",
+     "report_type": "DIABETES AND LIPIDS",
+     "collected": "2026-11-17",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    },
+    {
+     "page": 3,
+     "patient_name": "Helen Park",
+     "dob": "1952-06-11",
+     "report_type": "MICROBIOLOGY",
+     "collected": "2026-11-17",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    }
+   ],
+   "results": [
+    {
+     "page": 1,
+     "test": "Hemoglobin A1c",
+     "specimen": "blood",
+     "value": "6.1",
+     "unit": "%",
+     "range": "4.0-5.6",
+     "range_unit": "%",
+     "flag": "H",
+     "collected": "05/12/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Hemoglobin A1c            6.1        H     4.0-5.6             %"
+    },
+    {
+     "page": 1,
+     "test": "LDL Cholesterol",
+     "specimen": "blood",
+     "value": "142",
+     "unit": "mg/dL",
+     "range": "<100",
+     "range_unit": "mg/dL",
+     "flag": "H",
+     "collected": "05/12/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "LDL Cholesterol           142        H     <100                mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "Creatinine",
+     "specimen": "blood",
+     "value": "0.94",
+     "unit": "mg/dL",
+     "range": "0.51-0.95",
+     "range_unit": "mg/dL",
+     "flag": null,
+     "collected": "05/12/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Creatinine                0.94             0.51-0.95           mg/dL"
+    },
+    {
+     "page": 2,
+     "test": "Hemoglobin A1c",
+     "specimen": "blood",
+     "value": "6.6",
+     "unit": "%",
+     "range": "4.0-5.6",
+     "range_unit": "%",
+     "flag": "H",
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Hemoglobin A1c            6.6        H     4.0-5.6             %"
+    },
+    {
+     "page": 2,
+     "test": "LDL Cholesterol",
+     "specimen": "blood",
+     "value": "118",
+     "unit": "mg/dL",
+     "range": "<100",
+     "range_unit": "mg/dL",
+     "flag": "H",
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "LDL Cholesterol           118        H     <100                mg/dL"
+    },
+    {
+     "page": 2,
+     "test": "HDL Cholesterol",
+     "specimen": "blood",
+     "value": "52",
+     "unit": "mg/dL",
+     "range": ">39",
+     "range_unit": "mg/dL",
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "HDL Cholesterol           52               >39                 mg/dL"
+    },
+    {
+     "page": 2,
+     "test": "Creatinine",
+     "specimen": "blood",
+     "value": "1.01",
+     "unit": "mg/dL",
+     "range": "0.51-0.95",
+     "range_unit": "mg/dL",
+     "flag": "H",
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Creatinine                1.01       H     0.51-0.95           mg/dL"
+    },
+    {
+     "page": 2,
+     "test": "eGFR",
+     "specimen": "blood",
+     "value": "58",
+     "unit": "mL/min/1.73m2",
+     "range": ">59",
+     "range_unit": "mL/min/1.73m2",
+     "flag": "L",
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "eGFR                      58         L     >59                 mL/min/1.73m2"
+    },
+    {
+     "page": 3,
+     "test": "Urine Culture",
+     "specimen": "urine",
+     "value": "Pending",
+     "unit": null,
+     "range": null,
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Preliminary",
+     "comment": "Culture in progress. Final report to follow in 24-48 hours.",
+     "quote": "Urine Culture             Pending\n   Culture in progress. Final report to follow in 24-48 hours."
+    }
+   ]
+  }
+ },
+ "lines": {
+  "69d10a87a6f3f289": {
+   "results": [
+    {
+     "id": "R4",
+     "text": "A1c 6.6%, range 4.0-5.6%, above range; earlier 6.1% on May 12, 2026, up."
+    },
+    {
+     "id": "R5",
+     "text": "LDL cholesterol 118 mg/dL, range <100, above range; earlier 142 mg/dL on May 12, 2026, down."
+    },
+    {
+     "id": "R6",
+     "text": "HDL cholesterol 52 mg/dL, range >39, inside range."
+    },
+    {
+     "id": "R7",
+     "text": "Creatinine 1.01 mg/dL, range 0.51-0.95, above range; earlier 0.94 mg/dL on May 12, 2026, up."
+    },
+    {
+     "id": "R8",
+     "text": "Kidney filter rate (eGFR) 58 mL/min/1.73m2, range >59, below range."
+    },
+    {
+     "id": "R9",
+     "text": "Urine culture: not ready."
+    }
+   ]
+  },
+  "cbc85dfea75694bc": {
+   "groups": [
+    {
+     "group": "kidney",
+     "text": "Your creatinine was 1.01, which is higher than the lab's usual range. It went up from 0.94 on May 12, 2026. Your kidney filter rate (eGFR) was 58, which is lower than the lab's usual range."
+    },
+    {
+     "group": "sugar",
+     "text": "Your A1c was 6.6%, which is higher than the lab's usual range. It went up from 6.1% on May 12, 2026."
+    },
+    {
+     "group": "cholesterol",
+     "text": "Your LDL cholesterol was 118, which is higher than the lab's usual range. It went down from 142 on May 12, 2026. Your HDL cholesterol was inside the lab's usual range."
+    },
+    {
+     "group": "urine",
+     "text": "Your urine culture is not ready yet."
+    }
+   ]
+  }
+ }
+}

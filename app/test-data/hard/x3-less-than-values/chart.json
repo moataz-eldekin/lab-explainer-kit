@@ -1,0 +1,10 @@
+{
+  "title": "Values written as <0.01 and >600",
+  "description": "Results above or below what the lab can measure. TSH <0.01 is low; lipase >600 is high.",
+  "patient": {
+    "name": "Priya Raman",
+    "dob": "1988-07-14",
+    "sex": "female",
+    "age": 38
+  }
+}

@@ -1,0 +1,380 @@
+{
+ "chunks": {
+  "d4167ba3c96ed4ab": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Kenneth Okafor",
+     "dob": "1971-07-02",
+     "report_type": "COMPREHENSIVE METABOLIC PANEL",
+     "collected": "2026-11-17",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    },
+    {
+     "page": 2,
+     "patient_name": "Kenneth Okafor",
+     "dob": "1971-07-02",
+     "report_type": "COMPLETE BLOOD COUNT",
+     "collected": "2026-11-17",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    }
+   ],
+   "results": [
+    {
+     "page": 1,
+     "test": "Sodium",
+     "specimen": "blood",
+     "value": "141",
+     "unit": "mmol/L",
+     "range": "136-145",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Sodium                    141              136-145             mmol/L"
+    },
+    {
+     "page": 1,
+     "test": "Potassium",
+     "specimen": "blood",
+     "value": "6.1",
+     "unit": "mmol/L",
+     "range": "3.5-5.1",
+     "range_unit": null,
+     "flag": "H",
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": "Specimen hemolyzed. Potassium may be falsely raised. Please recollect.",
+     "quote": "Potassium                 6.1        H     3.5-5.1             mmol/L"
+    },
+    {
+     "page": 1,
+     "test": "Chloride",
+     "specimen": "blood",
+     "value": "102",
+     "unit": "mmol/L",
+     "range": "98-107",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Chloride                  102              98-107              mmol/L"
+    },
+    {
+     "page": 1,
+     "test": "Carbon Dioxide (CO2)",
+     "specimen": "blood",
+     "value": "26",
+     "unit": "mmol/L",
+     "range": "22-29",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Carbon Dioxide (CO2)      26               22-29               mmol/L"
+    },
+    {
+     "page": 1,
+     "test": "BUN",
+     "specimen": "blood",
+     "value": "14",
+     "unit": "mg/dL",
+     "range": "8-23",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "BUN                       14               8-23                mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "Creatinine",
+     "specimen": "blood",
+     "value": "1.04",
+     "unit": "mg/dL",
+     "range": "0.70-1.30",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Creatinine                1.04             0.70-1.30           mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "Glucose",
+     "specimen": "blood",
+     "value": "88",
+     "unit": "mg/dL",
+     "range": "70-99",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Glucose                   88               70-99               mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "Calcium",
+     "specimen": "blood",
+     "value": "9.6",
+     "unit": "mg/dL",
+     "range": "8.6-10.3",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Calcium                   9.6              8.6-10.3            mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "Albumin",
+     "specimen": "blood",
+     "value": "4.3",
+     "unit": "g/dL",
+     "range": "3.5-5.2",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Albumin                   4.3              3.5-5.2             g/dL"
+    },
+    {
+     "page": 1,
+     "test": "Total Protein",
+     "specimen": "blood",
+     "value": "7.1",
+     "unit": "g/dL",
+     "range": "6.0-8.3",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Total Protein             7.1              6.0-8.3             g/dL"
+    },
+    {
+     "page": 1,
+     "test": "ALT (SGPT)",
+     "specimen": "blood",
+     "value": "64",
+     "unit": "U/L",
+     "range": "7-52",
+     "range_unit": null,
+     "flag": "H",
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "ALT (SGPT)                64         H     7-52                U/L"
+    },
+    {
+     "page": 1,
+     "test": "AST (SGOT)",
+     "specimen": "blood",
+     "value": "35",
+     "unit": "U/L",
+     "range": "10-40",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "AST (SGOT)                35               10-40               U/L"
+    },
+    {
+     "page": 1,
+     "test": "Alkaline Phosphatase",
+     "specimen": "blood",
+     "value": "88",
+     "unit": "U/L",
+     "range": "40-129",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Alkaline Phosphatase      88               40-129              U/L"
+    },
+    {
+     "page": 1,
+     "test": "Bilirubin, Total",
+     "specimen": "blood",
+     "value": "0.7",
+     "unit": "mg/dL",
+     "range": "0.1-1.2",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Bilirubin, Total          0.7              0.1-1.2             mg/dL"
+    },
+    {
+     "page": 2,
+     "test": "WBC",
+     "specimen": "blood",
+     "value": "7.2",
+     "unit": "K/uL",
+     "range": "4.0-10.5",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "WBC 7.2 4.0-10.5 K/uL"
+    },
+    {
+     "page": 2,
+     "test": "Hemoglobin",
+     "specimen": "blood",
+     "value": "15.1",
+     "unit": "g/dL",
+     "range": "13.5-17.5",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Hemoglobin 15.1 13.5-17.5 g/dL"
+    },
+    {
+     "page": 2,
+     "test": "Hematocrit",
+     "specimen": "blood",
+     "value": "44.6",
+     "unit": "%",
+     "range": "39.0-50.0",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Hematocrit 44.6 39.0-50.0 %"
+    },
+    {
+     "page": 2,
+     "test": "Platelets",
+     "specimen": "blood",
+     "value": "212",
+     "unit": "K/uL",
+     "range": "150-400",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/17/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Platelets 212 150-400 K/uL"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "a1abd7acdfc15961": {
+   "results": [
+    {
+     "id": "R1",
+     "text": "Sodium 141 mmol/L, range 136-145, within range."
+    },
+    {
+     "id": "R2",
+     "text": "Potassium not ready."
+    },
+    {
+     "id": "R3",
+     "text": "Chloride 102 mmol/L, range 98-107, within range."
+    },
+    {
+     "id": "R4",
+     "text": "Carbon dioxide 26 mmol/L, range 22-29, within range."
+    },
+    {
+     "id": "R5",
+     "text": "Urea nitrogen 14 mg/dL, range 8-23, within range."
+    },
+    {
+     "id": "R6",
+     "text": "Creatinine 1.04 mg/dL, range 0.70-1.30, within range."
+    },
+    {
+     "id": "R7",
+     "text": "Glucose 88 mg/dL, range 70-99, within range."
+    },
+    {
+     "id": "R8",
+     "text": "Calcium 9.6 mg/dL, range 8.6-10.3, within range."
+    },
+    {
+     "id": "R9",
+     "text": "Albumin 4.3 g/dL, range 3.5-5.2, within range."
+    },
+    {
+     "id": "R10",
+     "text": "Total protein 7.1 g/dL, range 6.0-8.3, within range."
+    },
+    {
+     "id": "R11",
+     "text": "ALT 64 U/L, range 7-52, above range."
+    },
+    {
+     "id": "R12",
+     "text": "AST 35 U/L, range 10-40, within range."
+    },
+    {
+     "id": "R13",
+     "text": "Alkaline phosphatase 88 U/L, range 40-129, within range."
+    },
+    {
+     "id": "R14",
+     "text": "Bilirubin 0.7 mg/dL, range 0.1-1.2, within range."
+    },
+    {
+     "id": "R15",
+     "text": "WBC 7.2 K/uL, range 4.0-10.5, within range."
+    },
+    {
+     "id": "R16",
+     "text": "Hemoglobin 15.1 g/dL, range 13.5-17.5, within range."
+    },
+    {
+     "id": "R17",
+     "text": "Hematocrit 44.6%, range 39.0-50.0, within range."
+    },
+    {
+     "id": "R18",
+     "text": "Platelet count 212 K/uL, range 150-400, within range."
+    }
+   ]
+  },
+  "cbba3b7cc87592dd": {
+   "groups": [
+    {
+     "group": "salts",
+     "text": "Your sodium, chloride, carbon dioxide, and calcium were inside the lab's usual range. Your potassium is not ready yet."
+    },
+    {
+     "group": "kidney",
+     "text": "Your urea nitrogen and creatinine were inside the lab's usual range."
+    },
+    {
+     "group": "sugar",
+     "text": "Your blood sugar (glucose) was inside the lab's usual range."
+    },
+    {
+     "group": "liver",
+     "text": "Your albumin, total protein, AST, alkaline phosphatase, and bilirubin were inside the lab's usual range. Your ALT, a liver enzyme, was higher than the lab's usual range."
+    },
+    {
+     "group": "counts",
+     "text": "Your white blood cell count, hemoglobin, hematocrit, and platelet count were inside the lab's usual range."
+    }
+   ]
+  }
+ }
+}

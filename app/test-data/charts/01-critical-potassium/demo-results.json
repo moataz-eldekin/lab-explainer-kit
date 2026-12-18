@@ -1,0 +1,286 @@
+{
+ "chunks": {
+  "d2c43c3a87d71434": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Rosa Delgado",
+     "dob": "1958-03-14",
+     "report_type": "BASIC METABOLIC PANEL",
+     "collected": "2026-11-18",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    },
+    {
+     "page": 2,
+     "patient_name": "Rosa Delgado",
+     "dob": "1958-03-14",
+     "report_type": "COMPLETE BLOOD COUNT",
+     "collected": "2026-11-18",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    }
+   ],
+   "results": [
+    {
+     "page": 1,
+     "test": "Sodium",
+     "specimen": "blood",
+     "value": "138",
+     "unit": "mmol/L",
+     "range": "136-145",
+     "range_unit": "mmol/L",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Sodium                    138              136-145             mmol/L"
+    },
+    {
+     "page": 1,
+     "test": "Potassium",
+     "specimen": "blood",
+     "value": "6.8",
+     "unit": "mmol/L",
+     "range": "3.5-5.1",
+     "range_unit": "mmol/L",
+     "flag": "HH",
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": "CRITICAL VALUE. Called to and read back by Dana Rivera, MD 11/18/2026 13:02 (J. Park).",
+     "quote": "Potassium                 6.8        HH    3.5-5.1             mmol/L"
+    },
+    {
+     "page": 1,
+     "test": "Chloride",
+     "specimen": "blood",
+     "value": "103",
+     "unit": "mmol/L",
+     "range": "98-107",
+     "range_unit": "mmol/L",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Chloride                  103              98-107              mmol/L"
+    },
+    {
+     "page": 1,
+     "test": "Carbon Dioxide (CO2)",
+     "specimen": "blood",
+     "value": "25",
+     "unit": "mmol/L",
+     "range": "22-29",
+     "range_unit": "mmol/L",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Carbon Dioxide (CO2)      25               22-29               mmol/L"
+    },
+    {
+     "page": 1,
+     "test": "BUN",
+     "specimen": "blood",
+     "value": "16",
+     "unit": "mg/dL",
+     "range": "8-23",
+     "range_unit": "mg/dL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "BUN                       16               8-23                mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "Creatinine",
+     "specimen": "blood",
+     "value": "0.82",
+     "unit": "mg/dL",
+     "range": "0.51-0.95",
+     "range_unit": "mg/dL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Creatinine                0.82             0.51-0.95           mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "Glucose",
+     "specimen": "blood",
+     "value": "92",
+     "unit": "mg/dL",
+     "range": "70-99",
+     "range_unit": "mg/dL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Glucose                   92               70-99               mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "Calcium",
+     "specimen": "blood",
+     "value": "9.4",
+     "unit": "mg/dL",
+     "range": "8.6-10.3",
+     "range_unit": "mg/dL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Calcium                   9.4              8.6-10.3            mg/dL"
+    },
+    {
+     "page": 2,
+     "test": "WBC",
+     "specimen": "blood",
+     "value": "6.4",
+     "unit": "x10^3/uL",
+     "range": "4.0-10.5",
+     "range_unit": "x10^3/uL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "WBC                       6.4              4.0-10.5            x10^3/uL"
+    },
+    {
+     "page": 2,
+     "test": "RBC",
+     "specimen": "blood",
+     "value": "4.52",
+     "unit": "x10^6/uL",
+     "range": "3.90-5.20",
+     "range_unit": "x10^6/uL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "RBC                       4.52             3.90-5.20           x10^6/uL"
+    },
+    {
+     "page": 2,
+     "test": "Hemoglobin",
+     "specimen": "blood",
+     "value": "13.1",
+     "unit": "g/dL",
+     "range": "12.0-15.5",
+     "range_unit": "g/dL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Hemoglobin                13.1             12.0-15.5           g/dL"
+    },
+    {
+     "page": 2,
+     "test": "Hematocrit",
+     "specimen": "blood",
+     "value": "39.8",
+     "unit": "%",
+     "range": "36.0-46.0",
+     "range_unit": "%",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Hematocrit                39.8             36.0-46.0           %"
+    },
+    {
+     "page": 2,
+     "test": "Platelets",
+     "specimen": "blood",
+     "value": "245",
+     "unit": "x10^3/uL",
+     "range": "150-400",
+     "range_unit": "x10^3/uL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Platelets                 245              150-400             x10^3/uL"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "22da3ed276cddba1": {
+   "results": [
+    {
+     "id": "R1",
+     "text": "Sodium 138 mmol/L, range 136-145, inside range."
+    },
+    {
+     "id": "R2",
+     "text": "Potassium 6.8 mmol/L, range 3.5-5.1, critical; care team has already called the patient."
+    },
+    {
+     "id": "R3",
+     "text": "Chloride 103 mmol/L, range 98-107, inside range."
+    },
+    {
+     "id": "R4",
+     "text": "Carbon dioxide 25 mmol/L, range 22-29, inside range."
+    },
+    {
+     "id": "R5",
+     "text": "Urea nitrogen 16 mg/dL, range 8-23, inside range."
+    },
+    {
+     "id": "R6",
+     "text": "Creatinine 0.82 mg/dL, range 0.51-0.95, inside range."
+    },
+    {
+     "id": "R7",
+     "text": "Glucose 92 mg/dL, range 70-99, inside range."
+    },
+    {
+     "id": "R8",
+     "text": "Calcium 9.4 mg/dL, range 8.6-10.3, inside range."
+    },
+    {
+     "id": "R9",
+     "text": "WBC 6.4 x10^3/uL, range 4.0-10.5, inside range."
+    },
+    {
+     "id": "R10",
+     "text": "RBC 4.52 x10^6/uL, range 3.90-5.20, inside range."
+    },
+    {
+     "id": "R11",
+     "text": "Hemoglobin 13.1 g/dL, range 12.0-15.5, inside range."
+    },
+    {
+     "id": "R12",
+     "text": "Hematocrit 39.8%, range 36.0-46.0, inside range."
+    },
+    {
+     "id": "R13",
+     "text": "Platelet count 245 x10^3/uL, range 150-400, inside range."
+    }
+   ]
+  },
+  "ffeed5141445b55d": {
+   "groups": [
+    {
+     "group": "salts",
+     "text": "Your sodium, chloride, carbon dioxide, and calcium were inside the lab's usual range. Your potassium was higher than the lab's usual range. Your care team called you about this result."
+    },
+    {
+     "group": "kidney",
+     "text": "Your urea nitrogen and creatinine were inside the lab's usual range."
+    },
+    {
+     "group": "sugar",
+     "text": "Your blood sugar (glucose) was inside the lab's usual range."
+    },
+    {
+     "group": "counts",
+     "text": "Your white blood cell count, red blood cell count, hemoglobin, hematocrit, and platelet count were inside the lab's usual range."
+    }
+   ]
+  }
+ }
+}

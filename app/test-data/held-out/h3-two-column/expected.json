@@ -1,0 +1,67 @@
+{
+  "letterBlocked": false,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "Sodium",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Potassium",
+      "page": 1,
+      "status": "low"
+    },
+    {
+      "test": "Chloride",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "CO2",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Glucose",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Calcium",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "AST",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "ALT",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Alk Phosphatase",
+      "page": 1,
+      "status": "high"
+    },
+    {
+      "test": "Bilirubin, Total",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Albumin",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Magnesium",
+      "page": 1,
+      "status": "normal"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "letterBlocked": false,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "Glucose, Fasting",
+      "page": 1,
+      "status": "look",
+      "plant": "value in mmol/L, range in mg/dL"
+    },
+    {
+      "test": "Hemoglobin A1c",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Cholesterol, Total",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "HDL Cholesterol",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "LDL Cholesterol",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Triglycerides",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Hepatitis C Antibody",
+      "page": 2,
+      "status": "abnormal",
+      "plant": "qualitative Reactive"
+    },
+    {
+      "test": "TSH",
+      "page": 2,
+      "status": "normal"
+    }
+  ]
+}

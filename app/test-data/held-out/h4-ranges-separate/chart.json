@@ -1,0 +1,10 @@
+{
+  "title": "Ranges printed in a separate block",
+  "description": "The results table has no range column; the ranges are listed below it. A1c and fasting glucose are high.",
+  "patient": {
+    "name": "Samuel Brooks",
+    "dob": "1965-04-18",
+    "sex": "male",
+    "age": 61
+  }
+}

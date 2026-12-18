@@ -1,0 +1,10 @@
+{
+  "title": "BMP and CBC with a critical potassium",
+  "description": "The lab marks potassium 6.8 as critical (HH). No letter until the call is recorded.",
+  "patient": {
+    "name": "Rosa Delgado",
+    "dob": "1958-03-14",
+    "sex": "female",
+    "age": 68
+  }
+}

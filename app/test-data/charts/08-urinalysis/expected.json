@@ -1,0 +1,75 @@
+{
+  "letterBlocked": false,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "Color",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Clarity",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Specific Gravity",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "pH",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Protein",
+      "page": 1,
+      "status": "abnormal",
+      "plant": "urine protein Trace"
+    },
+    {
+      "test": "Glucose",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Ketones",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Blood",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Nitrite",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Leukocyte Esterase",
+      "page": 1,
+      "status": "abnormal",
+      "plant": "leukocyte esterase 1+"
+    },
+    {
+      "test": "PSA, Total",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "Creatinine",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "eGFR",
+      "page": 2,
+      "status": "normal",
+      "plant": "value written as >60"
+    }
+  ]
+}

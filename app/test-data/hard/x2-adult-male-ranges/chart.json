@@ -1,0 +1,10 @@
+{
+  "title": "Ranges printed for men, women and children",
+  "description": "Every range has variants. The patient is a 52-year-old man, as staff entered.",
+  "patient": {
+    "name": "Victor Hale",
+    "dob": "1974-03-09",
+    "sex": "male",
+    "age": 52
+  }
+}

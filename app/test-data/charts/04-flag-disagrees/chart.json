@@ -1,0 +1,10 @@
+{
+  "title": "Thyroid flag that disagrees, B12 with no range",
+  "description": "TSH 4.21 is flagged H but sits inside 0.45-4.50: a person must look. Vitamin B12 has no printed range.",
+  "patient": {
+    "name": "Marcus Bell",
+    "dob": "1966-01-30",
+    "sex": "male",
+    "age": 60
+  }
+}

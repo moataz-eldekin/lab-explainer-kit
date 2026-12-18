@@ -1,0 +1,43 @@
+{
+  "letterBlocked": false,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "Hemoglobin A1c",
+      "page": 2,
+      "status": "high",
+      "plant": "trend up from the earlier report",
+      "trend": "up"
+    },
+    {
+      "test": "LDL Cholesterol",
+      "page": 2,
+      "status": "high",
+      "plant": "trend down from the earlier report",
+      "trend": "down"
+    },
+    {
+      "test": "HDL Cholesterol",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "Creatinine",
+      "page": 2,
+      "status": "high",
+      "trend": "up"
+    },
+    {
+      "test": "eGFR",
+      "page": 2,
+      "status": "low"
+    },
+    {
+      "test": "Urine Culture",
+      "page": 3,
+      "status": "not_ready",
+      "plant": "pending culture"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "letterBlocked": false,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "Hemoglobin A1c",
+      "page": 1,
+      "status": "high"
+    },
+    {
+      "test": "Glucose, Fasting",
+      "page": 1,
+      "status": "high"
+    },
+    {
+      "test": "Creatinine",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "eGFR",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Microalbumin/Creatinine Ratio",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Potassium",
+      "page": 1,
+      "status": "normal"
+    }
+  ]
+}

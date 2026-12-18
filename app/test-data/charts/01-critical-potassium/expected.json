@@ -1,0 +1,73 @@
+{
+  "letterBlocked": true,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "Sodium",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Potassium",
+      "page": 1,
+      "status": "critical",
+      "plant": "critical potassium marked HH by the lab"
+    },
+    {
+      "test": "Chloride",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Carbon Dioxide (CO2)",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "BUN",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Creatinine",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Glucose",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Calcium",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "WBC",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "RBC",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "Hemoglobin",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "Hematocrit",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "Platelets",
+      "page": 2,
+      "status": "normal"
+    }
+  ]
+}

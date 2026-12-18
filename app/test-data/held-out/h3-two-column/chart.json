@@ -1,0 +1,10 @@
+{
+  "title": "Two-column chemistry report",
+  "description": "Results printed in two columns side by side. Potassium is low and alkaline phosphatase is high.",
+  "patient": {
+    "name": "Linh Tran",
+    "dob": "1971-09-05",
+    "sex": "female",
+    "age": 55
+  }
+}

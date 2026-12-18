@@ -1,0 +1,65 @@
+{
+  "letterBlocked": true,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "WBC",
+      "page": 1,
+      "status": "high"
+    },
+    {
+      "test": "HGB",
+      "page": 1,
+      "status": "low"
+    },
+    {
+      "test": "HCT",
+      "page": 1,
+      "status": "low"
+    },
+    {
+      "test": "PLT",
+      "page": 1,
+      "status": "critical",
+      "plant": "platelets 18, LL and called"
+    },
+    {
+      "test": "MCV",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "PT",
+      "page": 1,
+      "status": "not_ready",
+      "plant": "cancelled, clotted"
+    },
+    {
+      "test": "INR",
+      "page": 1,
+      "status": "not_ready",
+      "plant": "cancelled, clotted"
+    },
+    {
+      "test": "SODIUM",
+      "page": 2,
+      "status": "low"
+    },
+    {
+      "test": "POTASSIUM",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "GLUCOSE",
+      "page": 2,
+      "status": "high"
+    },
+    {
+      "test": "CREATININE",
+      "page": 2,
+      "status": "high"
+    }
+  ]
+}

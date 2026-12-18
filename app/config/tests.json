@@ -1,0 +1,810 @@
+{
+  "checkedOn": "2026-12-18",
+  "sourceNote": "Source: MedlinePlus, National Library of Medicine. The links go to medlineplus.gov. The lines about what each test measures are in our own words, not copied. Not endorsed by NLM or MedlinePlus. Samples, not medical advice: have a clinician review every line before you use it.",
+  "groups": {
+    "salts": "Body salts",
+    "kidney": "Kidneys",
+    "sugar": "Blood sugar",
+    "liver": "Liver",
+    "counts": "Blood counts",
+    "clotting": "Blood clotting",
+    "cholesterol": "Cholesterol and fats",
+    "thyroid": "Thyroid",
+    "vitamins": "Vitamins and iron",
+    "urine": "Urine test",
+    "heart": "Heart",
+    "other": "Other tests"
+  },
+  "tests": {
+    "sodium": {
+      "name": "Sodium",
+      "plain": "sodium",
+      "group": "salts",
+      "names": [
+        "sodium",
+        "na",
+        "na+"
+      ],
+      "measures": "Sodium is a salt in your blood. It helps keep the right amount of water in your body.",
+      "link": "https://medlineplus.gov/lab-tests/sodium-blood-test/"
+    },
+    "potassium": {
+      "name": "Potassium",
+      "plain": "potassium",
+      "group": "salts",
+      "names": [
+        "potassium",
+        "k",
+        "k+"
+      ],
+      "measures": "Potassium is a salt in your blood. Your heart and muscles need the right amount to work well.",
+      "link": "https://medlineplus.gov/lab-tests/potassium-blood-test/"
+    },
+    "chloride": {
+      "name": "Chloride",
+      "plain": "chloride",
+      "group": "salts",
+      "names": [
+        "chloride",
+        "cl",
+        "cl-"
+      ],
+      "measures": "Chloride is a salt in your blood. It works with sodium to keep your body's water in balance.",
+      "link": "https://medlineplus.gov/lab-tests/chloride-blood-test/"
+    },
+    "co2": {
+      "name": "Carbon dioxide (CO2)",
+      "plain": "carbon dioxide",
+      "group": "salts",
+      "names": [
+        "co2",
+        "carbon dioxide",
+        "carbon dioxide total",
+        "total co2",
+        "bicarbonate",
+        "hco3",
+        "co2 total"
+      ],
+      "measures": "This test looks at bicarbonate in your blood. It shows the balance of acid in your body.",
+      "link": "https://medlineplus.gov/lab-tests/carbon-dioxide-co2-in-blood/"
+    },
+    "calcium": {
+      "name": "Calcium",
+      "plain": "calcium",
+      "group": "salts",
+      "names": [
+        "calcium",
+        "ca",
+        "calcium total",
+        "total calcium"
+      ],
+      "measures": "Calcium is a mineral in your blood. Your bones, nerves and heart all use it.",
+      "link": "https://medlineplus.gov/lab-tests/calcium-blood-test/"
+    },
+    "magnesium": {
+      "name": "Magnesium",
+      "plain": "magnesium",
+      "group": "salts",
+      "names": [
+        "magnesium",
+        "mg"
+      ],
+      "measures": "Magnesium is a mineral in your blood. Your muscles and nerves use it.",
+      "link": "https://medlineplus.gov/lab-tests/magnesium-blood-test/"
+    },
+    "bun": {
+      "name": "Urea nitrogen (BUN)",
+      "plain": "urea nitrogen",
+      "group": "kidney",
+      "names": [
+        "bun",
+        "urea nitrogen",
+        "blood urea nitrogen",
+        "urea nitrogen bun"
+      ],
+      "measures": "Urea nitrogen is a waste made when your body uses protein. Your kidneys clear it out.",
+      "link": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/"
+    },
+    "creatinine": {
+      "name": "Creatinine",
+      "plain": "creatinine",
+      "group": "kidney",
+      "names": [
+        "creatinine",
+        "creat",
+        "cr"
+      ],
+      "measures": "Creatinine is a waste from your muscles. Your kidneys clear it out, so it shows how well they filter.",
+      "link": "https://medlineplus.gov/lab-tests/creatinine-test/"
+    },
+    "egfr": {
+      "name": "eGFR",
+      "plain": "kidney filter rate (eGFR)",
+      "group": "kidney",
+      "names": [
+        "egfr",
+        "gfr",
+        "estimated gfr",
+        "egfr ckd-epi",
+        "egfr ckd-epi 2021",
+        "egfr non-afr. american",
+        "egfr cr",
+        "estimated glomerular filtration rate"
+      ],
+      "measures": "eGFR is a number worked out from your creatinine. It shows how well your kidneys filter your blood.",
+      "link": "https://medlineplus.gov/lab-tests/estimated-glomerular-filtration-rate-egfr-and-gfr-tests/"
+    },
+    "glucose": {
+      "name": "Glucose",
+      "plain": "blood sugar (glucose)",
+      "group": "sugar",
+      "names": [
+        "glucose",
+        "glu",
+        "glucose fasting",
+        "fasting glucose",
+        "glucose random"
+      ],
+      "measures": "Glucose is the sugar in your blood. Your body uses it for energy.",
+      "link": "https://medlineplus.gov/lab-tests/blood-glucose-test/"
+    },
+    "a1c": {
+      "name": "Hemoglobin A1c",
+      "plain": "A1c",
+      "group": "sugar",
+      "names": [
+        "hemoglobin a1c",
+        "a1c",
+        "hba1c",
+        "hgb a1c",
+        "glycated hemoglobin",
+        "glycohemoglobin",
+        "glycosylated hemoglobin"
+      ],
+      "measures": "A1c shows your average blood sugar over the last 2 to 3 months.",
+      "link": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/"
+    },
+    "albumin": {
+      "name": "Albumin",
+      "plain": "albumin",
+      "group": "liver",
+      "names": [
+        "albumin",
+        "alb"
+      ],
+      "measures": "Albumin is a protein made by your liver. It helps keep fluid inside your blood vessels.",
+      "link": "https://medlineplus.gov/lab-tests/albumin-blood-test/"
+    },
+    "total_protein": {
+      "name": "Total protein",
+      "plain": "total protein",
+      "group": "liver",
+      "names": [
+        "total protein",
+        "protein total",
+        "protein"
+      ],
+      "measures": "This test adds up the main proteins in your blood.",
+      "link": "https://medlineplus.gov/lab-tests/total-protein-and-albumin-globulin-a-g-ratio/"
+    },
+    "alt": {
+      "name": "ALT",
+      "plain": "ALT, a liver enzyme",
+      "group": "liver",
+      "names": [
+        "alt",
+        "alt sgpt",
+        "sgpt",
+        "alanine aminotransferase",
+        "alt (sgpt)"
+      ],
+      "measures": "ALT is an enzyme found mostly in your liver.",
+      "link": "https://medlineplus.gov/lab-tests/alt-blood-test/"
+    },
+    "ast": {
+      "name": "AST",
+      "plain": "AST, a liver enzyme",
+      "group": "liver",
+      "names": [
+        "ast",
+        "ast sgot",
+        "sgot",
+        "aspartate aminotransferase",
+        "ast (sgot)"
+      ],
+      "measures": "AST is an enzyme found in your liver and in your muscles.",
+      "link": "https://medlineplus.gov/lab-tests/ast-test/"
+    },
+    "alk_phos": {
+      "name": "Alkaline phosphatase",
+      "plain": "alkaline phosphatase",
+      "group": "liver",
+      "names": [
+        "alkaline phosphatase",
+        "alk phos",
+        "alp",
+        "alk phosphatase"
+      ],
+      "measures": "Alkaline phosphatase is an enzyme found in your liver and your bones.",
+      "link": "https://medlineplus.gov/lab-tests/alkaline-phosphatase/"
+    },
+    "bilirubin": {
+      "name": "Bilirubin, total",
+      "plain": "bilirubin",
+      "group": "liver",
+      "names": [
+        "bilirubin total",
+        "total bilirubin",
+        "bilirubin",
+        "t bili",
+        "tbili",
+        "bili total"
+      ],
+      "measures": "Bilirubin is a yellow substance made when old red blood cells break down. Your liver clears it.",
+      "link": "https://medlineplus.gov/lab-tests/bilirubin-blood-test/"
+    },
+    "wbc": {
+      "name": "White blood cells (WBC)",
+      "plain": "white blood cell count",
+      "group": "counts",
+      "names": [
+        "wbc",
+        "white blood cells",
+        "white blood cell count",
+        "wbc count",
+        "white count",
+        "leukocytes"
+      ],
+      "measures": "White blood cells help your body fight germs. This test counts them.",
+      "link": "https://medlineplus.gov/lab-tests/white-blood-count-wbc/"
+    },
+    "rbc": {
+      "name": "Red blood cells (RBC)",
+      "plain": "red blood cell count",
+      "group": "counts",
+      "names": [
+        "rbc",
+        "red blood cells",
+        "red blood cell count",
+        "rbc count",
+        "erythrocytes"
+      ],
+      "measures": "Red blood cells carry oxygen around your body. This test counts them.",
+      "link": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-count/"
+    },
+    "hemoglobin": {
+      "name": "Hemoglobin",
+      "plain": "hemoglobin",
+      "group": "counts",
+      "names": [
+        "hemoglobin",
+        "hgb",
+        "hb",
+        "haemoglobin"
+      ],
+      "measures": "Hemoglobin is the part of your red blood cells that carries oxygen.",
+      "link": "https://medlineplus.gov/lab-tests/hemoglobin-test/"
+    },
+    "hematocrit": {
+      "name": "Hematocrit",
+      "plain": "hematocrit",
+      "group": "counts",
+      "names": [
+        "hematocrit",
+        "hct",
+        "haematocrit"
+      ],
+      "measures": "Hematocrit shows how much of your blood is made of red blood cells.",
+      "link": "https://medlineplus.gov/lab-tests/hematocrit-test/"
+    },
+    "platelets": {
+      "name": "Platelets",
+      "plain": "platelet count",
+      "group": "counts",
+      "names": [
+        "platelets",
+        "platelet count",
+        "plt",
+        "platelet",
+        "plt count"
+      ],
+      "measures": "Platelets are small cells that help your blood clot when you are cut.",
+      "link": "https://medlineplus.gov/lab-tests/platelet-tests/"
+    },
+    "inr": {
+      "name": "INR",
+      "plain": "INR, a clotting test",
+      "group": "clotting",
+      "names": [
+        "inr",
+        "pt inr",
+        "pt/inr",
+        "international normalized ratio",
+        "protime inr"
+      ],
+      "measures": "INR shows how long your blood takes to clot, compared with a standard.",
+      "link": "https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/"
+    },
+    "cholesterol": {
+      "name": "Total cholesterol",
+      "plain": "total cholesterol",
+      "group": "cholesterol",
+      "names": [
+        "cholesterol",
+        "total cholesterol",
+        "cholesterol total",
+        "chol"
+      ],
+      "measures": "Cholesterol is a fat in your blood. This number adds up all the kinds.",
+      "link": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+    },
+    "ldl": {
+      "name": "LDL cholesterol",
+      "plain": "LDL cholesterol",
+      "group": "cholesterol",
+      "names": [
+        "ldl",
+        "ldl cholesterol",
+        "ldl-c",
+        "ldl chol calc",
+        "ldl calculated",
+        "ldl cholesterol calc",
+        "ldl calc",
+        "ldl-cholesterol"
+      ],
+      "measures": "LDL is one kind of cholesterol. Over time it can build up in your blood vessels.",
+      "link": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+    },
+    "hdl": {
+      "name": "HDL cholesterol",
+      "plain": "HDL cholesterol",
+      "group": "cholesterol",
+      "names": [
+        "hdl",
+        "hdl cholesterol",
+        "hdl-c",
+        "hdl-cholesterol"
+      ],
+      "measures": "HDL is one kind of cholesterol. It helps carry extra cholesterol out of your blood.",
+      "link": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+    },
+    "triglycerides": {
+      "name": "Triglycerides",
+      "plain": "triglycerides",
+      "group": "cholesterol",
+      "names": [
+        "triglycerides",
+        "trig",
+        "trigs",
+        "triglyceride"
+      ],
+      "measures": "Triglycerides are a kind of fat in your blood. Your body stores extra energy this way.",
+      "link": "https://medlineplus.gov/lab-tests/triglycerides-test/"
+    },
+    "tsh": {
+      "name": "TSH",
+      "plain": "TSH, a thyroid test",
+      "group": "thyroid",
+      "names": [
+        "tsh",
+        "thyroid stimulating hormone",
+        "tsh 3rd generation",
+        "thyrotropin",
+        "tsh 3rd gen"
+      ],
+      "measures": "TSH is a signal from your brain that tells your thyroid how hard to work.",
+      "link": "https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/"
+    },
+    "free_t4": {
+      "name": "Free T4",
+      "plain": "free T4, a thyroid hormone",
+      "group": "thyroid",
+      "names": [
+        "free t4",
+        "t4 free",
+        "ft4",
+        "free thyroxine",
+        "thyroxine free"
+      ],
+      "measures": "Free T4 is a hormone your thyroid makes. It helps set how fast your body uses energy.",
+      "link": "https://medlineplus.gov/lab-tests/thyroxine-t4-test/"
+    },
+    "vitamin_d": {
+      "name": "Vitamin D, 25-hydroxy",
+      "plain": "vitamin D",
+      "group": "vitamins",
+      "names": [
+        "vitamin d 25-hydroxy",
+        "vitamin d",
+        "25-hydroxy vitamin d",
+        "25-oh vitamin d",
+        "vitamin d 25-oh",
+        "vit d 25-oh",
+        "25 oh vitamin d",
+        "vitamin d 25 hydroxy",
+        "25-hydroxyvitamin d",
+        "vitamin d, 25-hydroxy, total"
+      ],
+      "measures": "Vitamin D helps your body take in calcium to keep your bones strong.",
+      "link": "https://medlineplus.gov/lab-tests/vitamin-d-test/"
+    },
+    "b12": {
+      "name": "Vitamin B12",
+      "plain": "vitamin B12",
+      "group": "vitamins",
+      "names": [
+        "vitamin b12",
+        "b12",
+        "vit b12",
+        "cobalamin",
+        "vitamin b-12"
+      ],
+      "measures": "Vitamin B12 helps your body make red blood cells and keeps your nerves healthy.",
+      "link": "https://medlineplus.gov/lab-tests/vitamin-b-test/"
+    },
+    "ferritin": {
+      "name": "Ferritin",
+      "plain": "ferritin",
+      "group": "vitamins",
+      "names": [
+        "ferritin"
+      ],
+      "measures": "Ferritin is a protein that stores iron. It shows how much iron your body has saved up.",
+      "link": "https://medlineplus.gov/lab-tests/ferritin-blood-test/"
+    },
+    "iron": {
+      "name": "Iron",
+      "plain": "iron",
+      "group": "vitamins",
+      "names": [
+        "iron",
+        "iron total",
+        "serum iron",
+        "fe",
+        "total iron"
+      ],
+      "measures": "Iron is a mineral your body uses to make red blood cells.",
+      "link": "https://medlineplus.gov/lab-tests/iron-tests/"
+    },
+    "ua_protein": {
+      "name": "Protein, urine",
+      "plain": "protein in the urine",
+      "group": "urine",
+      "names": [
+        "protein urine",
+        "urine protein",
+        "protein ua",
+        "ua protein",
+        "protein, urine",
+        "protein (ua)"
+      ],
+      "measures": "This checks for protein in your urine. Usually there is little or none.",
+      "link": "https://medlineplus.gov/lab-tests/protein-in-urine/",
+      "urineNames": [
+        "protein"
+      ]
+    },
+    "ua_glucose": {
+      "name": "Glucose, urine",
+      "plain": "sugar in the urine",
+      "group": "urine",
+      "names": [
+        "glucose urine",
+        "urine glucose",
+        "glucose ua",
+        "ua glucose",
+        "glucose, urine",
+        "glucose (ua)"
+      ],
+      "measures": "This checks for sugar in your urine. Usually there is none.",
+      "link": "https://medlineplus.gov/lab-tests/glucose-in-urine-test/",
+      "urineNames": [
+        "glucose"
+      ]
+    },
+    "ua_blood": {
+      "name": "Blood, urine",
+      "plain": "blood in the urine",
+      "group": "urine",
+      "names": [
+        "blood urine",
+        "urine blood",
+        "occult blood urine",
+        "blood ua",
+        "ua blood",
+        "blood, urine",
+        "hemoglobin urine",
+        "occult blood"
+      ],
+      "measures": "This checks for small amounts of blood in your urine that you cannot see.",
+      "link": "https://medlineplus.gov/lab-tests/blood-in-urine/",
+      "urineNames": [
+        "blood",
+        "hemoglobin"
+      ]
+    },
+    "ua_leukocytes": {
+      "name": "Leukocyte esterase, urine",
+      "plain": "white cells in the urine (leukocyte esterase)",
+      "group": "urine",
+      "names": [
+        "leukocyte esterase",
+        "leukocyte esterase urine",
+        "leuk esterase",
+        "leukocytes urine",
+        "urine leukocyte esterase",
+        "le",
+        "leukocyte esterase ua"
+      ],
+      "measures": "This checks your urine for a sign of white blood cells.",
+      "link": "https://medlineplus.gov/urinalysis.html",
+      "urineNames": [
+        "leukocytes",
+        "wbc esterase"
+      ]
+    },
+    "ua_nitrite": {
+      "name": "Nitrite, urine",
+      "plain": "nitrite in the urine",
+      "group": "urine",
+      "names": [
+        "nitrite",
+        "nitrite urine",
+        "urine nitrite",
+        "nitrites",
+        "nitrite ua"
+      ],
+      "measures": "This checks your urine for nitrite, which some germs make.",
+      "link": "https://medlineplus.gov/lab-tests/nitrites-in-urine/",
+      "urineNames": []
+    },
+    "ua_ketones": {
+      "name": "Ketones, urine",
+      "plain": "ketones in the urine",
+      "group": "urine",
+      "names": [
+        "ketones",
+        "ketones urine",
+        "urine ketones",
+        "ketone",
+        "ketones ua"
+      ],
+      "measures": "Ketones are made when your body burns fat for energy. This checks for them in your urine.",
+      "link": "https://medlineplus.gov/lab-tests/ketones-in-urine/",
+      "urineNames": []
+    },
+    "urine_culture": {
+      "name": "Urine culture",
+      "plain": "urine culture",
+      "group": "urine",
+      "names": [
+        "urine culture",
+        "culture urine",
+        "urine culture routine",
+        "culture, urine"
+      ],
+      "measures": "A culture checks whether germs grow from a urine sample.",
+      "link": "https://medlineplus.gov/lab-tests/bacteria-culture-test/",
+      "urineNames": [
+        "culture"
+      ]
+    },
+    "psa": {
+      "name": "PSA",
+      "plain": "PSA",
+      "group": "other",
+      "names": [
+        "psa",
+        "prostate specific antigen",
+        "psa total",
+        "total psa",
+        "prostate-specific antigen"
+      ],
+      "measures": "PSA is a protein made by the prostate gland.",
+      "link": "https://medlineplus.gov/lab-tests/prostate-specific-antigen-psa-test/"
+    },
+    "crp": {
+      "name": "C-reactive protein (CRP)",
+      "plain": "C-reactive protein",
+      "group": "other",
+      "names": [
+        "crp",
+        "c-reactive protein",
+        "c reactive protein",
+        "hs-crp",
+        "high sensitivity crp",
+        "crp high sensitivity"
+      ],
+      "measures": "CRP is a protein your liver makes when there is swelling or irritation in your body.",
+      "link": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/"
+    },
+    "uric_acid": {
+      "name": "Uric acid",
+      "plain": "uric acid",
+      "group": "other",
+      "names": [
+        "uric acid",
+        "urate"
+      ],
+      "measures": "Uric acid is a waste made when your body breaks down some foods. Your kidneys clear it.",
+      "link": "https://medlineplus.gov/lab-tests/uric-acid-test/"
+    },
+    "hcv_ab": {
+      "name": "Hepatitis C antibody",
+      "plain": "hepatitis C antibody",
+      "group": "other",
+      "names": [
+        "hepatitis c antibody",
+        "hcv antibody",
+        "hcv ab",
+        "anti-hcv",
+        "hep c ab",
+        "hepatitis c virus antibody",
+        "hcv antibody screen"
+      ],
+      "measures": "This test looks for proteins your body makes to fight the hepatitis C virus.",
+      "link": "https://medlineplus.gov/lab-tests/hepatitis-testing/"
+    },
+    "troponin": {
+      "name": "Troponin",
+      "plain": "troponin",
+      "group": "heart",
+      "names": [
+        "troponin",
+        "troponin i",
+        "troponin t",
+        "hs troponin i",
+        "high sensitivity troponin i",
+        "troponin i hs",
+        "hs-troponin t",
+        "tni",
+        "ctni"
+      ],
+      "measures": "Troponin is a protein in heart muscle. This test checks how much is in your blood.",
+      "link": "https://medlineplus.gov/lab-tests/troponin-test/"
+    }
+  },
+  "alsoKnown": [
+    {
+      "group": "counts",
+      "names": [
+        "mcv",
+        "mch",
+        "mchc",
+        "rdw",
+        "rdw-cv",
+        "mpv",
+        "neutrophils",
+        "neutrophils %",
+        "neutrophils absolute",
+        "absolute neutrophils",
+        "anc",
+        "lymphocytes",
+        "lymphs",
+        "lymphocytes absolute",
+        "monocytes",
+        "monos",
+        "eosinophils",
+        "eos",
+        "basophils",
+        "basos",
+        "neutrophils abs",
+        "lymphocytes abs",
+        "monocytes abs",
+        "eosinophils abs",
+        "basophils abs",
+        "nrbc",
+        "immature granulocytes",
+        "segs",
+        "bands"
+      ]
+    },
+    {
+      "group": "liver",
+      "names": [
+        "globulin",
+        "a/g ratio",
+        "albumin/globulin ratio",
+        "bilirubin direct",
+        "direct bilirubin",
+        "ggt",
+        "ldh"
+      ]
+    },
+    {
+      "group": "kidney",
+      "names": [
+        "bun/creatinine ratio",
+        "bun/creat ratio",
+        "anion gap",
+        "phosphorus",
+        "osmolality"
+      ]
+    },
+    {
+      "group": "cholesterol",
+      "names": [
+        "non-hdl cholesterol",
+        "non hdl cholesterol",
+        "chol/hdl ratio",
+        "cholesterol/hdl ratio",
+        "vldl",
+        "vldl cholesterol"
+      ]
+    },
+    {
+      "group": "thyroid",
+      "names": [
+        "free t3",
+        "t3 free",
+        "t3",
+        "total t4",
+        "t4 total"
+      ]
+    },
+    {
+      "group": "vitamins",
+      "names": [
+        "folate",
+        "tibc",
+        "iron saturation",
+        "transferrin saturation",
+        "% saturation",
+        "uibc",
+        "transferrin"
+      ]
+    },
+    {
+      "group": "urine",
+      "names": [
+        "color",
+        "colour",
+        "appearance",
+        "clarity",
+        "specific gravity",
+        "sp gravity",
+        "ph",
+        "urine ph",
+        "bilirubin urine",
+        "urine bilirubin",
+        "urobilinogen",
+        "wbc urine",
+        "rbc urine",
+        "wbc/hpf",
+        "rbc/hpf",
+        "squamous epithelial cells",
+        "epithelial cells",
+        "bacteria",
+        "hyaline casts",
+        "casts",
+        "crystals",
+        "mucus"
+      ]
+    },
+    {
+      "group": "clotting",
+      "names": [
+        "pt",
+        "prothrombin time",
+        "ptt",
+        "aptt",
+        "partial thromboplastin time"
+      ]
+    },
+    {
+      "group": "other",
+      "names": [
+        "ck",
+        "creatine kinase",
+        "lipase",
+        "amylase",
+        "esr",
+        "sed rate",
+        "bnp",
+        "nt-probnp",
+        "lactate",
+        "cortisol"
+      ]
+    }
+  ]
+}

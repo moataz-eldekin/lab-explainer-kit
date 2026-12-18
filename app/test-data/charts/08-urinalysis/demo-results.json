@@ -1,0 +1,282 @@
+{
+ "chunks": {
+  "33ad1bdc32b4d2b5": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Thomas Reyes",
+     "dob": "1960-10-27",
+     "report_type": "URINALYSIS, COMPLETE",
+     "collected": "2026-11-19",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    },
+    {
+     "page": 2,
+     "patient_name": "Thomas Reyes",
+     "dob": "1960-10-27",
+     "report_type": "CHEMISTRY",
+     "collected": "2026-11-19",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    }
+   ],
+   "results": [
+    {
+     "page": 1,
+     "test": "Color",
+     "specimen": "urine",
+     "value": "Yellow",
+     "unit": null,
+     "range": "Yellow",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Color                     Yellow           Yellow"
+    },
+    {
+     "page": 1,
+     "test": "Clarity",
+     "specimen": "urine",
+     "value": "Clear",
+     "unit": null,
+     "range": "Clear",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Clarity                   Clear            Clear"
+    },
+    {
+     "page": 1,
+     "test": "Specific Gravity",
+     "specimen": "urine",
+     "value": "1.020",
+     "unit": null,
+     "range": "1.005-1.030",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Specific Gravity          1.020            1.005-1.030"
+    },
+    {
+     "page": 1,
+     "test": "pH",
+     "specimen": "urine",
+     "value": "6.0",
+     "unit": null,
+     "range": "5.0-8.0",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "pH                        6.0              5.0-8.0"
+    },
+    {
+     "page": 1,
+     "test": "Protein",
+     "specimen": "urine",
+     "value": "Trace",
+     "unit": null,
+     "range": "Negative",
+     "range_unit": null,
+     "flag": "A",
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Protein                   Trace      A     Negative"
+    },
+    {
+     "page": 1,
+     "test": "Glucose",
+     "specimen": "urine",
+     "value": "Negative",
+     "unit": null,
+     "range": "Negative",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Glucose                   Negative         Negative"
+    },
+    {
+     "page": 1,
+     "test": "Ketones",
+     "specimen": "urine",
+     "value": "Negative",
+     "unit": null,
+     "range": "Negative",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Ketones                   Negative         Negative"
+    },
+    {
+     "page": 1,
+     "test": "Blood",
+     "specimen": "urine",
+     "value": "Negative",
+     "unit": null,
+     "range": "Negative",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Blood                     Negative         Negative"
+    },
+    {
+     "page": 1,
+     "test": "Nitrite",
+     "specimen": "urine",
+     "value": "Negative",
+     "unit": null,
+     "range": "Negative",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Nitrite                   Negative         Negative"
+    },
+    {
+     "page": 1,
+     "test": "Leukocyte Esterase",
+     "specimen": "urine",
+     "value": "1+",
+     "unit": null,
+     "range": "Negative",
+     "range_unit": null,
+     "flag": "A",
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Leukocyte Esterase        1+         A     Negative"
+    },
+    {
+     "page": 2,
+     "test": "PSA, Total",
+     "specimen": "blood",
+     "value": "1.8",
+     "unit": "ng/mL",
+     "range": "0.0-4.0",
+     "range_unit": "ng/mL",
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "PSA, Total                1.8              0.0-4.0             ng/mL"
+    },
+    {
+     "page": 2,
+     "test": "Creatinine",
+     "specimen": "blood",
+     "value": "0.98",
+     "unit": "mg/dL",
+     "range": "0.70-1.30",
+     "range_unit": "mg/dL",
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Creatinine                0.98             0.70-1.30           mg/dL"
+    },
+    {
+     "page": 2,
+     "test": "eGFR",
+     "specimen": "blood",
+     "value": ">60",
+     "unit": "mL/min/1.73m2",
+     "range": ">59",
+     "range_unit": "mL/min/1.73m2",
+     "flag": null,
+     "collected": "11/19/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "eGFR                      >60              >59                 mL/min/1.73m2"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "e56a38ab6a0eeb04": {
+   "results": [
+    {
+     "id": "R1",
+     "text": "Color: Yellow, range Yellow, inside range."
+    },
+    {
+     "id": "R2",
+     "text": "Clarity: Clear, range Clear, inside range."
+    },
+    {
+     "id": "R3",
+     "text": "Specific Gravity: 1.020, range 1.005-1.030, inside range."
+    },
+    {
+     "id": "R4",
+     "text": "pH: 6.0, range 5.0-8.0, inside range."
+    },
+    {
+     "id": "R5",
+     "text": "Protein in urine: Trace, range Negative, not the expected result."
+    },
+    {
+     "id": "R6",
+     "text": "Sugar in urine: Negative, range Negative, inside range."
+    },
+    {
+     "id": "R7",
+     "text": "Ketones in urine: Negative, range Negative, inside range."
+    },
+    {
+     "id": "R8",
+     "text": "Blood in urine: Negative, range Negative, inside range."
+    },
+    {
+     "id": "R9",
+     "text": "Nitrite in urine: Negative, range Negative, inside range."
+    },
+    {
+     "id": "R10",
+     "text": "White cells in urine (leukocyte esterase): 1+, range Negative, not the expected result."
+    },
+    {
+     "id": "R11",
+     "text": "PSA: 1.8 ng/mL, range 0.0-4.0 ng/mL, inside range."
+    },
+    {
+     "id": "R12",
+     "text": "Creatinine: 0.98 mg/dL, range 0.70-1.30 mg/dL, inside range."
+    },
+    {
+     "id": "R13",
+     "text": "eGFR: >60 mL/min/1.73m2, range >59 mL/min/1.73m2, inside range."
+    }
+   ]
+  },
+  "1813c21ed7cfb3be": {
+   "groups": [
+    {
+     "group": "kidney",
+     "text": "Your creatinine and kidney filter rate (eGFR) were inside the lab's usual range."
+    },
+    {
+     "group": "urine",
+     "text": "Your color, clarity, specific gravity, pH, sugar in the urine, ketones in the urine, blood in the urine, and nitrite in the urine were inside the lab's usual range. Your protein in the urine was not the result the lab expects. Your white cells in the urine (leukocyte esterase) was not the result the lab expects."
+    },
+    {
+     "group": "other",
+     "text": "Your PSA was inside the lab's usual range."
+    }
+   ]
+  }
+ }
+}

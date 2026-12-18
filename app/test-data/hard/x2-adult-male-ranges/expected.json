@@ -1,0 +1,52 @@
+{
+  "letterBlocked": false,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "Hemoglobin",
+      "page": 1,
+      "status": "low",
+      "plant": "adult male range"
+    },
+    {
+      "test": "Hematocrit",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "WBC",
+      "page": 1,
+      "status": "normal",
+      "plant": "adults range, not children"
+    },
+    {
+      "test": "Platelets",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Ferritin",
+      "page": 1,
+      "status": "low",
+      "plant": "male range"
+    },
+    {
+      "test": "Creatinine",
+      "page": 1,
+      "status": "normal",
+      "plant": "would be high on the female range"
+    },
+    {
+      "test": "Uric Acid",
+      "page": 1,
+      "status": "high"
+    },
+    {
+      "test": "ALT",
+      "page": 1,
+      "status": "normal",
+      "plant": "would be high on the female range"
+    }
+  ]
+}

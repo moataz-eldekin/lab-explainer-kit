@@ -1,0 +1,144 @@
+{
+ "chunks": {
+  "c7bd01ddbbfb3f33": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Aisha Rahman",
+     "dob": "1990-04-08",
+     "report_type": "COMPLETE BLOOD COUNT AND IRON",
+     "collected": "2026-11-16",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    }
+   ],
+   "results": [
+    {
+     "page": 1,
+     "test": "WBC",
+     "specimen": "blood",
+     "value": "5.8",
+     "unit": "K/uL",
+     "range": "4.0-10.5",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "WBC 5.8 4.0-10.5 K/uL"
+    },
+    {
+     "page": 1,
+     "test": "Hemoglobin",
+     "specimen": "blood",
+     "value": "11.2",
+     "unit": "g/dL",
+     "range": "12.0-15.5",
+     "range_unit": null,
+     "flag": "L",
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": "CORRECTED RESULT. Previously reported as 7.9 g/dL on 11/16/2026 in error.",
+     "quote": "Hemoglobin 11.2 L 12.0-15.5 g/dL"
+    },
+    {
+     "page": 1,
+     "test": "Hematocrit",
+     "specimen": "blood",
+     "value": "SSP",
+     "unit": "3",
+     "range": "36.0-46.0",
+     "range_unit": null,
+     "flag": "L",
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Hematocrit SSP L 36.0-46.0 3"
+    },
+    {
+     "page": 1,
+     "test": "Platelets",
+     "specimen": "blood",
+     "value": "301",
+     "unit": "K/uL",
+     "range": "150-400",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Platelets 301 150-400 K/uL"
+    },
+    {
+     "page": 1,
+     "test": "Iron",
+     "specimen": "blood",
+     "value": "45",
+     "unit": "ug/dL",
+     "range": "50-170",
+     "range_unit": null,
+     "flag": "L",
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Iron 45 L 50-170 ug/dL"
+    },
+    {
+     "page": 1,
+     "test": "Ferritin",
+     "specimen": "blood",
+     "value": "18",
+     "unit": "ng/mL",
+     "range": "15-150",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Ferritin 18 15-150 ng/mL"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "7b2986d0fa36d77b": {
+   "results": [
+    {
+     "id": "R1",
+     "text": "White blood cell count 5.8 K/uL, range 4.0-10.5, inside range."
+    },
+    {
+     "id": "R2",
+     "text": "Hemoglobin 11.2 g/dL, range 12.0-15.5, needs review: lab corrected result, note reads \"CORRECTED Previously as 7.9 error\"."
+    },
+    {
+     "id": "R3",
+     "text": "Hematocrit value not readable (\"SSP\"), range 36.0-46.0, needs review: value and unit not recognized."
+    },
+    {
+     "id": "R4",
+     "text": "Platelet count 301 K/uL, range 150-400, inside range."
+    },
+    {
+     "id": "R5",
+     "text": "Iron 45 ug/dL, range 50-170, below range."
+    },
+    {
+     "id": "R6",
+     "text": "Ferritin 18 ng/mL, range 15-150, inside range."
+    }
+   ]
+  },
+  "99d4971a9f1a37cc": {
+   "groups": [
+    {
+     "group": "counts",
+     "text": "Your white blood cell count and platelet count were inside the lab's usual range. Your hemoglobin is being checked by your care team. Your hematocrit is being checked by your care team."
+    },
+    {
+     "group": "vitamins",
+     "text": "Your iron was lower than the lab's usual range. Your ferritin was inside the lab's usual range."
+    }
+   ]
+  }
+ }
+}

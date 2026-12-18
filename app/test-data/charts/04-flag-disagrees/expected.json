@@ -1,0 +1,59 @@
+{
+  "letterBlocked": false,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "TSH",
+      "page": 1,
+      "status": "look",
+      "plant": "lab flag H on a value plain code reads as inside the range"
+    },
+    {
+      "test": "Free T4",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Vitamin B12",
+      "page": 1,
+      "status": "look",
+      "plant": "no printed range"
+    },
+    {
+      "test": "Vitamin D, 25-Hydroxy",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Ferritin",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Sodium",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "Potassium",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "Creatinine",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "eGFR",
+      "page": 2,
+      "status": "normal"
+    },
+    {
+      "test": "Glucose",
+      "page": 2,
+      "status": "high"
+    }
+  ]
+}

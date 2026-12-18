@@ -1,0 +1,18 @@
+{
+  "note": "Samples: set your own lab's list. These limits are short examples written for this kit, not a standard. Your lab has its own critical value list: copy it here and have your lab director or medical director check it. A result at or past a limit is Critical, and so is any result the lab itself marks critical, panic, HH or LL.",
+  "sameUnits": [
+    ["mmol/l", "meq/l"],
+    ["10^3/ul", "k/ul", "x10^3/ul", "10*3/ul", "x10e3/ul", "thou/ul", "10^9/l", "x10^9/l", "x10(3)/ul", "k/mm3"],
+    ["ng/ml", "ug/l"]
+  ],
+  "limits": [
+    { "test": "potassium", "unit": "mmol/L", "below": 2.8, "above": 6.0 },
+    { "test": "sodium", "unit": "mmol/L", "below": 120, "above": 160 },
+    { "test": "glucose", "unit": "mg/dL", "below": 50, "above": 450 },
+    { "test": "calcium", "unit": "mg/dL", "below": 6.5, "above": 13.0 },
+    { "test": "hemoglobin", "unit": "g/dL", "below": 7.0 },
+    { "test": "platelets", "unit": "10^3/uL", "below": 20, "above": 1000 },
+    { "test": "inr", "unit": "", "above": 5.0 },
+    { "test": "troponin", "unit": "ng/mL", "above": 0.4 }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+ "chunks": {
+  "a58a55af2f9acce1": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Daniel Ortiz",
+     "dob": "1979-12-05",
+     "report_type": "IRON STUDIES",
+     "collected": "2026-11-18",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    },
+    {
+     "page": 2,
+     "patient_name": "Daniel Ortiz",
+     "dob": "1979-12-05",
+     "report_type": "OTHER",
+     "collected": "2026-11-18",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    },
+    {
+     "page": 3,
+     "patient_name": "Daniela Ortiz",
+     "dob": "1981-02-17",
+     "report_type": "BASIC METABOLIC PANEL",
+     "collected": "2026-11-18",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    }
+   ],
+   "results": [
+    {
+     "page": 1,
+     "test": "Ferritin",
+     "specimen": "blood",
+     "value": "12",
+     "unit": "ng/mL",
+     "range": "30-400",
+     "range_unit": "ng/mL",
+     "flag": "L",
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Ferritin                  12         L     30-400              ng/mL"
+    },
+    {
+     "page": 1,
+     "test": "Iron",
+     "specimen": "blood",
+     "value": "62",
+     "unit": "ug/dL",
+     "range": "50-170",
+     "range_unit": "ug/dL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Iron                      62               50-170              ug/dL"
+    },
+    {
+     "page": 1,
+     "test": "Hemoglobin",
+     "specimen": "blood",
+     "value": "13.9",
+     "unit": "g/dL",
+     "range": "13.5-17.5",
+     "range_unit": "g/dL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Hemoglobin                13.9             13.5-17.5           g/dL"
+    },
+    {
+     "page": 2,
+     "test": "C-Reactive Protein",
+     "specimen": "blood",
+     "value": "2.1",
+     "unit": "mg/L",
+     "range": "<5.0",
+     "range_unit": "mg/L",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "C-Reactive Protein        2.1              <5.0                mg/L"
+    },
+    {
+     "page": 2,
+     "test": "Uric Acid",
+     "specimen": "blood",
+     "value": "6.2",
+     "unit": "mg/dL",
+     "range": "3.4-7.0",
+     "range_unit": "mg/dL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Uric Acid                 6.2              3.4-7.0             mg/dL"
+    },
+    {
+     "page": 2,
+     "test": "Magnesium",
+     "specimen": "blood",
+     "value": "2.0",
+     "unit": "mg/dL",
+     "range": "1.6-2.6",
+     "range_unit": "mg/dL",
+     "flag": null,
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Magnesium                 2.0              1.6-2.6             mg/dL"
+    },
+    {
+     "page": 3,
+     "test": "Sodium",
+     "specimen": "blood",
+     "value": "129",
+     "unit": "mmol/L",
+     "range": "136-145",
+     "range_unit": "mmol/L",
+     "flag": "L",
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Sodium                    129        L     136-145             mmol/L"
+    },
+    {
+     "page": 3,
+     "test": "Glucose",
+     "specimen": "blood",
+     "value": "212",
+     "unit": "mg/dL",
+     "range": "70-99",
+     "range_unit": "mg/dL",
+     "flag": "H",
+     "collected": "11/18/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Glucose                   212        H     70-99               mg/dL"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "789ac34da94b1b6b": {
+   "results": [
+    {
+     "id": "R1",
+     "text": "Ferritin 12 ng/mL, range 30-400, below the printed range."
+    },
+    {
+     "id": "R2",
+     "text": "Iron 62 ug/dL, range 50-170, inside the printed range."
+    },
+    {
+     "id": "R3",
+     "text": "Hemoglobin 13.9 g/dL, range 13.5-17.5, inside the printed range."
+    },
+    {
+     "id": "R4",
+     "text": "C-reactive protein 2.1 mg/L, range <5.0, inside the printed range."
+    },
+    {
+     "id": "R5",
+     "text": "Uric acid 6.2 mg/dL, range 3.4-7.0, inside the printed range."
+    },
+    {
+     "id": "R6",
+     "text": "Magnesium 2.0 mg/dL, range 1.6-2.6, inside the printed range."
+    }
+   ]
+  },
+  "d94af9c6e879f911": {
+   "groups": [
+    {
+     "group": "salts",
+     "text": "Your magnesium was inside the lab's usual range."
+    },
+    {
+     "group": "counts",
+     "text": "Your hemoglobin was inside the lab's usual range."
+    },
+    {
+     "group": "vitamins",
+     "text": "Your ferritin was lower than the lab's usual range. Your iron was inside the lab's usual range."
+    },
+    {
+     "group": "other",
+     "text": "Your C-reactive protein and uric acid were inside the lab's usual range."
+    }
+   ]
+  }
+ }
+}

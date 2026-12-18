@@ -1,0 +1,14 @@
+{
+  "title": "Faxed hospital report",
+  "description": "Two faxed pages from another hospital, both scanned. Platelets are critical; the clotting tests were cancelled.",
+  "patient": {
+    "name": "Walter Simmons",
+    "dob": "1949-02-11",
+    "sex": "male",
+    "age": 77
+  },
+  "scanned": [
+    1,
+    2
+  ]
+}

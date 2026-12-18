@@ -1,0 +1,37 @@
+{
+  "letterBlocked": false,
+  "excludedPages": [],
+  "flags": [],
+  "results": [
+    {
+      "test": "Cholesterol, Total",
+      "page": 1,
+      "status": "high"
+    },
+    {
+      "test": "HDL Cholesterol",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Triglycerides",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "LDL Cholesterol (Calc)",
+      "page": 1,
+      "status": "high"
+    },
+    {
+      "test": "TSH",
+      "page": 1,
+      "status": "normal"
+    },
+    {
+      "test": "Vitamin D, 25-OH",
+      "page": 1,
+      "status": "low"
+    }
+  ]
+}

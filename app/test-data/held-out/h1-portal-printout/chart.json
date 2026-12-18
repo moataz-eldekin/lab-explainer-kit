@@ -1,0 +1,10 @@
+{
+  "title": "Patient portal printout",
+  "description": "A printout from a patient portal: values and ranges carry their units, and the flag is a word.",
+  "patient": {
+    "name": "Grace Whitfield",
+    "dob": "1979-06-22",
+    "sex": "female",
+    "age": 47
+  }
+}

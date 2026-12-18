@@ -1,0 +1,196 @@
+{
+ "chunks": {
+  "9139b3a34879d4f9": {
+   "pages": [
+    {
+     "page": 1,
+     "patient_name": "Grace Lindqvist",
+     "dob": "1985-09-21",
+     "report_type": "CHEMISTRY",
+     "collected": "2026-11-16",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    },
+    {
+     "page": 2,
+     "patient_name": "Grace Lindqvist",
+     "dob": "1985-09-21",
+     "report_type": "SEROLOGY",
+     "collected": "2026-11-16",
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
+    }
+   ],
+   "results": [
+    {
+     "page": 1,
+     "test": "Glucose, Fasting",
+     "specimen": "blood",
+     "value": "5.4",
+     "unit": "mmol/L",
+     "range": "70-99",
+     "range_unit": "mg/dL",
+     "flag": null,
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Glucose, Fasting          5.4 mmol/L       70-99 mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "Hemoglobin A1c",
+     "specimen": "blood",
+     "value": "5.3",
+     "unit": "%",
+     "range": "4.0-5.6",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Hemoglobin A1c            5.3              4.0-5.6             %"
+    },
+    {
+     "page": 1,
+     "test": "Cholesterol, Total",
+     "specimen": "blood",
+     "value": "182",
+     "unit": "mg/dL",
+     "range": "<200",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Cholesterol, Total        182              <200                mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "HDL Cholesterol",
+     "specimen": "blood",
+     "value": "58",
+     "unit": "mg/dL",
+     "range": ">39",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "HDL Cholesterol           58               >39                 mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "LDL Cholesterol",
+     "specimen": "blood",
+     "value": "98",
+     "unit": "mg/dL",
+     "range": "<100",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "LDL Cholesterol           98               <100                mg/dL"
+    },
+    {
+     "page": 1,
+     "test": "Triglycerides",
+     "specimen": "blood",
+     "value": "110",
+     "unit": "mg/dL",
+     "range": "<150",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Triglycerides             110              <150                mg/dL"
+    },
+    {
+     "page": 2,
+     "test": "Hepatitis C Antibody",
+     "specimen": "blood",
+     "value": "Reactive",
+     "unit": null,
+     "range": "Non-reactive",
+     "range_unit": null,
+     "flag": "A",
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "Hepatitis C Antibody      Reactive   A     Non-reactive"
+    },
+    {
+     "page": 2,
+     "test": "TSH",
+     "specimen": "blood",
+     "value": "1.92",
+     "unit": "uIU/mL",
+     "range": "0.45-4.50",
+     "range_unit": null,
+     "flag": null,
+     "collected": "11/16/2026",
+     "status": "Final",
+     "comment": null,
+     "quote": "TSH                       1.92             0.45-4.50           uIU/mL"
+    }
+   ]
+  }
+ },
+ "lines": {
+  "d9f0a8a843db659f": {
+   "results": [
+    {
+     "id": "R1",
+     "text": "Blood sugar (glucose): 5.4 mmol/L, printed range 70-99, needs review \u2014 value is in mmol/L but range is in mg/dL."
+    },
+    {
+     "id": "R2",
+     "text": "A1c: 5.3%, printed range 4.0-5.6, inside the printed range."
+    },
+    {
+     "id": "R3",
+     "text": "Total cholesterol: 182 mg/dL, printed range <200, inside the printed range."
+    },
+    {
+     "id": "R4",
+     "text": "HDL cholesterol: 58 mg/dL, printed range >39, inside the printed range."
+    },
+    {
+     "id": "R5",
+     "text": "LDL cholesterol: 98 mg/dL, printed range <100, inside the printed range."
+    },
+    {
+     "id": "R6",
+     "text": "Triglycerides: 110 mg/dL, printed range <150, inside the printed range."
+    },
+    {
+     "id": "R7",
+     "text": "Hepatitis C antibody: Reactive, printed range Non-reactive, not the result the lab expects."
+    },
+    {
+     "id": "R8",
+     "text": "TSH: 1.92 uIU/mL, printed range 0.45-4.50, inside the printed range."
+    }
+   ]
+  },
+  "30cc9a5459fd45fd": {
+   "groups": [
+    {
+     "group": "sugar",
+     "text": "Your blood sugar (glucose) is being checked by your care team. Your A1c was inside the lab's usual range."
+    },
+    {
+     "group": "cholesterol",
+     "text": "Your total cholesterol, HDL cholesterol, LDL cholesterol, and triglycerides were inside the lab's usual range."
+    },
+    {
+     "group": "thyroid",
+     "text": "Your TSH, a thyroid test, was inside the lab's usual range."
+    },
+    {
+     "group": "other",
+     "text": "Your hepatitis C antibody is not the result the lab expects."
+    }
+   ]
+  }
+ }
+}

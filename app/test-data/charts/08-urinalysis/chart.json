@@ -1,0 +1,10 @@
+{
+  "title": "Urinalysis with trace protein and 1+ leukocytes",
+  "description": "Trace protein and 1+ leukocyte esterase against Negative are Abnormal. eGFR is printed as >60.",
+  "patient": {
+    "name": "Thomas Reyes",
+    "dob": "1960-10-27",
+    "sex": "male",
+    "age": 66
+  }
+}
