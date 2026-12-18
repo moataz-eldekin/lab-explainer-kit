@@ -226,27 +226,27 @@
     },
     {
      "id": "R5",
-     "text": "Protein in the urine: Trace, range Negative, not the result the lab expects."
+     "text": "Protein in urine: Trace, range Negative, not the expected result."
     },
     {
      "id": "R6",
-     "text": "Sugar in the urine: Negative, range Negative, inside range."
+     "text": "Sugar in urine: Negative, range Negative, inside range."
     },
     {
      "id": "R7",
-     "text": "Ketones in the urine: Negative, range Negative, inside range."
+     "text": "Ketones in urine: Negative, range Negative, inside range."
     },
     {
      "id": "R8",
-     "text": "Blood in the urine: Negative, range Negative, inside range."
+     "text": "Blood in urine: Negative, range Negative, inside range."
     },
     {
      "id": "R9",
-     "text": "Nitrite in the urine: Negative, range Negative, inside range."
+     "text": "Nitrite in urine: Negative, range Negative, inside range."
     },
     {
      "id": "R10",
-     "text": "White cells in the urine (leukocyte esterase): 1+, range Negative, not the result the lab expects."
+     "text": "White cells in urine (leukocyte esterase): 1+, range Negative, not the expected result."
     },
     {
      "id": "R11",
@@ -270,7 +270,7 @@
     },
     {
      "group": "urine",
-     "text": "Your color, clarity, specific gravity, pH, sugar in the urine, ketones in the urine, blood in the urine, and nitrite in the urine were inside the lab's usual range. Your protein in the urine was not the result the lab expects. Your white cells in the urine (leukocyte esterase) was not the result the lab expects."
+     "text": "Your color, clarity, specific gravity, pH, sugar in the urine, ketones in the urine, blood in the urine, and nitrite in the urine were inside the lab's usual range. Your protein in the urine is not the result the lab expects. Your white cells in the urine (leukocyte esterase) is not the result the lab expects."
     },
     {
      "group": "other",

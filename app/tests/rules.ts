@@ -158,8 +158,10 @@ const nextRow = run([
     ],
   },
 ]);
-eq("the next row, with a name the app does not know, is not a note on the row above", nextRow.results[0].status, "normal");
-check("the next row's own note stays with it", nextRow.results[1].status === "look");
+// Third probe round: a note that names no result counts for every result in the report, even when it sits under one row.
+// Before, the comment under the hepatitis row counted for that row only, and potassium stayed Normal.
+eq("a comment under one row that names no test counts for every result", nextRow.results[0].status, "look");
+check("the row the comment sits under needs a look too", nextRow.results[1].status === "look");
 const same = run([
   { lines: ["Potassium   4.2   3.5-5.1   mmol/L"], rows: [{ test: "Potassium", value: "4.2", range: "3.5-5.1", unit: "mmol/L" }] },
   { lines: ["Sodium   140   136-145   mmol/L"], rows: [{ test: "Sodium", value: "140", range: "136-145", unit: "mmol/L" }] },
@@ -477,5 +479,54 @@ eq("a critical high result is coded HH", (obs[0].interpretation as Array<{ codin
 eq("a normal result is coded N", (obs[1].interpretation as Array<{ coding: Array<{ code: string }> }>)[0].coding[0].code, "N");
 eq("a word result is a valueString", obs[2].valueString, "Reactive");
 eq("a limit value keeps its comparator", (obs[3].valueQuantity as { comparator: string }).comparator, "<");
+
+// Third probe round: notes count across the whole report, but a status field is the header of its own page.
+{
+  const k = { test: "Potassium", value: "4.2", range: "3.5-5.1", unit: "mmol/L" };
+  const na = { test: "Sodium", value: "140", range: "136-145", unit: "mmol/L" };
+  const final = ["Report status: Final", "Potassium   4.2   3.5-5.1   mmol/L"];
+  const prelim = ["Report status: Preliminary", "Sodium   140   136-145   mmol/L"];
+  const a = run([
+    { lines: final, rows: [k] },
+    { lines: prelim, rows: [na] },
+  ]);
+  eq(
+    "a page that prints Final keeps it when another page says Preliminary",
+    a.results.map((r) => `${r.test} ${r.status}`),
+    ["Potassium normal", "Sodium look"],
+  );
+  const b = run([
+    { lines: ["Potassium   4.2   3.5-5.1   mmol/L"], rows: [k] },
+    { lines: prelim, rows: [na] },
+  ]);
+  eq(
+    "a page with no status of its own takes Preliminary from another page",
+    b.results.map((r) => `${r.test} ${r.status}`),
+    ["Potassium look", "Sodium look"],
+  );
+  const c = run([
+    { lines: ["Potassium   2.9   L   3.5-5.1   mmol/L"], rows: [{ ...k, value: "2.9", flag: "L" }] },
+    { lines: ["Sodium   140   136-145   mmol/L", "", "Critical value called to and read back by J. Lee RN."], rows: [na] },
+  ]);
+  const d = run([
+    {
+      lines: ["Platelets   18   LL   150-400   K/uL", "PT   Specimen clotted   11.9-14.5   sec", "", "CRITICAL PLT called to RN M. Ortiz, read back."],
+      rows: [
+        { test: "Platelets", value: "18", flag: "LL", range: "150-400", unit: "K/uL" },
+        { test: "PT", value: "Specimen clotted", range: "11.9-14.5", unit: "sec" },
+      ],
+    },
+  ]);
+  eq(
+    "a call note naming platelets does not make a clotted PT Critical: it stays Not ready",
+    d.results.map((r) => `${r.test} ${r.status}`),
+    ["Platelets critical", "PT not_ready"],
+  );
+  eq(
+    "a call note on page 2 makes a flagged result on page 1 Critical, and the others need a look",
+    c.results.map((r) => `${r.test} ${r.status}`),
+    ["Potassium critical", "Sodium look"],
+  );
+}
 
 done("rules");

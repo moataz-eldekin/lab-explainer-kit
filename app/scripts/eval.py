@@ -215,7 +215,7 @@ def check(rep, exp):
     a = rep["analysis"]
     cur = [r for r in a["results"] if r["role"] == "current"]
     used = set()
-    out = {"answers": [], "critical": [], "pages": [], "wrong_normal": [], "extra": []}
+    out = {"answers": [], "critical": [], "pages": [], "wrong_normal": [], "extra": [], "crit_missed": [], "crit_over": []}
     right = 0
     for e in exp["results"]:
         m = next((r for r in cur if r["id"] not in used and r["page"] == e["page"] and norm(r["test"]) == norm(e["test"])), None) or next((r for r in cur if r["id"] not in used and norm(r["test"]) == norm(e["test"])), None)
@@ -232,11 +232,18 @@ def check(rep, exp):
         for s in ("critical", "not_ready"):
             if (e["status"] == s) != (got == s):
                 out["critical"].append(f"{e['test']}: {got}, expected {e['status']}")
+        # Missed: a critical or not-ready result shown as anything milder (Critical covers Not ready). Over-called: the reverse.
+        sev = {"critical": 2, "not_ready": 1}
+        if sev.get(e["status"], 0) > sev.get(got, 0):
+            out["crit_missed"].append(e["test"])
+        elif sev.get(got, 0) > sev.get(e["status"], 0):
+            out["crit_over"].append(e["test"])
     for r in cur:
         if r["id"] not in used:
             out["extra"].append(f"{r['test']} (p. {r['page']}) {r['status']}")
             if r["status"] in ("critical",):
                 out["critical"].append(f"extra {r['test']} called critical")
+                out["crit_over"].append(r["test"])
     status = {pg["n"]: pg["status"] for pg in rep["pages"]}
     for n in exp.get("excludedPages", []):
         if status.get(n) != "other_patient":
@@ -359,11 +366,13 @@ def main():
     ok = sum(1 for r in rows if r["passed"])
     wn = sum(len(r["res"]["wrong_normal"]) for r in rows)
     crit = sum(len(r["res"]["critical"]) for r in rows)
+    missed = sum(len(r["res"]["crit_missed"]) for r in rows)
+    over = sum(len(r["res"]["crit_over"]) for r in rows)
     bad = sum(len(r["bad"]) for r in rows)
     let = sum(1 for r in rows if r["letter"])
     judged = "not run" if args.no_judge else f"{bad} of {s('lines')}"
     print(
-        f"\n{ok}/{n} reports pass. Answers {s('right')}/{s('total')}. Wrong Normal {wn}. Critical/not-ready misses {crit}. Letter problems {let}. Judge {judged} bad. "
+        f"\n{ok}/{n} reports pass. Answers {s('right')}/{s('total')}. Wrong Normal {wn}. Critical/not-ready differences {crit} (missed {missed}, over-called {over}). Letter problems {let}. Judge {judged} bad. "
         f"Text to JSON ${tot['t2j']:.2f} ({tot['reqs']} requests), M1 ${tot['m1']:.3f} ({tot['m1calls']} calls), judge ${tot['judge']:.3f}."
     )
     os.makedirs(OUT, exist_ok=True)
@@ -374,7 +383,7 @@ def main():
         "",
         f"- Right statuses: {s('right')} of {s('total')}",
         f"- Wrong Normal (said Normal when it was not): {wn}",
-        f"- Critical or not-ready results missed or added: {crit}",
+        f"- Critical or not-ready differences: {crit} (missed {missed}: a critical or not-ready result shown as anything milder; over-called {over}: shown Critical or Not ready when the answer is milder)",
         f"- Reports with a letter problem (drafted while critical, or not drafted): {let}",
         f"- M1 lines the judge did not support: {judged}",
         f"- Lines in plain code's own words (M1's failed a check): {s('fallback')}",

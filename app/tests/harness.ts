@@ -92,8 +92,10 @@ export function lazyRead(line: string): Row {
   const test = cols[0];
   const numeric = /^[<>≤≥~]?=?\s*[\d.,]+[*H]?$/.test((cols[1] ?? "").split(" ")[0]) && /^[^\s]+ (?:[a-zA-Zµ%/][\w/^.*%]*)$/.test(cols[1] ?? "");
   const [value = null, ...valueRest] = numeric ? (cols[1] ?? "").split(" ") : [cols[1] ?? null];
-  const rest = cols.slice(2).map((c) => c.replace(/^\(|\)$/g, "").replace(/^ref(?:erence)?:\s*/i, ""));
-  const isRange = (c: string) => /\d\s*(?:-|\u2013|to)\s*\d|^[<>≤≥]=?\s*\d|\d\s*$/.test(c) || /^(?:negative|non-?reactive|nonreactive|not detected|clear|yellow|none seen|no growth|normal)$/i.test(c);
+  const rest = cols.slice(2).map((c) => c.replace(/^\((.*)\)$/, "$1").replace(/^ref(?:erence)?:\s*/i, ""));
+  const isRange = (c: string) =>
+    (/\d\s*(?:-|\u2013|to)\s*\d|^[<>≤≥]=?\s*\d|\d\s*$/.test(c) && !/^mL\/min\/1\.73\s?m2$/i.test(c)) ||
+    /^(?:negative|non-?reactive|nonreactive|not detected|clear|yellow|none seen|no growth|normal)$/i.test(c);
   const range = rest.find((c) => isRange(c) && !/^(?:H|L|HH|LL|A|C|N)$/.test(c)) ?? null;
   const unitCol = rest.find((c) => c !== range && /^[a-zA-Zµ%/][a-zA-Z0-9µ/^.*%]*$|^x?10[\^*]\d\/\w+$|^mL\/min\/1\.73\s?m2$/.test(c) && !/^(?:H|L|HH|LL|A|C|N|Final)$/.test(c));
   const unit = valueRest.join(" ") || unitCol || null;

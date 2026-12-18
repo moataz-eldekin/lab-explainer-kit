@@ -19,7 +19,7 @@
      "value": "5.8",
      "unit": "K/uL",
      "range": "4.0-10.5",
-     "range_unit": null,
+     "range_unit": "K/uL",
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -33,7 +33,7 @@
      "value": "11.2",
      "unit": "g/dL",
      "range": "12.0-15.5",
-     "range_unit": null,
+     "range_unit": "g/dL",
      "flag": "L",
      "collected": "11/16/2026",
      "status": "Corrected",
@@ -61,7 +61,7 @@
      "value": "301",
      "unit": "K/uL",
      "range": "150-400",
-     "range_unit": null,
+     "range_unit": "K/uL",
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -75,7 +75,7 @@
      "value": "45",
      "unit": "ug/dL",
      "range": "50-170",
-     "range_unit": null,
+     "range_unit": "ug/dL",
      "flag": "L",
      "collected": "11/16/2026",
      "status": "Final",
@@ -89,7 +89,7 @@
      "value": "18",
      "unit": "ng/mL",
      "range": "15-150",
-     "range_unit": null,
+     "range_unit": "ng/mL",
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -100,43 +100,43 @@
   }
  },
  "lines": {
-  "5250195feb994954": {
+  "f4c8c18dc53d3d85": {
    "results": [
     {
      "id": "R1",
-     "text": "White blood cell count 5.8 K/uL, range 4.0-10.5, inside range."
+     "text": "White blood cell count 5.8 K/uL (range 4.0-10.5), needs review: corrected result, previously reported in error on 11/16/2026."
     },
     {
      "id": "R2",
-     "text": "Hemoglobin 11.2 g/dL, range 12.0-15.5, needs review: lab corrected result, previously reported in error."
+     "text": "Hemoglobin 11.2 g/dL (range 12.0-15.5), needs review: corrected result, previously reported in error on 11/16/2026."
     },
     {
      "id": "R3",
-     "text": "Hematocrit, range 36.0-46.0, needs review: no value printed, note reads SSP."
+     "text": "Hematocrit, range 36.0-46.0, needs review: no value printed; note reads \"SSP\"."
     },
     {
      "id": "R4",
-     "text": "Platelet count 301 K/uL, range 150-400, inside range."
+     "text": "Platelet count 301 K/uL (range 150-400), needs review: corrected result, previously reported in error on 11/16/2026."
     },
     {
      "id": "R5",
-     "text": "Iron 45 ug/dL, range 50-170, below range."
+     "text": "Iron 45 ug/dL (range 50-170), needs review: corrected result, previously reported in error on 11/16/2026."
     },
     {
      "id": "R6",
-     "text": "Ferritin 18 ng/mL, range 15-150, inside range."
+     "text": "Ferritin 18 ng/mL (range 15-150), needs review: corrected result, previously reported in error on 11/16/2026."
     }
    ]
   },
-  "e2067566acd1455f": {
+  "20c9f6f3aa8a0ea3": {
    "groups": [
     {
      "group": "counts",
-     "text": "Your white blood cell count and platelet count were inside the lab's usual range. Your hemoglobin: your care team is checking this result. Your hematocrit: your care team is checking this result."
+     "text": "Your white blood cell count, hemoglobin, hematocrit, and platelet count are being checked by your care team."
     },
     {
      "group": "vitamins",
-     "text": "Your iron is lower than the lab's usual range. Your ferritin was inside the lab's usual range."
+     "text": "Your iron and ferritin are being checked by your care team."
     }
    ]
   }

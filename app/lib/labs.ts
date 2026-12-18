@@ -18,7 +18,7 @@ export function normUnit(u: string | null | undefined): string {
     .replace(/\s+/g, "")
     .replace(/mcg/g, "ug")
     .replace(/\u00b3/g, "^3")
-    .replace(/\/cumm$/, "/ul")
+    .replace(/\/c(?:u)?mm$/, "/ul")
     .replace(/^gm?%$|^gm\/dl$/, "g/dl")
     .replace(/^mg%$/, "mg/dl")
     .replace(/^mm$/, "mmol/l")
@@ -83,6 +83,8 @@ const UNIT_LIST = [
   "K/uL",
   "M/uL",
   "K/mm3",
+  "K/CMM",
+  "K/cmm",
   "thou/uL",
   "mil/uL",
   "cells/uL",
@@ -275,6 +277,8 @@ export function parseRange(raw: string | null | undefined, who: Who = {}): Range
     .replace(/^\((.*)\)$/, "$1")
     .replace(/^=\s*([<>])/, "$1=")
     .trim();
+  // "0.45-4.50 (Adult)": the same as "Adult 0.45-4.50", used only when staff entered an age of 18 or more.
+  t = t.replace(/^([<>≤≥]?=?\s*\d[\d.,]*(?:\s*[-\u2013]\s*\d[\d.,]*)?)\s*\(\s*(adults?)\s*\)$/i, "$2 $1");
   // Parts: "Male: 13.5-17.5; Female: 12.0-15.5", "M 13.5-17.5 / F 12.0-15.5", "Men 3.4-7.0 Women 2.4-5.7".
   const parts = t
     .split(/\s*(?:;|\||\s\/\s|,\s(?=[A-Za-z])|(?<=\d)\s+(?=(?:adults?\s+)?(?:males?|females?|men|women|m|f|adults?|children|child|pediatric)\b\s*:?\s*[<>≤≥]?\s*\d))\s*/i)
@@ -451,7 +455,8 @@ function pieceKind(p: string): FlagRead["kind"] {
   if (/^crit\w*$/.test(w)) return "critical";
   if (Object.hasOwn(FLAG_WORD, w)) return FLAG_WORD[w];
   if (p === "N") return "normal";
-  const crit = /C|!|LL|HH|↑↑|↓↓|^P[HL]$|^<L$|^>H$/.test(p) || (p.includes("*") && /[HL]/.test(p));
+  // "***" next to a flag is the usual critical banner on a row ("L ***").
+  const crit = /C|!|LL|HH|↑↑|↓↓|^P[HL]$|^<L$|^>H$|^\*{3}$/.test(p) || (p.includes("*") && /[HL]/.test(p));
   const up = /H|↑/.test(p);
   const down = /L|↓/.test(p);
   if (crit) return up && !down ? "critical_high" : down && !up ? "critical_low" : "critical";

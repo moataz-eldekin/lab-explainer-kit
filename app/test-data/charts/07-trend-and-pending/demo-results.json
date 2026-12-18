@@ -162,11 +162,11 @@
    "results": [
     {
      "id": "R4",
-     "text": "A1c 6.6%, range 4.0-5.6%, above range; earlier 6.1% on May 12, 2026, up."
+     "text": "A1c 6.6%, range 4.0-5.6%, above range; May 12, 2026 was 6.1%."
     },
     {
      "id": "R5",
-     "text": "LDL cholesterol 118 mg/dL, range <100, above range; earlier 142 mg/dL on May 12, 2026, down."
+     "text": "LDL cholesterol 118 mg/dL, range <100, above range; May 12, 2026 was 142 mg/dL."
     },
     {
      "id": "R6",
@@ -174,11 +174,11 @@
     },
     {
      "id": "R7",
-     "text": "Creatinine 1.01 mg/dL, range 0.51-0.95, above range; earlier 0.94 mg/dL on May 12, 2026, up."
+     "text": "Creatinine 1.01 mg/dL, range 0.51-0.95, above range; May 12, 2026 was 0.94 mg/dL."
     },
     {
      "id": "R8",
-     "text": "Kidney filter rate (eGFR) 58 mL/min/1.73m2, range >59, below range."
+     "text": "eGFR 58 mL/min/1.73m2, range >59, below range."
     },
     {
      "id": "R9",
@@ -190,15 +190,15 @@
    "groups": [
     {
      "group": "kidney",
-     "text": "Your creatinine was 1.01, which is higher than the lab's usual range. It went up from 0.94 on May 12, 2026. Your kidney filter rate (eGFR) was 58, which is lower than the lab's usual range."
+     "text": "Your creatinine is 1.01, which is higher than the lab's usual range. It went up from 0.94 on May 12, 2026. Your kidney filter rate (eGFR) is 58, which is lower than the lab's usual range."
     },
     {
      "group": "sugar",
-     "text": "Your A1c was 6.6%, which is higher than the lab's usual range. It went up from 6.1% on May 12, 2026."
+     "text": "Your A1c is 6.6%, which is higher than the lab's usual range. It went up from 6.1% on May 12, 2026."
     },
     {
      "group": "cholesterol",
-     "text": "Your LDL cholesterol was 118, which is higher than the lab's usual range. It went down from 142 on May 12, 2026. Your HDL cholesterol was inside the lab's usual range."
+     "text": "Your LDL cholesterol is 118, which is higher than the lab's usual range. It went down from 142 on May 12, 2026. Your HDL cholesterol was inside the lab's usual range."
     },
     {
      "group": "urine",
