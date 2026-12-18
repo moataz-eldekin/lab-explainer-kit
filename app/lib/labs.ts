@@ -345,7 +345,8 @@ export function compareNumber(v: Extract<Parsed, { kind: "number" }>, r: Interva
   const lowOK = floorZero || L === -Infinity || (a > L && !same(a, L)) || (same(a, L) && (aOpen || r.lowIncl));
   const highOK = H === Infinity || (b < H && !same(b, H)) || (same(b, H) && (bOpen || r.highIncl));
   if (lowOK && highOK) {
-    const lowEdge = !floorZero && same(a, L) && !aOpen && r.lowIncl;
+    // A value of 0 on a range that starts at 0 is not on an edge: nothing can be lower.
+    const lowEdge = !floorZero && same(a, L) && !aOpen && r.lowIncl && !(L === 0 && a === 0);
     const highEdge = same(b, H) && !bOpen && r.highIncl;
     return lowEdge || highEdge ? "edge" : "inside";
   }
@@ -363,11 +364,13 @@ export function compareWord(v: Extract<Parsed, { kind: "word" }>, r: Extract<Ran
 
 // ---------- Flags ----------
 
-export type FlagRead = { kind: "none" | "high" | "low" | "abnormal" | "critical" | "critical_high" | "critical_low" | "unknown"; text: string };
+/** "normal" is a flag column that says the result is normal ("N", "Normal"); "none" is no flag at all. */
+export type FlagRead = { kind: "none" | "normal" | "high" | "low" | "abnormal" | "critical" | "critical_high" | "critical_low" | "unknown"; text: string };
 
 const FLAG_WORDS: Record<string, FlagRead["kind"]> = {
-  n: "none",
-  normal: "none",
+  n: "normal",
+  normal: "normal",
+  wnl: "normal",
   h: "high",
   hi: "high",
   high: "high",
@@ -386,6 +389,8 @@ const FLAG_WORDS: Record<string, FlagRead["kind"]> = {
   "**": "abnormal",
   "!": "abnormal",
   hh: "critical_high",
+  hhh: "critical_high",
+  ph: "critical_high",
   ch: "critical_high",
   "h*": "critical_high",
   "!h": "critical_high",
@@ -397,6 +402,8 @@ const FLAG_WORDS: Record<string, FlagRead["kind"]> = {
   "h crit": "critical_high",
   ">h": "critical_high",
   ll: "critical_low",
+  lll: "critical_low",
+  pl: "critical_low",
   cl: "critical_low",
   "l*": "critical_low",
   "!l": "critical_low",
@@ -411,6 +418,7 @@ const FLAG_WORDS: Record<string, FlagRead["kind"]> = {
   crit: "critical",
   critical: "critical",
   panic: "critical",
+  alert: "critical",
   "!!": "critical",
   "critical value": "critical",
   "panic value": "critical",
@@ -433,8 +441,8 @@ export function flagTokens(text: string): string[] {
   for (const tok of text.split(/[\s|]+/)) {
     const t = tok.replace(/^[([]+|[)\],;]+$/g, "");
     if (!t) continue;
-    if (/^(?:H|L|HH|LL|A|AA|C|CH|CL|H\*|L\*|\*H|\*L|!H|!L|H!|L!|N|\*|\*\*|!|!!|↑|↓)$/.test(t)) out.push(t);
-    else if (/^(?:high|low|abnormal|abn|critical|crit|panic)$/i.test(t)) out.push(t);
+    if (/^(?:H|L|HH|LL|HHH|LLL|PH|PL|<L|>H|A|AA|C|CH|CL|H\*|L\*|\*H|\*L|!H|!L|H!|L!|N|\*|\*\*|!|!!|↑|↓)$/.test(t)) out.push(t);
+    else if (/^(?:high|low|abnormal|abn|critical|crit|panic|alert|normal|wnl)$/i.test(t)) out.push(t);
   }
   return out;
 }
@@ -447,6 +455,7 @@ export function isCriticalFlag(f: FlagRead["kind"]): boolean {
 export function flagAgrees(f: FlagRead["kind"], c: Compared | "outside" | "inside"): boolean {
   switch (f) {
     case "none":
+    case "normal":
       return c === "inside";
     case "high":
     case "critical_high":

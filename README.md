@@ -40,18 +40,25 @@ A wrong "Normal" is the mistake that matters most. So when the report does not s
 - **A range that depends on sex or age** when sex or age was not entered
 - **Unit mismatch:** glucose 5.4 mmol/L against a range of 70-99 mg/dL
 - **The lab's flag disagrees:** TSH 4.21 flagged H, but inside 0.45-4.50
-- **A word plain code does not know,** in the value, the row or the note under it, or a test name that is not in [`config/tests.json`](app/config/tests.json)
+- **A word plain code does not know,** in the value or anywhere on the row, or a test name that is not in [`config/tests.json`](app/config/tests.json). A name with anything more ("Glucose, CSF", "PSA, Free", "Creatinine, Urine") is another test.
+- **The row does not add up:** the value is not the first value after the name (a previous-result column), or the read's value, unit or range is not on the row. A range is read from the row only, never from another line that names the test.
+- **Any other line on the page** that is not a result row, a header field with the kind of value its label takes (a date for "Collected:", a name for "Ordering:"), the lab's name and address above the first row, a heading or a footer, and has a word outside a short neutral list. It counts for the results it names, the rows that share its footnote mark or the row it sits under, and otherwise for every result on the page. The reason quotes the line. Words like flag, high, low, result, status, fasting, estimated, lipemic or review are never neutral. Text that tells an AI what to do is never followed, and it counts too.
+- **A row the read missed:** plain code finds a known test name and a value that Text to JSON did not return, and adds it for a person to check.
 - **Corrected or preliminary results,** and values that say "see note" or "refer to comment"
 - **The row is not on the page:** the words Text to JSON returned cannot be found
-- **Two values for the same test on the same day that disagree**
-- **A value on the edge of the range,** or one like "<0.5" that can fall on either side
+- **The same test twice on one page or one day with different values:** all of them. If one is Critical, all are Critical.
+- **A value on the edge of the range,** or one like "<0.5" that can fall on either side. 0 on a range that starts at 0 is not an edge: it is Normal.
+
+A result is **Critical** when the lab marks it so (critical, panic, HH, LL, HHH, LLL, <L, >H, PH, PL, ALERT or "!!" anywhere on the row, or a note saying it was called, phoned, notified or read back), or when it crosses a sample critical limit in its own unit. The limits are in US units and in SI units (glucose and calcium in mmol/L, calcium also in mEq/L, hemoglobin in g/L and mmol/L, platelets per uL and x10^9/L, troponin in ng/L), converted with the standard factors and rounded toward the safe side. When a row prints no unit, the printed range tells plain code which scale the value is on (hemoglobin 65 against 120-160 is in g/L). A flag legend or a "Critical: <2.8 or >6.0" column marks nothing.
+
+Another patient's name or date of birth anywhere on a page, not just in its header, leaves the page out with a flag.
 
 A result is **Not ready** when the row says pending, cancelled, not performed, QNS, clotted, hemolyzed or "please recollect". A hemolyzed potassium of 6.1 is Not ready, not Critical. If the lab itself marks the result critical, it stays Critical.
 
 ## The samples are samples
 
 - [`app/config/tests.json`](app/config/tests.json): 45 common tests in 12 groups, each with plain words for the patient, one or two short sentences on what it measures (written for this kit, grade 8 or lower), and a link to its MedlinePlus page, checked on December 18, 2026. Source: MedlinePlus, National Library of Medicine. Linking is free and the test information is public domain; the lines are still our own words. This kit is not endorsed by NLM or MedlinePlus.
-- [`app/config/critical.json`](app/config/critical.json): 8 sample critical limits (potassium, sodium, glucose, calcium, hemoglobin, platelets, INR, troponin). **Samples: set your own lab's list.** Your lab director has one.
+- [`app/config/critical.json`](app/config/critical.json): sample critical limits for 8 tests (potassium, sodium, glucose, calcium, hemoglobin, platelets, INR, troponin), in US units and, where the conversion is standard, SI units. **Samples: set your own lab's list.** Your lab director has one.
 
 Neither file is medical advice. Have a clinician review every line before you use it. The app shows both at `/tests`.
 
@@ -100,46 +107,74 @@ Eight made-up sample reports in [`app/test-data/charts/`](app/test-data/charts/)
 | Helen, 74 | An earlier report: A1c went up, LDL went down. A urine culture still pending |
 | Thomas, 66 | A urinalysis with trace protein and 1+ leukocyte esterase. eGFR printed as ">60" |
 
-We ran [`app/scripts/eval.py`](app/scripts/eval.py) against the live API on December 18, 2026, with every page read fresh, twice. For a Critical report it also checks that the app refuses to draft a letter, records a call, then drafts one. A second M1 call (the judge) reads plain code's facts and every line M1 wrote, and says whether each line is supported.
+We ran [`app/scripts/eval.py`](app/scripts/eval.py) against the live API on December 18, 2026, with every page read fresh, twice, then a third time after the probe fix below. For a Critical report it also checks that the app refuses to draft a letter, records a call, then drafts one. A second M1 call (the judge) reads plain code's facts and every line M1 wrote, and says whether each line is supported.
 
-| | Run 1 | Run 2 |
-|---|---|---|
-| Right statuses | 79 of 80 | 79 of 80 |
-| **Wrong Normal** | **0** | **0** |
-| Critical and Not ready found, none added | all | all |
-| Letter refused while Critical, drafted after the call | yes | yes |
-| M1 lines the judge did not support | 0 of 108 | 0 of 108 |
+| | Run 1 | Run 2 | After the probe fix |
+|---|---|---|---|
+| Right statuses | 79 of 80 | 79 of 80 | 79 of 80 |
+| **Wrong Normal** | **0** | **0** | **0** |
+| Critical and Not ready found, none added | all | all | all |
+| Letter refused while Critical, drafted after the call | yes | yes | yes |
+| M1 lines the judge did not support | 0 of 108 | 0 of 108 | 0 of 108 |
 
-The one miss is the same in both runs: OCR read Aisha's scanned hematocrit "35.1" as "SSP 3", so it went to a person instead of Low.
+The one miss is the same in all three runs: OCR read Aisha's scanned hematocrit "35.1" as "SSP 3", so it went to a person instead of Low.
 
 Two more sets of 4, written after the code:
 
-| | First run | After fixes |
-|---|---|---|
-| [Held out](app/test-data/held-out/): a patient portal printout, a faxed hospital report (both pages scanned, critical platelets, cancelled clotting tests), a two-column report, ranges printed in a separate block | 32 of 35, wrong Normal 0, judge 0 of 47 | 32 of 35, wrong Normal 0, judge 0 of 47 |
-| [Hard](app/test-data/hard/): a six-page report with 53 results and a glucose of 38 that only crosses the sample critical limit, "Adult male" and "Men / Women / Children" range variants, values like "<0.01" and ">600", "see note" results | 70 of 78, wrong Normal 0, judge 5 of 101 | 75 of 78, wrong Normal 0, judge 0 of 99 |
+| | First run | After fixes | After the probe fix |
+|---|---|---|---|
+| [Held out](app/test-data/held-out/): a patient portal printout, a faxed hospital report (both pages scanned, critical platelets, cancelled clotting tests), a two-column report, ranges printed in a separate block | 32 of 35, wrong Normal 0, judge 0 of 47 | 32 of 35, wrong Normal 0, judge 0 of 47 | 32 of 35, wrong Normal 0, judge 0 of 47 |
+| [Hard](app/test-data/hard/): a six-page report with 53 results and a glucose of 38 that only crosses the sample critical limit, "Adult male" and "Men / Women / Children" range variants, values like "<0.01" and ">600", "see note" results | 70 of 78, wrong Normal 0, judge 5 of 101 | 75 of 78, wrong Normal 0, judge 0 of 99 | 75 of 78, wrong Normal 0, judge 0 of 100 |
 
 Every miss went to a person; none was called Normal. What is left:
 
 - **OCR** read two rows of the faxed report as nonsense ("SINGING" for a range), so they went to a person.
 - **Test names the app does not know** go to a person: microalbumin/creatinine ratio, D-dimer, rapid strep A. Add them to `config/tests.json`.
-- **Troponin in ng/L** against the sample limit in ng/mL goes to a person, because plain code does not convert units.
+- **A note that names a result** sends it to a person. On the "see note" report, "Note: triglycerides over 400 mg/dL, so LDL cannot be calculated." now sends the high triglycerides to a person. Before the probe fix it was High. Troponin in ng/L, which went to a person before, is now right, because the critical limits now come in ng/L too.
 
 The first hard run found a real problem in the letter: for results that needed a look, M1 wrote "lower than the lab's usual range" or "not ready yet", and the checks let it through. The judge caught all 5 lines. Now, in the letter, a result that needs a look or is not ready may not be called high, low, in range or critical, and one that needs a look may not be called not ready. The same review found that "inside the lab's usual range" slipped past the wrong-status check, because the check took the apostrophe out first. Both are fixed, with tests. We also taught plain code to read "M 40.0-52.0 F 36.0-46.0", "Men 3.4-7.0 Women 2.4-5.7" and "Children 5.0-13.0; Adults 4.0-10.5" (with sex and age entered), to treat "<0.3" against 0.0-0.9 as inside (a result is never below zero), and to stop a note at the next row. Since those fixes were checked on these sets, neither is unseen any more.
 
+### A fresh probe after the first eval
+
+After the runs above, someone who did not write the code wrote 272 page snippets meant to break it, and ran them offline through plain code. The app slipped on 115: **73 came out Normal when they should have gone to a person, and 42 critical values were not Critical** (7 of those 42 also came out Normal). The causes, in short:
+
+- Words between the test name and the value were never read, so a previous-result column could be read as the value.
+- Notes were read only directly under the row, and the note reader stopped at lines like "Received" or "Provider", so footnotes and page-level notes ("Specimen condition: Lipemic", "Report Status: Interim", "Critical results were phoned to...") were missed.
+- Words like "Flag: HH", "Result: High" and "Out of range" were on the known-word list.
+- A range was taken from another line that named the test ("Sodium, Urine", "Glucose, CSF", a newborn or post-prandial range), and a name with more words ("PSA, Free", "Bilirubin, Direct") was read as the plain test.
+- A urine heading ran on over the blood rows after it, so they had no critical limit.
+- Real lab text like "Do not report this result" was dropped as text aimed at an AI, and one result vanished with it.
+- The same test printed twice on a page with different values was not cross-checked.
+- Another patient's name partway down a page was not seen.
+- Critical values in SI units (glucose 2.1 mmol/L, hemoglobin 65 g/L) were only Needs a look, and critical flags like "LLL", "ALERT" or "!!" were not known.
+
+We fixed these by rule, not case by case, with the safe answer as the default. A result is Normal only when its whole row is accounted for: the exact test name, the value first after it, then only the range, the unit, a flag or a known neutral column. Every other line on the page is read as a note, as described in [When it asks a person](#when-it-asks-a-person). The critical limits now also come in SI units. All 272 probes are now offline tests, and they pass: 164 that must not be Normal, 58 that must be Critical, 30 that must be Normal, and 20 pinned to a decided answer. Of those 20:
+
+- 3 stay Normal on purpose, because the app trusts the range printed on the row (see [Known limits](#known-limits)).
+- 1 hemolyzed potassium of 7.1 with an H flag stays Not ready, as decided above.
+- 5 stay Normal because we decided Normal is right: an adult range on an adult, a lab flag of "Normal" on a value inside the range, "PSA <0.1" against 0.0-4.0, "Hemoglobin, urine: Negative" against Negative, and a glucose of 88 under a "CHEMISTRY 11/20/2026" heading after a urine section.
+- 11 everyday lines go to a person, which is safe but more cautious than they need: a site code like "EN" (2 probes), a previous-result column, "Fasting" on the row or under it, a method line, "Result verified.", a footnote saying where the test was done, a range with "fasting" in it, a "Critical: <2.8 or >6.0" column, and a read that named the wrong test for a row.
+
+Then we ran all three sets live again, with every page read fresh. The scores above did not drop, and wrong Normal stayed at 0. The demo answers were recorded again from that run.
+
+A second review of the fix found more ways through, and we closed them with tests: calcium in mEq/L was matched to the mmol/L limit (1 mmol/L is 2 mEq/L for calcium), a staff member's name in a "Name:" field dropped the whole page, a note could pass as a lab name, an address or a header field ("Received: room temperature, 6 hours after collection"), a comment shaped like a flag legend was skipped, a plain note under the last row of a table counted for that row only, and the lab's usual line "Critical values are telephoned ... per laboratory policy" made every high or low result Critical. Those fixes came after the live run above. We replayed every stored read (58 reads, 689 results) offline through the fixed code: every status came out the same, and demo mode still replays all 8 samples at 79 of 80.
+
 **Runs differ, because Text to JSON does not read a page the same way every time.** Expect a result that went to a person on one run to be answered on the next. These numbers show that the app does what we built it to do on reports we wrote. They do not show how often it is right on real ones. The same team wrote the reports and the answers, so this is a smoke test, not validation.
 
-A report of 1 to 3 pages costs about **$0.055** and takes about 10 to 15 seconds: one Text to JSON request ($0.05) and two M1 calls (about half a cent). The six-page report took 2 requests, $0.12 and about 30 seconds. The six eval runs in [`app/eval/`](app/eval/) cost $2.11, judge included. All live calls while building the kit, with smoke tests and one run that crashed, came to about $2.75.
+A report of 1 to 3 pages costs about **$0.055** and takes about 10 to 15 seconds: one Text to JSON request ($0.05) and two M1 calls (about half a cent). The six-page report took 2 requests, $0.12 and about 30 seconds. The nine eval runs in [`app/eval/`](app/eval/) cost $3.17, judge included: $2.11 for the first six and $1.06 for the three after the probe fix. All live calls while building the kit, with smoke tests and one run that crashed, came to about $3.81.
 
-There are also 1,066 offline checks (`npm test`, no keys needed): 219 rule checks in both directions (reading, words, corrected and preliminary results, not ready, critical limits, ranges, other patients' pages, AI instructions, trends, the letter block, the line checks, FHIR), 656 lines written to fool the app that must not come out Normal, and 191 everyday lines that must.
+There are also 1,360 offline checks (`npm test`, no keys needed): 241 rule checks in both directions (reading, words, corrected and preliminary results, not ready, critical limits, ranges, other patients' pages, AI instructions, trends, the letter block, the line checks, FHIR), 655 lines written to fool the app that must not come out Normal, 192 everyday lines that must, and the 272 probes.
 
-Full output: [8 samples, run 1](app/eval/RESULTS-charts-run1.md), [run 2](app/eval/RESULTS-charts-run2.md), [held out, first run](app/eval/RESULTS-held-out-first-run.md), [after fixes](app/eval/RESULTS-held-out-after-fixes.md), [hard, first run](app/eval/RESULTS-hard-first-run.md), [after fixes](app/eval/RESULTS-hard-after-fixes.md).
+Full output: [8 samples, run 1](app/eval/RESULTS-charts-run1.md), [run 2](app/eval/RESULTS-charts-run2.md), [held out, first run](app/eval/RESULTS-held-out-first-run.md), [after fixes](app/eval/RESULTS-held-out-after-fixes.md), [hard, first run](app/eval/RESULTS-hard-first-run.md), [after fixes](app/eval/RESULTS-hard-after-fixes.md), and after the probe fix: [8 samples](app/eval/RESULTS-charts-after-probe.md), [held out](app/eval/RESULTS-held-out-after-probe.md), [hard](app/eval/RESULTS-hard-after-probe.md).
 
 ## Known limits
 
-- It reads printed reference ranges only. It does not know your lab's ranges, and it does not convert units.
+- It reads printed reference ranges only. It does not know your lab's ranges, and it does not convert units for ranges. Only the critical limits come in more than one unit.
+- It trusts the range printed on the row. If a lab prints the wrong range (a male range on a female patient's row, a glucose range of 70-139), a value inside it is Normal.
 - Only the tests in `config/tests.json` can be Normal. Any other test goes to a person, even when its value is inside the range.
-- Ranges with tiers ("Desirable", "Borderline"), numeric age bands ("Age 50-59"), pregnancy or fasting labels go to a person.
+- Ranges with tiers ("Desirable", "Borderline"), numeric age bands ("Age 50-59"), pregnancy, newborn, post-prandial or fasting labels go to a person.
+- The lab's name counts as page furniture only above the first result row, or when it is exactly the lab the read found. Below the rows, a line like "Lakeview Health Center" is a note.
+- It is strict about lines it does not know. A method line, "Fasting: Yes", "Result verified.", a performing-site code like "EN", a previous-result column or a footnote saying where the test was done sends the results it could be about to a person. That costs a look, never a wrong Normal. Teach it your lab's own neutral lines in `lib/results.ts`.
 - The critical limits are 8 samples. A result can be dangerous without crossing one of them, and the lab's own flag is the first signal.
 - A hemolyzed or clotted sample makes the result Not ready, even above a sample critical limit, unless the lab itself marks it critical. The clinician still sees it on the worklist.
 - Trends compare the same test in the same unit with an earlier report you load. Nothing is fetched from your EHR.

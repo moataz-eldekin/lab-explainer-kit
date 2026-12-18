@@ -17,7 +17,7 @@ export type Catalog = {
   alsoKnown: Array<{ group: string; names: string[] }>;
 };
 export type Limit = { test: string; unit: string; below?: number; above?: number };
-export type Critical = { note: string; sameUnits: string[][]; limits: Limit[] };
+export type Critical = { note: string; sameUnits: string[][]; notSame?: Record<string, string[]>; limits: Limit[] };
 
 const holder = globalThis as unknown as { __catalog?: Catalog; __critical?: Critical };
 const CONFIG = path.join(process.cwd(), "config");

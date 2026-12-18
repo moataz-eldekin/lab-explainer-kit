@@ -36,7 +36,7 @@
      "range_unit": null,
      "flag": "L",
      "collected": "11/16/2026",
-     "status": "Final",
+     "status": "Corrected",
      "comment": "CORRECTED RESULT. Previously reported as 7.9 g/dL on 11/16/2026 in error.",
      "quote": "Hemoglobin 11.2 L 12.0-15.5 g/dL"
     },
@@ -44,13 +44,13 @@
      "page": 1,
      "test": "Hematocrit",
      "specimen": "blood",
-     "value": "SSP",
-     "unit": "3",
+     "value": null,
+     "unit": null,
      "range": "36.0-46.0",
      "range_unit": null,
      "flag": "L",
      "collected": "11/16/2026",
-     "status": "Final",
+     "status": "SSP",
      "comment": null,
      "quote": "Hematocrit SSP L 36.0-46.0 3"
     },
@@ -100,7 +100,7 @@
   }
  },
  "lines": {
-  "7b2986d0fa36d77b": {
+  "5250195feb994954": {
    "results": [
     {
      "id": "R1",
@@ -108,11 +108,11 @@
     },
     {
      "id": "R2",
-     "text": "Hemoglobin 11.2 g/dL, range 12.0-15.5, needs review: lab corrected result, note reads \"CORRECTED Previously as 7.9 error\"."
+     "text": "Hemoglobin 11.2 g/dL, range 12.0-15.5, needs review: lab corrected result, previously reported in error."
     },
     {
      "id": "R3",
-     "text": "Hematocrit value not readable (\"SSP\"), range 36.0-46.0, needs review: value and unit not recognized."
+     "text": "Hematocrit, range 36.0-46.0, needs review: no value printed, note reads SSP."
     },
     {
      "id": "R4",
@@ -128,15 +128,15 @@
     }
    ]
   },
-  "99d4971a9f1a37cc": {
+  "e2067566acd1455f": {
    "groups": [
     {
      "group": "counts",
-     "text": "Your white blood cell count and platelet count were inside the lab's usual range. Your hemoglobin is being checked by your care team. Your hematocrit is being checked by your care team."
+     "text": "Your white blood cell count and platelet count were inside the lab's usual range. Your hemoglobin: your care team is checking this result. Your hematocrit: your care team is checking this result."
     },
     {
      "group": "vitamins",
-     "text": "Your iron was lower than the lab's usual range. Your ferritin was inside the lab's usual range."
+     "text": "Your iron is lower than the lab's usual range. Your ferritin was inside the lab's usual range."
     }
    ]
   }

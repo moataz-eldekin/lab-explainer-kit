@@ -167,7 +167,7 @@
      "value": "1.8",
      "unit": "ng/mL",
      "range": "0.0-4.0",
-     "range_unit": "ng/mL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
      "status": "Final",
@@ -181,7 +181,7 @@
      "value": "0.98",
      "unit": "mg/dL",
      "range": "0.70-1.30",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
      "status": "Final",
@@ -195,7 +195,7 @@
      "value": ">60",
      "unit": "mL/min/1.73m2",
      "range": ">59",
-     "range_unit": "mL/min/1.73m2",
+     "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
      "status": "Final",
@@ -226,27 +226,27 @@
     },
     {
      "id": "R5",
-     "text": "Protein in urine: Trace, range Negative, not the expected result."
+     "text": "Protein in the urine: Trace, range Negative, not the result the lab expects."
     },
     {
      "id": "R6",
-     "text": "Sugar in urine: Negative, range Negative, inside range."
+     "text": "Sugar in the urine: Negative, range Negative, inside range."
     },
     {
      "id": "R7",
-     "text": "Ketones in urine: Negative, range Negative, inside range."
+     "text": "Ketones in the urine: Negative, range Negative, inside range."
     },
     {
      "id": "R8",
-     "text": "Blood in urine: Negative, range Negative, inside range."
+     "text": "Blood in the urine: Negative, range Negative, inside range."
     },
     {
      "id": "R9",
-     "text": "Nitrite in urine: Negative, range Negative, inside range."
+     "text": "Nitrite in the urine: Negative, range Negative, inside range."
     },
     {
      "id": "R10",
-     "text": "White cells in urine (leukocyte esterase): 1+, range Negative, not the expected result."
+     "text": "White cells in the urine (leukocyte esterase): 1+, range Negative, not the result the lab expects."
     },
     {
      "id": "R11",
@@ -258,7 +258,7 @@
     },
     {
      "id": "R13",
-     "text": "eGFR: >60 mL/min/1.73m2, range >59 mL/min/1.73m2, inside range."
+     "text": "Kidney filter rate (eGFR): >60 mL/min/1.73m2, range >59 mL/min/1.73m2, inside range."
     }
    ]
   },

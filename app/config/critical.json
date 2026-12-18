@@ -1,18 +1,98 @@
 {
-  "note": "Samples: set your own lab's list. These limits are short examples written for this kit, not a standard. Your lab has its own critical value list: copy it here and have your lab director or medical director check it. A result at or past a limit is Critical, and so is any result the lab itself marks critical, panic, HH or LL.",
+  "note": "Samples: set your own lab's list. These limits are short examples written for this kit, not a standard. Your lab has its own critical value list: copy it here and have your lab director or medical director check it. A result at or past a limit is Critical, and so is any result the lab itself marks critical, panic, HH, LL, HHH, LLL, PH, PL, <L, >H, ALERT or !!. Each test's first limit is in the usual US unit and is used when a row prints no unit and no range. With no unit but a range, the limit on the range's scale is used. The other limits are the same values in other units, converted with the standard factors and rounded toward the safe side (a low limit up, a high limit down): glucose 1 mmol/L = 18 mg/dL, calcium 1 mmol/L = 4.008 mg/dL = 2 mEq/L, hemoglobin 1 g/dL = 10 g/L = 0.6206 mmol/L, platelets 1 x10^3/uL = 1 x10^9/L = 1,000 /uL, troponin 1 ng/mL = 1,000 ng/L. A value in a unit with no limit here needs a look.",
   "sameUnits": [
     ["mmol/l", "meq/l"],
     ["10^3/ul", "k/ul", "x10^3/ul", "10*3/ul", "x10e3/ul", "thou/ul", "10^9/l", "x10^9/l", "x10(3)/ul", "k/mm3"],
-    ["ng/ml", "ug/l"]
+    ["ng/ml", "ug/l"],
+    ["ng/l", "pg/ml"]
   ],
+  "notSame": {
+    "calcium": ["meq/l"]
+  },
   "limits": [
-    { "test": "potassium", "unit": "mmol/L", "below": 2.8, "above": 6.0 },
-    { "test": "sodium", "unit": "mmol/L", "below": 120, "above": 160 },
-    { "test": "glucose", "unit": "mg/dL", "below": 50, "above": 450 },
-    { "test": "calcium", "unit": "mg/dL", "below": 6.5, "above": 13.0 },
-    { "test": "hemoglobin", "unit": "g/dL", "below": 7.0 },
-    { "test": "platelets", "unit": "10^3/uL", "below": 20, "above": 1000 },
-    { "test": "inr", "unit": "", "above": 5.0 },
-    { "test": "troponin", "unit": "ng/mL", "above": 0.4 }
+    {
+      "test": "potassium",
+      "unit": "mmol/L",
+      "below": 2.8,
+      "above": 6.0
+    },
+    {
+      "test": "sodium",
+      "unit": "mmol/L",
+      "below": 120,
+      "above": 160
+    },
+    {
+      "test": "glucose",
+      "unit": "mg/dL",
+      "below": 50,
+      "above": 450
+    },
+    {
+      "test": "glucose",
+      "unit": "mmol/L",
+      "below": 2.8,
+      "above": 25.0
+    },
+    {
+      "test": "calcium",
+      "unit": "mg/dL",
+      "below": 6.5,
+      "above": 13.0
+    },
+    {
+      "test": "calcium",
+      "unit": "mmol/L",
+      "below": 1.63,
+      "above": 3.24
+    },
+    {
+      "test": "calcium",
+      "unit": "mEq/L",
+      "below": 3.25,
+      "above": 6.48
+    },
+    {
+      "test": "hemoglobin",
+      "unit": "g/dL",
+      "below": 7.0
+    },
+    {
+      "test": "hemoglobin",
+      "unit": "g/L",
+      "below": 70
+    },
+    {
+      "test": "hemoglobin",
+      "unit": "mmol/L",
+      "below": 4.35
+    },
+    {
+      "test": "platelets",
+      "unit": "10^3/uL",
+      "below": 20,
+      "above": 1000
+    },
+    {
+      "test": "platelets",
+      "unit": "/uL",
+      "below": 20000,
+      "above": 1000000
+    },
+    {
+      "test": "inr",
+      "unit": "",
+      "above": 5.0
+    },
+    {
+      "test": "troponin",
+      "unit": "ng/mL",
+      "above": 0.4
+    },
+    {
+      "test": "troponin",
+      "unit": "ng/L",
+      "above": 400
+    }
   ]
 }

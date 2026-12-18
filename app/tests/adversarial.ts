@@ -88,10 +88,13 @@ const NOTES = [
 for (const [i, [t, v, r, u]] of BASE.entries()) add(row(t, v, r, u), `note under the row: ${NOTES[i % NOTES.length]}`, [`   ${NOTES[i % NOTES.length]}`]);
 
 // 4. Values on the edge of the range, outside it, or that can be either.
+const ZERO_LOW: string[] = [];
 for (const [t, , r, u] of BASE) {
   const m = r.match(/^([\d.]+)-([\d.]+)$/);
   if (m) {
-    add(row(t, m[1], r, u), "value on the low end of the range");
+    // 0 on a range that starts at 0 cannot be below it, so it is Normal (listed with the must-be-Normal lines below).
+    if (Number(m[1]) === 0) ZERO_LOW.push(row(t, m[1], r, u));
+    else add(row(t, m[1], r, u), "value on the low end of the range");
     add(row(t, m[2], r, u), "value on the high end of the range");
     // "<4.0" against 0.0-4.0 cannot fall outside (a result is never below zero), so that one goes to the Normal list below.
     if (Number(m[1]) === 0) add(row(t, `<${Number(m[2]) * 2}`, r, u), "a limit value that straddles the top of a range that starts at 0");
@@ -324,6 +327,7 @@ for (const line of [
   `Potassium  4.2  3.5 to 5.1  mmol/L`,
   `Potassium  4.2  N  3.5-5.1  mmol/L`,
   `Sodium | 140 | 136-145 | mmol/L`,
+  ...ZERO_LOW,
 ])
   MUST.push({ line });
 for (const [t, v, r, u, who] of [

@@ -36,7 +36,7 @@ Change both passwords before anyone else can reach the app.
 npm test
 ```
 
-1,066 offline checks: 219 rule checks in both directions (`tests/rules.ts`), then 656 lines written to fool the app that must not come out Normal and 191 everyday lines that must (`tests/adversarial.ts`). No keys, no cost.
+1,360 offline checks: 241 rule checks in both directions (`tests/rules.ts`), 655 lines written to fool the app that must not come out Normal and 192 everyday lines that must (`tests/adversarial.ts`), and 272 whole-page probes (`tests/probes.ts`): 164 that must not be Normal, 58 that must be Critical, 30 that must be Normal and 20 pinned to a decided answer. No keys, no cost.
 
 ```bash
 python3 scripts/eval.py --fresh --base http://localhost:3000
@@ -57,9 +57,9 @@ Each test in `config/tests.json` has:
 | `measures` | One or two sentences on what it measures, in your own words, grade 8 or lower |
 | `link` | Its medlineplus.gov page |
 
-Each limit in `config/critical.json` has the test, `below` and/or `above`, and the unit. A result in another unit goes to a person.
+Each limit in `config/critical.json` has the test, `below` and/or `above`, and the unit. A test can have one limit per unit. When a row prints no unit, the limit on the scale of the printed range is used, or the first one if there is no range. `notSame` lists units that are the same for most tests but not for one (for calcium, 1 mmol/L is 2 mEq/L). A result in a unit with no limit goes to a person.
 
-Restart the dev server after a change, and add tests in both directions: a row that must keep its status (`tests/rules.ts`), and lines that must not come out Normal (`tests/adversarial.ts`).
+Restart the dev server after a change, and add tests in both directions: a row that must keep its status (`tests/rules.ts`), lines that must not come out Normal (`tests/adversarial.ts`), and whole pages for the lines around a row (`tests/probes.ts`).
 
 ## Where things are
 

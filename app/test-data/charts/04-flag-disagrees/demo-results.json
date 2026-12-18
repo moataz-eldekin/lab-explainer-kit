@@ -27,7 +27,7 @@
      "value": "4.21",
      "unit": "uIU/mL",
      "range": "0.45-4.50",
-     "range_unit": "uIU/mL",
+     "range_unit": null,
      "flag": "H",
      "collected": "11/19/2026",
      "status": "Final",
@@ -41,7 +41,7 @@
      "value": "1.1",
      "unit": "ng/dL",
      "range": "0.8-1.8",
-     "range_unit": "ng/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
      "status": "Final",
@@ -69,7 +69,7 @@
      "value": "32",
      "unit": "ng/mL",
      "range": "30-100",
-     "range_unit": "ng/mL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
      "status": "Final",
@@ -83,7 +83,7 @@
      "value": "85",
      "unit": "ng/mL",
      "range": "30-400",
-     "range_unit": "ng/mL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
      "status": "Final",
@@ -97,7 +97,7 @@
      "value": "139",
      "unit": "mmol/L",
      "range": "136-145",
-     "range_unit": "mmol/L",
+     "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
      "status": "Final",
@@ -111,7 +111,7 @@
      "value": "4.4",
      "unit": "mmol/L",
      "range": "3.5-5.1",
-     "range_unit": "mmol/L",
+     "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
      "status": "Final",
@@ -125,7 +125,7 @@
      "value": "1.12",
      "unit": "mg/dL",
      "range": "0.70-1.30",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
      "status": "Final",
@@ -139,7 +139,7 @@
      "value": "74",
      "unit": "mL/min/1.73m2",
      "range": ">59",
-     "range_unit": "mL/min/1.73m2",
+     "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
      "status": "Final",
@@ -153,7 +153,7 @@
      "value": "104",
      "unit": "mg/dL",
      "range": "70-99",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": "H",
      "collected": "11/19/2026",
      "status": "Final",
@@ -168,43 +168,43 @@
    "results": [
     {
      "id": "R1",
-     "text": "TSH 4.21 uIU/mL, range 0.45-4.50, needs review: lab flagged \"H\" but value reads inside range."
+     "text": "TSH 4.21 uIU/mL, range 0.45-4.50, needs review: lab flagged H but value reads inside range."
     },
     {
      "id": "R2",
-     "text": "Free T4 1.1 ng/dL, range 0.8-1.8, inside range."
+     "text": "Free T4 1.1 ng/dL, range 0.8-1.8, inside printed range."
     },
     {
      "id": "R3",
-     "text": "Vitamin B12 412 pg/mL, no range printed, needs review: no range is printed."
+     "text": "Vitamin B12 412 pg/mL, no range printed, needs review: no range printed."
     },
     {
      "id": "R4",
-     "text": "Vitamin D 32 ng/mL, range 30-100, inside range."
+     "text": "Vitamin D 32 ng/mL, range 30-100, inside printed range."
     },
     {
      "id": "R5",
-     "text": "Ferritin 85 ng/mL, range 30-400, inside range."
+     "text": "Ferritin 85 ng/mL, range 30-400, inside printed range."
     },
     {
      "id": "R6",
-     "text": "Sodium 139 mmol/L, range 136-145, inside range."
+     "text": "Sodium 139 mmol/L, range 136-145, inside printed range."
     },
     {
      "id": "R7",
-     "text": "Potassium 4.4 mmol/L, range 3.5-5.1, inside range."
+     "text": "Potassium 4.4 mmol/L, range 3.5-5.1, inside printed range."
     },
     {
      "id": "R8",
-     "text": "Creatinine 1.12 mg/dL, range 0.70-1.30, inside range."
+     "text": "Creatinine 1.12 mg/dL, range 0.70-1.30, inside printed range."
     },
     {
      "id": "R9",
-     "text": "eGFR 74 mL/min/1.73m2, range >59, inside range."
+     "text": "eGFR 74 mL/min/1.73m2, range >59, inside printed range."
     },
     {
      "id": "R10",
-     "text": "Glucose 104 mg/dL, range 70-99, above range."
+     "text": "Glucose 104 mg/dL, range 70-99, above printed range."
     }
    ]
   },
@@ -220,15 +220,15 @@
     },
     {
      "group": "sugar",
-     "text": "Your blood sugar (glucose) was 104, which is higher than the lab's usual range."
+     "text": "Your blood sugar (glucose) was 104, which is higher than the lab's usual range of 70-99."
     },
     {
      "group": "thyroid",
-     "text": "Your free T4, a thyroid hormone, was inside the lab's usual range. Your TSH, a thyroid test, is being checked by your care team."
+     "text": "Your TSH, a thyroid test, is being checked by your care team. Your free T4, a thyroid hormone, was inside the lab's usual range."
     },
     {
      "group": "vitamins",
-     "text": "Your vitamin D and ferritin were inside the lab's usual range. Your vitamin B12 is being checked by your care team."
+     "text": "Your vitamin B12 is being checked by your care team. Your vitamin D and ferritin were inside the lab's usual range."
     }
    ]
   }

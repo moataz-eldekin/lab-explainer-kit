@@ -28,6 +28,7 @@ export const FLAG_LABELS: Record<PageFlagKind, string> = {
   injection: "Text aimed at an AI",
   low_ocr: "Hard to read",
   no_results: "No results",
+  unread_row: "Row the read missed",
 };
 
 export const TREND_WORDS = { up: "Up", down: "Down", same: "Same" } as const;

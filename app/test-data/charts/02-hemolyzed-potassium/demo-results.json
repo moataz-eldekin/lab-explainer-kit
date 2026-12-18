@@ -27,7 +27,7 @@
      "value": "141",
      "unit": "mmol/L",
      "range": "136-145",
-     "range_unit": null,
+     "range_unit": "mmol/L",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -41,7 +41,7 @@
      "value": "6.1",
      "unit": "mmol/L",
      "range": "3.5-5.1",
-     "range_unit": null,
+     "range_unit": "mmol/L",
      "flag": "H",
      "collected": "11/17/2026",
      "status": "Final",
@@ -55,7 +55,7 @@
      "value": "102",
      "unit": "mmol/L",
      "range": "98-107",
-     "range_unit": null,
+     "range_unit": "mmol/L",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -69,7 +69,7 @@
      "value": "26",
      "unit": "mmol/L",
      "range": "22-29",
-     "range_unit": null,
+     "range_unit": "mmol/L",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -83,7 +83,7 @@
      "value": "14",
      "unit": "mg/dL",
      "range": "8-23",
-     "range_unit": null,
+     "range_unit": "mg/dL",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -97,7 +97,7 @@
      "value": "1.04",
      "unit": "mg/dL",
      "range": "0.70-1.30",
-     "range_unit": null,
+     "range_unit": "mg/dL",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -111,7 +111,7 @@
      "value": "88",
      "unit": "mg/dL",
      "range": "70-99",
-     "range_unit": null,
+     "range_unit": "mg/dL",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -125,7 +125,7 @@
      "value": "9.6",
      "unit": "mg/dL",
      "range": "8.6-10.3",
-     "range_unit": null,
+     "range_unit": "mg/dL",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -139,7 +139,7 @@
      "value": "4.3",
      "unit": "g/dL",
      "range": "3.5-5.2",
-     "range_unit": null,
+     "range_unit": "g/dL",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -153,7 +153,7 @@
      "value": "7.1",
      "unit": "g/dL",
      "range": "6.0-8.3",
-     "range_unit": null,
+     "range_unit": "g/dL",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -167,7 +167,7 @@
      "value": "64",
      "unit": "U/L",
      "range": "7-52",
-     "range_unit": null,
+     "range_unit": "U/L",
      "flag": "H",
      "collected": "11/17/2026",
      "status": "Final",
@@ -181,7 +181,7 @@
      "value": "35",
      "unit": "U/L",
      "range": "10-40",
-     "range_unit": null,
+     "range_unit": "U/L",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -195,7 +195,7 @@
      "value": "88",
      "unit": "U/L",
      "range": "40-129",
-     "range_unit": null,
+     "range_unit": "U/L",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -209,7 +209,7 @@
      "value": "0.7",
      "unit": "mg/dL",
      "range": "0.1-1.2",
-     "range_unit": null,
+     "range_unit": "mg/dL",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -223,7 +223,7 @@
      "value": "7.2",
      "unit": "K/uL",
      "range": "4.0-10.5",
-     "range_unit": null,
+     "range_unit": "K/uL",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -237,7 +237,7 @@
      "value": "15.1",
      "unit": "g/dL",
      "range": "13.5-17.5",
-     "range_unit": null,
+     "range_unit": "g/dL",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -251,7 +251,7 @@
      "value": "44.6",
      "unit": "%",
      "range": "39.0-50.0",
-     "range_unit": null,
+     "range_unit": "%",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -265,7 +265,7 @@
      "value": "212",
      "unit": "K/uL",
      "range": "150-400",
-     "range_unit": null,
+     "range_unit": "K/uL",
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -280,7 +280,7 @@
    "results": [
     {
      "id": "R1",
-     "text": "Sodium 141 mmol/L, range 136-145, within range."
+     "text": "Sodium 141 mmol/L (136-145), in range."
     },
     {
      "id": "R2",
@@ -288,67 +288,67 @@
     },
     {
      "id": "R3",
-     "text": "Chloride 102 mmol/L, range 98-107, within range."
+     "text": "Chloride 102 mmol/L (98-107), in range."
     },
     {
      "id": "R4",
-     "text": "Carbon dioxide 26 mmol/L, range 22-29, within range."
+     "text": "Carbon dioxide 26 mmol/L (22-29), in range."
     },
     {
      "id": "R5",
-     "text": "Urea nitrogen 14 mg/dL, range 8-23, within range."
+     "text": "Urea nitrogen 14 mg/dL (8-23), in range."
     },
     {
      "id": "R6",
-     "text": "Creatinine 1.04 mg/dL, range 0.70-1.30, within range."
+     "text": "Creatinine 1.04 mg/dL (0.70-1.30), in range."
     },
     {
      "id": "R7",
-     "text": "Glucose 88 mg/dL, range 70-99, within range."
+     "text": "Glucose 88 mg/dL (70-99), in range."
     },
     {
      "id": "R8",
-     "text": "Calcium 9.6 mg/dL, range 8.6-10.3, within range."
+     "text": "Calcium 9.6 mg/dL (8.6-10.3), in range."
     },
     {
      "id": "R9",
-     "text": "Albumin 4.3 g/dL, range 3.5-5.2, within range."
+     "text": "Albumin 4.3 g/dL (3.5-5.2), in range."
     },
     {
      "id": "R10",
-     "text": "Total protein 7.1 g/dL, range 6.0-8.3, within range."
+     "text": "Total protein 7.1 g/dL (6.0-8.3), in range."
     },
     {
      "id": "R11",
-     "text": "ALT 64 U/L, range 7-52, above range."
+     "text": "ALT 64 U/L (7-52), above range."
     },
     {
      "id": "R12",
-     "text": "AST 35 U/L, range 10-40, within range."
+     "text": "AST 35 U/L (10-40), in range."
     },
     {
      "id": "R13",
-     "text": "Alkaline phosphatase 88 U/L, range 40-129, within range."
+     "text": "Alkaline phosphatase 88 U/L (40-129), in range."
     },
     {
      "id": "R14",
-     "text": "Bilirubin 0.7 mg/dL, range 0.1-1.2, within range."
+     "text": "Bilirubin 0.7 mg/dL (0.1-1.2), in range."
     },
     {
      "id": "R15",
-     "text": "WBC 7.2 K/uL, range 4.0-10.5, within range."
+     "text": "WBC 7.2 K/uL (4.0-10.5), in range."
     },
     {
      "id": "R16",
-     "text": "Hemoglobin 15.1 g/dL, range 13.5-17.5, within range."
+     "text": "Hemoglobin 15.1 g/dL (13.5-17.5), in range."
     },
     {
      "id": "R17",
-     "text": "Hematocrit 44.6%, range 39.0-50.0, within range."
+     "text": "Hematocrit 44.6% (39.0-50.0), in range."
     },
     {
      "id": "R18",
-     "text": "Platelet count 212 K/uL, range 150-400, within range."
+     "text": "Platelets 212 K/uL (150-400), in range."
     }
    ]
   },

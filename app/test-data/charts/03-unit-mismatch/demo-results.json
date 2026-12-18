@@ -136,39 +136,39 @@
   }
  },
  "lines": {
-  "d9f0a8a843db659f": {
+  "eb853184fc8fb693": {
    "results": [
     {
      "id": "R1",
-     "text": "Blood sugar (glucose): 5.4 mmol/L, printed range 70-99, needs review \u2014 value is in mmol/L but range is in mg/dL."
+     "text": "Blood sugar (glucose): 5.4 mmol/L, printed range 70-99, needs review \u2014 value in mmol/L but range in mg/dL."
     },
     {
      "id": "R2",
-     "text": "A1c: 5.3%, printed range 4.0-5.6, inside the printed range."
+     "text": "A1c: 5.3%, printed range 4.0-5.6, inside range."
     },
     {
      "id": "R3",
-     "text": "Total cholesterol: 182 mg/dL, printed range <200, inside the printed range."
+     "text": "Total cholesterol: 182 mg/dL, printed range <200, inside range."
     },
     {
      "id": "R4",
-     "text": "HDL cholesterol: 58 mg/dL, printed range >39, inside the printed range."
+     "text": "HDL cholesterol: 58 mg/dL, printed range >39, inside range."
     },
     {
      "id": "R5",
-     "text": "LDL cholesterol: 98 mg/dL, printed range <100, inside the printed range."
+     "text": "LDL cholesterol: 98 mg/dL, printed range <100, inside range."
     },
     {
      "id": "R6",
-     "text": "Triglycerides: 110 mg/dL, printed range <150, inside the printed range."
+     "text": "Triglycerides: 110 mg/dL, printed range <150, inside range."
     },
     {
      "id": "R7",
-     "text": "Hepatitis C antibody: Reactive, printed range Non-reactive, not the result the lab expects."
+     "text": "Hepatitis C antibody: Reactive, printed range Non-reactive, outside range."
     },
     {
      "id": "R8",
-     "text": "TSH: 1.92 uIU/mL, printed range 0.45-4.50, inside the printed range."
+     "text": "TSH: 1.92 uIU/mL, printed range 0.45-4.50, inside range."
     }
    ]
   },
@@ -188,7 +188,7 @@
     },
     {
      "group": "other",
-     "text": "Your hepatitis C antibody is not the result the lab expects."
+     "text": "Your hepatitis C antibody was not the result the lab expects."
     }
    ]
   }
