@@ -393,7 +393,10 @@ def main():
         problems = [f"{k}: {x}" for k in ("answers", "critical", "pages") for x in r["res"][k]] + [f"letter: {x}" for x in r["letter"]] + [f"judge: {x}" for x in r["bad"]]
         if problems:
             out += [f"### {r['key']}", ""] + [f"- {x}" for x in problems] + [""]
-    open(os.path.join(OUT, args.out), "w").write("\n".join(out))
+    # --out is a file name inside eval/, or a path with a folder in it (relative to where you run the script).
+    path = args.out if os.path.dirname(args.out) else os.path.join(OUT, args.out)
+    open(path, "w").write("\n".join(out))
+    print(f"Wrote {path}")
 
 
 if __name__ == "__main__":

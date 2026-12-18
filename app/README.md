@@ -36,7 +36,7 @@ Change both passwords before anyone else can reach the app.
 npm test
 ```
 
-1,360 offline checks: 241 rule checks in both directions (`tests/rules.ts`), 655 lines written to fool the app that must not come out Normal and 192 everyday lines that must (`tests/adversarial.ts`), and 272 whole-page probes (`tests/probes.ts`): 164 that must not be Normal, 58 that must be Critical, 30 that must be Normal and 20 pinned to a decided answer. No keys, no cost.
+1,740 offline checks: 268 rule checks in both directions (`tests/rules.ts`), 655 lines written to fool the app that must not come out Normal and 192 everyday lines that must (`tests/adversarial.ts`), 272 whole-page probes from the first probe round (`tests/probes.ts`) and 353 from the second (`tests/probes2.ts`). Each probe has a direction: must be Critical, must not be Normal, must be Normal, or must not be Critical. No keys, no cost.
 
 ```bash
 python3 scripts/eval.py --fresh --base http://localhost:3000
@@ -57,9 +57,9 @@ Each test in `config/tests.json` has:
 | `measures` | One or two sentences on what it measures, in your own words, grade 8 or lower |
 | `link` | Its medlineplus.gov page |
 
-Each limit in `config/critical.json` has the test, `below` and/or `above`, and the unit. A test can have one limit per unit. When a row prints no unit, the limit on the scale of the printed range is used, or the first one if there is no range. `notSame` lists units that are the same for most tests but not for one (for calcium, 1 mmol/L is 2 mEq/L). A result in a unit with no limit goes to a person.
+Each limit in `config/critical.json` has the test, `below` and/or `above`, and the unit. A test can have one limit per unit. Each limit also has `ref` (the usual range on that scale) and `plausible` (the values a result can take on it). When a row prints no unit, only the scales the value can be on are used, and of those the one whose `ref` is nearest the printed range. With no range, crossing any of them counts. `notSame` lists units that are the same for most tests but not for one (for calcium, 1 mmol/L is 2 mEq/L), and `alsoSame` lists units that are the same for one test (for platelets, g/L, 10^9/L and 10^3/uL). A result in a unit with no limit goes to a person.
 
-Restart the dev server after a change, and add tests in both directions: a row that must keep its status (`tests/rules.ts`), lines that must not come out Normal (`tests/adversarial.ts`), and whole pages for the lines around a row (`tests/probes.ts`).
+Restart the dev server after a change, and add tests in both directions: a row that must keep its status (`tests/rules.ts`), lines that must not come out Normal (`tests/adversarial.ts`), and whole pages for the lines around a row (`tests/probes2.ts`). To teach it a neutral line your lab prints, add an exact shape for it in `lib/results.ts`, with a test that the same line with a finding in it still goes to a person.
 
 ## Where things are
 

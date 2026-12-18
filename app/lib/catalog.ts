@@ -16,8 +16,9 @@ export type Catalog = {
   tests: Record<string, TestInfo>;
   alsoKnown: Array<{ group: string; names: string[] }>;
 };
-export type Limit = { test: string; unit: string; below?: number; above?: number };
-export type Critical = { note: string; sameUnits: string[][]; notSame?: Record<string, string[]>; limits: Limit[] };
+/** `ref` is a usual adult range in this unit and `plausible` the values that make sense in it: both pick the unit when none is printed. */
+export type Limit = { test: string; unit: string; below?: number; above?: number; ref?: [number, number]; plausible?: [number, number] };
+export type Critical = { note: string; sameUnits: string[][]; notSame?: Record<string, string[]>; alsoSame?: Record<string, string[][]>; limits: Limit[] };
 
 const holder = globalThis as unknown as { __catalog?: Catalog; __critical?: Critical };
 const CONFIG = path.join(process.cwd(), "config");

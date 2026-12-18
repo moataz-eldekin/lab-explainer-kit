@@ -17,7 +17,13 @@ export function normUnit(u: string | null | undefined): string {
     .replace(/[µμ]/g, "u")
     .replace(/\s+/g, "")
     .replace(/mcg/g, "ug")
-    .replace(/^(?:x)?10(?:\^|\*|e|\()?3\)?(?=\/)|^thou(?=\/)|^k(?=\/(?:ul|mm3))/, "10^3")
+    .replace(/\u00b3/g, "^3")
+    .replace(/\/cumm$/, "/ul")
+    .replace(/^gm?%$|^gm\/dl$/, "g/dl")
+    .replace(/^mg%$/, "mg/dl")
+    .replace(/^mm$/, "mmol/l")
+    .replace(/^(?:x)?10(?:\^|\*|e|\()?4\)?(?=\/ul$)/, "10^4")
+    .replace(/^(?:x)?10(?:\^|\*|e|\()?3\)?(?=\/)|^thou(?=\/)|^k(?=\/(?:ul|mm3))|^x?1000(?=\/ul$)|^10x3(?=\/ul$)/, "10^3")
     .replace(/^(?:x)?10(?:\^|\*|e|\()?6\)?(?=\/)|^mil(?=\/)|^m(?=\/ul)/, "10^6")
     .replace(/^(?:x)?10(?:\^|\*|e|\()?9\)?(?=\/l$)/, "10^9")
     .replace(/\/mm3$/, "/ul")
@@ -55,6 +61,22 @@ const UNIT_LIST = [
   "10*3/uL",
   "10*6/uL",
   "x10^9/L",
+  "x10e9/L",
+  "x10^4/uL",
+  "x10\u00b3/\u00b5L",
+  "x10\u00b3/uL",
+  "10\u00b3/\u00b5L",
+  "10\u00b3/uL",
+  "x1000/uL",
+  "10x3/uL",
+  "/cumm",
+  "gm/dL",
+  "gm%",
+  "g%",
+  "mg%",
+  "\u00b5g/L",
+  "mcg/L",
+  "mM",
   "x10^12/L",
   "10^9/L",
   "10^12/L",
@@ -109,13 +131,12 @@ const UNIT_LIST = [
   "ratio",
 ];
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-export const UNIT_RE = new RegExp(
-  `(?<![A-Za-z0-9/])(?:${[...UNIT_LIST]
-    .sort((a, b) => b.length - a.length)
-    .map(esc)
-    .join("|")})(?![A-Za-z0-9/])`,
-  "gi",
-);
+/** The known units as one alternation, longest first, with nothing around it. */
+export const UNIT_ALT = [...UNIT_LIST]
+  .sort((a, b) => b.length - a.length)
+  .map(esc)
+  .join("|");
+export const UNIT_RE = new RegExp(`(?<![A-Za-z0-9/\u00b5])(?:${UNIT_ALT})(?![A-Za-z0-9/])`, "gi");
 
 /** The known units printed in a text, in order. */
 export function unitsIn(text: string): string[] {
@@ -191,19 +212,39 @@ export const NOT_READY: Array<[RegExp, string]> = [
   ],
 ];
 
-export type ValueRead = { parsed: Parsed; notReady?: string; problem?: string };
+/** `unit` is a unit printed stuck to the number ("6.9mmol/L"). A `problem` keeps the result from being Normal, but its number still counts for critical limits. */
+export type ValueRead = { parsed: Parsed; notReady?: string; problem?: string; unit?: string };
 
 /** The value as plain code reads it. A number, a known word, "not ready", or a problem. */
 export function parseValue(raw: string | null | undefined): ValueRead {
-  const t = (raw ?? "").replace(/[“”"]/g, "").replace(/\s+/g, " ").trim();
+  let t = (raw ?? "").replace(/[“”"]/g, "").replace(/\s+/g, " ").trim();
   if (!t) return { parsed: { kind: "none" }, problem: "no value is printed" };
   for (const [re, why] of NOT_READY) if (re.test(t)) return { parsed: { kind: "none" }, notReady: why };
   if (/^see\b|\bsee (?:note|comment|below|report|attached)\b|\bcomment\b|\bnote\b/i.test(t)) return { parsed: { kind: "none" }, problem: `the value points to a note ("${t}")` };
+  // A unit printed stuck to the number: "6.9mmol/L".
+  let unit: string | undefined;
+  const stuck = t.match(new RegExp(`^([<>≤≥=~+]*\\s*-?[\\d.,]+)\\s*(${UNIT_ALT})$`, "i"));
+  if (stuck) [t, unit] = [stuck[1], stuck[2]];
+  const problems: string[] = [];
+  // ".9" is 0.9. "~6.9", "=6.9", "+4.2" and "4.2." are read as the number for the critical limits, but never Normal:
+  // a mark before the number, or a dot after it, can hide a lost digit or a flag.
+  if (/^[~=+]/.test(t) || /\d\.$/.test(t)) problems.push(`the value is printed as "${raw!.trim()}"`);
+  t = t
+    .replace(/^[=~+]\s*/, "")
+    .replace(/(?<=\d)\.$/, "")
+    .replace(/^(<=|>=|<|>|≤|≥)?\s*\.(?=\d)/, "$10.");
+  // A decimal comma ("6,9", "26,0"): read as 6.9, never Normal, because "6,900" style thousands look the same at a glance.
+  const comma = t.match(/^(<=|>=|<|>|≤|≥)?\s*(-?\d+),(\d{1,2})$/);
+  if (comma) {
+    problems.push(`the value "${raw!.trim()}" is printed with a decimal comma`);
+    t = `${comma[1] ?? ""}${comma[2]}.${comma[3]}`;
+  }
   const num = t.match(/^(<=|>=|<|>|≤|≥)?\s*(-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?)$/);
   if (num) {
     const op = num[1] === "≤" ? "<=" : num[1] === "≥" ? ">=" : ((num[1] ?? "=") as "=" | "<" | "<=" | ">" | ">=");
-    return { parsed: { kind: "number", value: Number(num[2].replace(/,/g, "")), op, decimals: num[3]?.length ?? 0 } };
+    return { parsed: { kind: "number", value: Number(num[2].replace(/,/g, "")), op, decimals: num[3]?.length ?? 0 }, problem: problems.join("; ") || undefined, unit };
   }
+  t = (raw ?? "").replace(/[“”"]/g, "").replace(/\s+/g, " ").trim();
   const w = WORDS[t.toLowerCase().replace(/\.$/, "")];
   if (w) return { parsed: { kind: "word", word: w.word, family: w.family } };
   return { parsed: { kind: "none" }, problem: `the app does not know the value "${t}"` };
@@ -229,6 +270,11 @@ export function parseRange(raw: string | null | undefined, who: Who = {}): Range
   let t = (raw ?? "").replace(/\s+/g, " ").trim();
   if (!t || /^(?:n\/?a|none|-+|not established|see (?:note|comment|below))$/i.test(t)) return { kind: "none", why: t ? `the printed range says "${t}"` : "no range is printed" };
   t = t.replace(/^(?:ref(?:erence)?(?: range| interval)?|normal(?: range)?|range)\s*[:=]\s*/i, "");
+  // "(3.5-5.1)" is the range in brackets; "=<5.7" and "=>60" are "<=" and ">=".
+  t = t
+    .replace(/^\((.*)\)$/, "$1")
+    .replace(/^=\s*([<>])/, "$1=")
+    .trim();
   // Parts: "Male: 13.5-17.5; Female: 12.0-15.5", "M 13.5-17.5 / F 12.0-15.5", "Men 3.4-7.0 Women 2.4-5.7".
   const parts = t
     .split(/\s*(?:;|\||\s\/\s|,\s(?=[A-Za-z])|(?<=\d)\s+(?=(?:adults?\s+)?(?:males?|females?|men|women|m|f|adults?|children|child|pediatric)\b\s*:?\s*[<>≤≥]?\s*\d))\s*/i)
@@ -367,84 +413,81 @@ export function compareWord(v: Extract<Parsed, { kind: "word" }>, r: Extract<Ran
 /** "normal" is a flag column that says the result is normal ("N", "Normal"); "none" is no flag at all. */
 export type FlagRead = { kind: "none" | "normal" | "high" | "low" | "abnormal" | "critical" | "critical_high" | "critical_low" | "unknown"; text: string };
 
-const FLAG_WORDS: Record<string, FlagRead["kind"]> = {
-  n: "normal",
+/** Flag words a lab may spell out. */
+const FLAG_WORD: Record<string, FlagRead["kind"]> = {
   normal: "normal",
   wnl: "normal",
-  h: "high",
-  hi: "high",
   high: "high",
-  "↑": "high",
-  "+": "high",
-  l: "low",
-  lo: "low",
+  hi: "high",
   low: "low",
-  "↓": "low",
-  "-": "none",
-  a: "abnormal",
-  aa: "abnormal",
-  abn: "abnormal",
+  lo: "low",
   abnormal: "abnormal",
-  "*": "abnormal",
-  "**": "abnormal",
-  "!": "abnormal",
-  hh: "critical_high",
-  hhh: "critical_high",
-  ph: "critical_high",
-  ch: "critical_high",
-  "h*": "critical_high",
-  "!h": "critical_high",
-  "h!": "critical_high",
-  "*h": "critical_high",
-  "high critical": "critical_high",
-  "critical high": "critical_high",
-  "crit h": "critical_high",
-  "h crit": "critical_high",
-  ">h": "critical_high",
-  ll: "critical_low",
-  lll: "critical_low",
-  pl: "critical_low",
-  cl: "critical_low",
-  "l*": "critical_low",
-  "!l": "critical_low",
-  "l!": "critical_low",
-  "*l": "critical_low",
-  "low critical": "critical_low",
-  "critical low": "critical_low",
-  "crit l": "critical_low",
-  "l crit": "critical_low",
-  "<l": "critical_low",
-  c: "critical",
-  crit: "critical",
+  abn: "abnormal",
   critical: "critical",
   panic: "critical",
   alert: "critical",
-  "!!": "critical",
-  "critical value": "critical",
-  "panic value": "critical",
 };
 
-/** The lab's flag as printed. An empty flag is "none". A flag the app does not know is "unknown". */
-export function parseFlag(raw: string | null | undefined): FlagRead {
-  const t = (raw ?? "")
-    .trim()
-    .replace(/[()[\]]/g, "")
-    .replace(/\s+/g, " ")
-    .toLowerCase();
-  if (!t) return { kind: "none", text: "" };
-  return { kind: FLAG_WORDS[t] ?? "unknown", text: raw!.trim() };
+/**
+ * The flag area split into pieces, the same way for the read's flag, the row and every note: spaces, "|", and the
+ * punctuation labs put around flags ("H,C", "L(C)", "[H]", "C:"), and a dot or dash between letters ("Crit.Low", "CRIT-L").
+ */
+export function flagPieces(text: string): string[] {
+  return text
+    .replace(/(?<=[A-Za-z*!])[.-](?=[A-Za-z*!])/g, " ")
+    .split(/[\s|,;:()[\]{}]+/)
+    .map((t) => t.replace(/^[.]+|[.]+$/g, ""))
+    .filter(Boolean);
 }
 
-/** Tokens on a row that are flags on their own (H, L, HH, A, *, CRITICAL). Letters count only in capitals or as whole words. */
-export function flagTokens(text: string): string[] {
-  const out: string[] = [];
-  for (const tok of text.split(/[\s|]+/)) {
-    const t = tok.replace(/^[([]+|[)\],;]+$/g, "");
-    if (!t) continue;
-    if (/^(?:H|L|HH|LL|HHH|LLL|PH|PL|<L|>H|A|AA|C|CH|CL|H\*|L\*|\*H|\*L|!H|!L|H!|L!|N|\*|\*\*|!|!!|↑|↓)$/.test(t)) out.push(t);
-    else if (/^(?:high|low|abnormal|abn|critical|crit|panic|alert|normal|wnl)$/i.test(t)) out.push(t);
+/** A piece that reads as a flag: capitals and flag signs ("H", "LL", "L*", "↓↓", "C", "PH"), or a flag word ("Hi", "CRIT", "Panic"). */
+export function isFlagPiece(p: string): boolean {
+  return /^(?:[HLACN*!↑↓<>^#+]{1,4}|P[HL])$/.test(p) || Object.hasOwn(FLAG_WORD, p.toLowerCase()) || /^crit\w*$/i.test(p);
+}
+
+/** One flag piece. Anything with C, CRIT, PANIC, LL, HH, !, ↑↑, ↓↓, or * on H or L is critical. Any other piece the app does not know is "unknown". */
+function pieceKind(p: string): FlagRead["kind"] {
+  const w = p.toLowerCase();
+  if (/^crit\w*$/.test(w)) return "critical";
+  if (Object.hasOwn(FLAG_WORD, w)) return FLAG_WORD[w];
+  if (p === "N") return "normal";
+  const crit = /C|!|LL|HH|↑↑|↓↓|^P[HL]$|^<L$|^>H$/.test(p) || (p.includes("*") && /[HL]/.test(p));
+  const up = /H|↑/.test(p);
+  const down = /L|↓/.test(p);
+  if (crit) return up && !down ? "critical_high" : down && !up ? "critical_low" : "critical";
+  if (/^(?:H|↑|\+)$/.test(p)) return "high";
+  if (/^(?:L|↓)$/.test(p)) return "low";
+  if (/^(?:A|AA|\*|\*\*)$/.test(p)) return "abnormal";
+  return "unknown";
+}
+
+/**
+ * One flag from its pieces. A critical piece wins, with a direction when the other pieces give one ("L CRIT", "Crit.Low").
+ * Otherwise a piece the app does not know, or two pieces that disagree ("N,A", "L(H)"), is "unknown": a person looks.
+ */
+export function readFlag(pieces: string[], text: string): FlagRead {
+  const kinds = pieces.map((p) => (isFlagPiece(p) ? pieceKind(p) : "unknown"));
+  if (!kinds.length) return { kind: "none", text: "" };
+  if (kinds.some((k) => isCriticalFlag(k))) {
+    const up = kinds.some((k) => k === "high" || k === "critical_high");
+    const down = kinds.some((k) => k === "low" || k === "critical_low");
+    return { kind: up && !down ? "critical_high" : down && !up ? "critical_low" : "critical", text };
   }
-  return out;
+  const set = new Set(kinds);
+  if (set.has("unknown") || set.size > 1) return { kind: "unknown", text };
+  return { kind: kinds[0], text };
+}
+
+/** The lab's flag as printed. An empty flag ("", "-") is "none". A flag the app does not know is "unknown". */
+export function parseFlag(raw: string | null | undefined): FlagRead {
+  const t = (raw ?? "").trim();
+  if (!t || /^-+$/.test(t)) return { kind: "none", text: "" };
+  return readFlag(flagPieces(t), t);
+}
+
+/** The pieces of a text that are flags on their own (H, L, HH, A, *, CRIT, L(C)). Letters count only in capitals or as whole flag words. */
+export function flagTokens(text: string): string[] {
+  return flagPieces(text).filter((p) => isFlagPiece(p));
 }
 
 export function isCriticalFlag(f: FlagRead["kind"]): boolean {
