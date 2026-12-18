@@ -411,7 +411,11 @@ export function judge(x: Input): LabResult {
   if (SEE_NOTE.test(allText)) reasons.push("the row points to a note");
   const unknownRow = residue(flagZone, x.value, rangeText, ROW_OK);
   if (unknownRow.length) reasons.push(`the row has words or numbers the app does not read: "${unknownRow.join(" ")}"`);
-  const unknownNotes = words.flatMap((w) => residue(w, null, null, COMMENT_OK)).filter((w) => !/^final$/i.test(w));
+  // A note with the lab's call-back words makes the result Critical below, so its other words add nothing.
+  const unknownNotes = words
+    .filter((w) => !LAB_CRITICAL.test(w))
+    .flatMap((w) => residue(w, null, null, COMMENT_OK))
+    .filter((w) => !/^final$/i.test(w));
   if (unknownNotes.length) reasons.push(`a note on this result has words the app does not read: "${[...new Set(unknownNotes)].slice(0, 12).join(" ")}"`);
   // The page's other lines that name this test with a problem word ("Potassium: specimen hemolyzed").
   for (const line of x.pageText.split("\n")) {

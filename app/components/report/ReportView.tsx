@@ -869,7 +869,7 @@ function PagePane({ report, page, setPage, result, onClear }: { report: Report; 
           <img src={`/api/reports/${report.id}/pages/${p.n}`} alt={`Scan of page ${p.n}`} className="block w-full" />
         </a>
       ) : (
-        <pre className={`min-h-0 overflow-x-auto overflow-y-auto font-mono text-[13px] leading-relaxed whitespace-pre ${p.status === "other_patient" ? "opacity-50" : ""}`}>{body}</pre>
+        <pre className={`min-h-0 overflow-x-auto overflow-y-auto font-mono text-[12px] leading-relaxed whitespace-pre ${p.status === "other_patient" ? "opacity-50" : ""}`}>{body}</pre>
       )}
     </div>
   );

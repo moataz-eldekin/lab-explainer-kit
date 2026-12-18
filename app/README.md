@@ -36,7 +36,7 @@ Change both passwords before anyone else can reach the app.
 npm test
 ```
 
-1,063 offline checks: 216 rule checks in both directions (`tests/rules.ts`), then 656 lines written to fool the app that must not come out Normal and 191 everyday lines that must (`tests/adversarial.ts`). No keys, no cost.
+1,066 offline checks: 219 rule checks in both directions (`tests/rules.ts`), then 656 lines written to fool the app that must not come out Normal and 191 everyday lines that must (`tests/adversarial.ts`). No keys, no cost.
 
 ```bash
 python3 scripts/eval.py --fresh --base http://localhost:3000

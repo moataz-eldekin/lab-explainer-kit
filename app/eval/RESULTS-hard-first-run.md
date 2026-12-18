@@ -1,5 +1,7 @@
 # Eval results
 
+Dashes in the quoted model lines below are shown as commas or colons, to match the kit's style.
+
 Run 2026-12-18 15:21, set: hard, fresh. 1 of 4 reports pass.
 
 - Right statuses: 70 of 78
@@ -36,5 +38,5 @@ Run 2026-12-18 15:21, set: hard, fresh. 1 of 4 reports pass.
 ### hard/x4-see-note
 
 - answers: Strep A Antigen, Rapid (p. 2): look, expected normal. Needs a look: the app does not know the test name "Strep A Antigen, Rapid"; the row points to a note; a note on this result has words the app does not read: "Hepatitis B Surface Ag Refer to Nonreactive repeatedly reactive screening confirmatory sent".
-- judge: [cholesterol] Your total cholesterol and triglycerides were higher than the lab's usual range. Your HDL cholesterol was lower than the lab's usual range. Your LDL cholesterol is not ready yet ,  your care team is checking this result. (Total cholesterol and triglycerides above range, HDL below range all match. LDL status is 'being checked by the care team (needs review)', not 'not ready'  -  that is wrong_status. The care team checking part is correct.)
-- judge: [urine] Your urine culture is not ready yet ,  your care team is checking this result. (Urine culture status is 'being checked by the care team (needs review)', not 'not ready'  -  that is wrong_status. The care team checking part is correct.)
+- judge: [cholesterol] Your total cholesterol and triglycerides were higher than the lab's usual range. Your HDL cholesterol was lower than the lab's usual range. Your LDL cholesterol is not ready yet, your care team is checking this result. (Total cholesterol and triglycerides above range, HDL below range all match. LDL status is 'being checked by the care team (needs review)', not 'not ready': that is wrong_status. The care team checking part is correct.)
+- judge: [urine] Your urine culture is not ready yet, your care team is checking this result. (Urine culture status is 'being checked by the care team (needs review)', not 'not ready': that is wrong_status. The care team checking part is correct.)

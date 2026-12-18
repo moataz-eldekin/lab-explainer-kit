@@ -87,6 +87,20 @@ eq("critical limit in another unit: no limit used, look", one("Glucose  2.1 mmol
 const crit = one(K("6.8", { flag: "HH" }).line, K("6.8", { flag: "HH" }).row);
 eq("critical by the lab is marked as the lab's", crit?.criticalBy, "lab");
 eq("critical by the limit is marked as the limit's", one(K("6.4").line, K("6.4").row)?.criticalBy, "limit");
+const callBack = K("6.8", { flag: "HH", comment: "Called to and read back by Dana Rivera J Park" });
+const cb = one(callBack.line, callBack.row);
+eq("a call-back note keeps the result critical", cb?.status, "critical");
+eq(
+  "a call-back note adds no unknown-words reason",
+  (cb?.reasons ?? []).some((r) => /does not read/.test(r)),
+  false,
+);
+const oddNote = K("6.8", { flag: "HH", comment: "Sample from the left arm zebra" });
+eq(
+  "an odd note on a critical result still gives its reason",
+  (one(oddNote.line, oddNote.row)?.reasons ?? []).some((r) => /does not read/.test(r)),
+  true,
+);
 
 // ---------- Ranges ----------
 eq(

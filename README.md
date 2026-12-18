@@ -46,7 +46,7 @@ A wrong "Normal" is the mistake that matters most. So when the report does not s
 - **Two values for the same test on the same day that disagree**
 - **A value on the edge of the range,** or one like "<0.5" that can fall on either side
 
-A result is **Not ready** when the row says pending, cancelled, not performed, QNS, clotted, hemolyzed or "please recollect". A hemolyzed potassium of 6.1 is Not ready, not Critical.
+A result is **Not ready** when the row says pending, cancelled, not performed, QNS, clotted, hemolyzed or "please recollect". A hemolyzed potassium of 6.1 is Not ready, not Critical. If the lab itself marks the result critical, it stays Critical.
 
 ## The samples are samples
 
@@ -110,7 +110,7 @@ We ran [`app/scripts/eval.py`](app/scripts/eval.py) against the live API on Dece
 | Letter refused while Critical, drafted after the call | yes | yes |
 | M1 lines the judge did not support | 0 of 108 | 0 of 108 |
 
-The one miss is the same in both runs: OCR read Aisha's scanned hematocrit "30.1" as "SSP 3", so it went to a person instead of Low.
+The one miss is the same in both runs: OCR read Aisha's scanned hematocrit "35.1" as "SSP 3", so it went to a person instead of Low.
 
 Two more sets of 4, written after the code:
 
@@ -129,9 +129,9 @@ The first hard run found a real problem in the letter: for results that needed a
 
 **Runs differ, because Text to JSON does not read a page the same way every time.** Expect a result that went to a person on one run to be answered on the next. These numbers show that the app does what we built it to do on reports we wrote. They do not show how often it is right on real ones. The same team wrote the reports and the answers, so this is a smoke test, not validation.
 
-A report of 1 to 3 pages costs about **$0.055** and takes about 10 to 15 seconds: one Text to JSON request ($0.05) and two M1 calls (about half a cent). The six-page report took 2 requests, $0.12 and about 30 seconds. All the live runs for this kit cost about $2.75, judge included.
+A report of 1 to 3 pages costs about **$0.055** and takes about 10 to 15 seconds: one Text to JSON request ($0.05) and two M1 calls (about half a cent). The six-page report took 2 requests, $0.12 and about 30 seconds. The six eval runs in [`app/eval/`](app/eval/) cost $2.11, judge included. All live calls while building the kit, with smoke tests and one run that crashed, came to about $2.75.
 
-There are also 1,063 offline checks (`npm test`, no keys needed): 216 rule checks in both directions (reading, words, corrected and preliminary results, not ready, critical limits, ranges, other patients' pages, AI instructions, trends, the letter block, the line checks, FHIR), 656 lines written to fool the app that must not come out Normal, and 191 everyday lines that must.
+There are also 1,066 offline checks (`npm test`, no keys needed): 219 rule checks in both directions (reading, words, corrected and preliminary results, not ready, critical limits, ranges, other patients' pages, AI instructions, trends, the letter block, the line checks, FHIR), 656 lines written to fool the app that must not come out Normal, and 191 everyday lines that must.
 
 Full output: [8 samples, run 1](app/eval/RESULTS-charts-run1.md), [run 2](app/eval/RESULTS-charts-run2.md), [held out, first run](app/eval/RESULTS-held-out-first-run.md), [after fixes](app/eval/RESULTS-held-out-after-fixes.md), [hard, first run](app/eval/RESULTS-hard-first-run.md), [after fixes](app/eval/RESULTS-hard-after-fixes.md).
 
@@ -139,9 +139,9 @@ Full output: [8 samples, run 1](app/eval/RESULTS-charts-run1.md), [run 2](app/ev
 
 - It reads printed reference ranges only. It does not know your lab's ranges, and it does not convert units.
 - Only the tests in `config/tests.json` can be Normal. Any other test goes to a person, even when its value is inside the range.
-- Ranges with tiers ("Desirable", "Borderline"), age bands, pregnancy or fasting labels go to a person.
+- Ranges with tiers ("Desirable", "Borderline"), numeric age bands ("Age 50-59"), pregnancy or fasting labels go to a person.
 - The critical limits are 8 samples. A result can be dangerous without crossing one of them, and the lab's own flag is the first signal.
-- A hemolyzed or clotted sample makes the result Not ready, even above a critical limit. The clinician still sees it on the worklist.
+- A hemolyzed or clotted sample makes the result Not ready, even above a sample critical limit, unless the lab itself marks it critical. The clinician still sees it on the worklist.
 - Trends compare the same test in the same unit with an earlier report you load. Nothing is fetched from your EHR.
 - OCR reads clean typed pages well and faxes less well. A garbled row goes to a person, so check scanned pages by eye.
 - The letter explains what each result is compared with. It does not say what a result means for the patient's health: that is the clinician's note.
