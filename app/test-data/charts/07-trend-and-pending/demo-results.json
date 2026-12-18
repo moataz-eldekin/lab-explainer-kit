@@ -35,7 +35,7 @@
      "value": "6.1",
      "unit": "%",
      "range": "4.0-5.6",
-     "range_unit": "%",
+     "range_unit": null,
      "flag": "H",
      "collected": "05/12/2026",
      "status": "Final",
@@ -49,7 +49,7 @@
      "value": "142",
      "unit": "mg/dL",
      "range": "<100",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": "H",
      "collected": "05/12/2026",
      "status": "Final",
@@ -63,7 +63,7 @@
      "value": "0.94",
      "unit": "mg/dL",
      "range": "0.51-0.95",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "05/12/2026",
      "status": "Final",
@@ -77,7 +77,7 @@
      "value": "6.6",
      "unit": "%",
      "range": "4.0-5.6",
-     "range_unit": "%",
+     "range_unit": null,
      "flag": "H",
      "collected": "11/17/2026",
      "status": "Final",
@@ -91,7 +91,7 @@
      "value": "118",
      "unit": "mg/dL",
      "range": "<100",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": "H",
      "collected": "11/17/2026",
      "status": "Final",
@@ -105,7 +105,7 @@
      "value": "52",
      "unit": "mg/dL",
      "range": ">39",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/17/2026",
      "status": "Final",
@@ -119,7 +119,7 @@
      "value": "1.01",
      "unit": "mg/dL",
      "range": "0.51-0.95",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": "H",
      "collected": "11/17/2026",
      "status": "Final",
@@ -133,7 +133,7 @@
      "value": "58",
      "unit": "mL/min/1.73m2",
      "range": ">59",
-     "range_unit": "mL/min/1.73m2",
+     "range_unit": null,
      "flag": "L",
      "collected": "11/17/2026",
      "status": "Final",
@@ -158,27 +158,27 @@
   }
  },
  "lines": {
-  "69d10a87a6f3f289": {
+  "b4153fee2bcf2d94": {
    "results": [
     {
      "id": "R4",
-     "text": "A1c 6.6%, range 4.0-5.6%, above range; May 12, 2026 was 6.1%."
+     "text": "A1c 6.6%, range 4.0-5.6%, needs review; preliminary report. Earlier 6.1% on May 12, 2026, up."
     },
     {
      "id": "R5",
-     "text": "LDL cholesterol 118 mg/dL, range <100, above range; May 12, 2026 was 142 mg/dL."
+     "text": "LDL cholesterol 118 mg/dL, range <100, needs review; preliminary report. Earlier 142 mg/dL on May 12, 2026, down."
     },
     {
      "id": "R6",
-     "text": "HDL cholesterol 52 mg/dL, range >39, inside range."
+     "text": "HDL cholesterol 52 mg/dL, range >39, needs review; preliminary report."
     },
     {
      "id": "R7",
-     "text": "Creatinine 1.01 mg/dL, range 0.51-0.95, above range; May 12, 2026 was 0.94 mg/dL."
+     "text": "Creatinine 1.01 mg/dL, range 0.51-0.95, needs review; preliminary report. Earlier 0.94 mg/dL on May 12, 2026, up."
     },
     {
      "id": "R8",
-     "text": "eGFR 58 mL/min/1.73m2, range >59, below range."
+     "text": "Kidney filter rate (eGFR) 58 mL/min/1.73m2, range >59, needs review; preliminary report."
     },
     {
      "id": "R9",
@@ -186,19 +186,19 @@
     }
    ]
   },
-  "cbc85dfea75694bc": {
+  "e2fa7aef8b956c81": {
    "groups": [
     {
      "group": "kidney",
-     "text": "Your creatinine is 1.01, which is higher than the lab's usual range. It went up from 0.94 on May 12, 2026. Your kidney filter rate (eGFR) is 58, which is lower than the lab's usual range."
+     "text": "Your creatinine and kidney filter rate (eGFR) are being checked by your care team. Your creatinine went up since May 12, 2026."
     },
     {
      "group": "sugar",
-     "text": "Your A1c is 6.6%, which is higher than the lab's usual range. It went up from 6.1% on May 12, 2026."
+     "text": "Your A1c is being checked by your care team. Your A1c went up since May 12, 2026."
     },
     {
      "group": "cholesterol",
-     "text": "Your LDL cholesterol is 118, which is higher than the lab's usual range. It went down from 142 on May 12, 2026. Your HDL cholesterol was inside the lab's usual range."
+     "text": "Your LDL cholesterol and HDL cholesterol are being checked by your care team. Your LDL cholesterol went down since May 12, 2026."
     },
     {
      "group": "urine",

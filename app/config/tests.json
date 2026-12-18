@@ -26,7 +26,11 @@
         "na+"
       ],
       "measures": "Sodium is a salt in your blood. It helps keep the right amount of water in your body.",
-      "link": "https://medlineplus.gov/lab-tests/sodium-blood-test/"
+      "link": "https://medlineplus.gov/lab-tests/sodium-blood-test/",
+      "units": [
+        "mmol/L",
+        "mEq/L"
+      ]
     },
     "potassium": {
       "name": "Potassium",
@@ -38,7 +42,11 @@
         "k+"
       ],
       "measures": "Potassium is a salt in your blood. Your heart and muscles need the right amount to work well.",
-      "link": "https://medlineplus.gov/lab-tests/potassium-blood-test/"
+      "link": "https://medlineplus.gov/lab-tests/potassium-blood-test/",
+      "units": [
+        "mmol/L",
+        "mEq/L"
+      ]
     },
     "chloride": {
       "name": "Chloride",
@@ -50,7 +58,11 @@
         "cl-"
       ],
       "measures": "Chloride is a salt in your blood. It works with sodium to keep your body's water in balance.",
-      "link": "https://medlineplus.gov/lab-tests/chloride-blood-test/"
+      "link": "https://medlineplus.gov/lab-tests/chloride-blood-test/",
+      "units": [
+        "mmol/L",
+        "mEq/L"
+      ]
     },
     "co2": {
       "name": "Carbon dioxide (CO2)",
@@ -66,7 +78,11 @@
         "co2 total"
       ],
       "measures": "This test looks at bicarbonate in your blood. It shows the balance of acid in your body.",
-      "link": "https://medlineplus.gov/lab-tests/carbon-dioxide-co2-in-blood/"
+      "link": "https://medlineplus.gov/lab-tests/carbon-dioxide-co2-in-blood/",
+      "units": [
+        "mmol/L",
+        "mEq/L"
+      ]
     },
     "calcium": {
       "name": "Calcium",
@@ -79,7 +95,20 @@
         "total calcium"
       ],
       "measures": "Calcium is a mineral in your blood. Your bones, nerves and heart all use it.",
-      "link": "https://medlineplus.gov/lab-tests/calcium-blood-test/"
+      "link": "https://medlineplus.gov/lab-tests/calcium-blood-test/",
+      "units": [
+        "mg/dL"
+      ],
+      "unitsWithRange": {
+        "mmol/L": [
+          2.15,
+          2.55
+        ],
+        "mEq/L": [
+          4.3,
+          5.3
+        ]
+      }
     },
     "magnesium": {
       "name": "Magnesium",
@@ -90,7 +119,16 @@
         "mg"
       ],
       "measures": "Magnesium is a mineral in your blood. Your muscles and nerves use it.",
-      "link": "https://medlineplus.gov/lab-tests/magnesium-blood-test/"
+      "link": "https://medlineplus.gov/lab-tests/magnesium-blood-test/",
+      "units": [
+        "mg/dL"
+      ],
+      "unitsWithRange": {
+        "mmol/L": [
+          0.7,
+          1.0
+        ]
+      }
     },
     "bun": {
       "name": "Urea nitrogen (BUN)",
@@ -103,7 +141,16 @@
         "urea nitrogen bun"
       ],
       "measures": "Urea nitrogen is a waste made when your body uses protein. Your kidneys clear it out.",
-      "link": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/"
+      "link": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/",
+      "units": [
+        "mg/dL"
+      ],
+      "unitsWithRange": {
+        "mmol/L": [
+          2.5,
+          7.1
+        ]
+      }
     },
     "creatinine": {
       "name": "Creatinine",
@@ -115,7 +162,16 @@
         "cr"
       ],
       "measures": "Creatinine is a waste from your muscles. Your kidneys clear it out, so it shows how well they filter.",
-      "link": "https://medlineplus.gov/lab-tests/creatinine-test/"
+      "link": "https://medlineplus.gov/lab-tests/creatinine-test/",
+      "units": [
+        "mg/dL"
+      ],
+      "unitsWithRange": {
+        "umol/L": [
+          45,
+          110
+        ]
+      }
     },
     "egfr": {
       "name": "eGFR",
@@ -132,7 +188,11 @@
         "estimated glomerular filtration rate"
       ],
       "measures": "eGFR is a number worked out from your creatinine. It shows how well your kidneys filter your blood.",
-      "link": "https://medlineplus.gov/lab-tests/estimated-glomerular-filtration-rate-egfr-and-gfr-tests/"
+      "link": "https://medlineplus.gov/lab-tests/estimated-glomerular-filtration-rate-egfr-and-gfr-tests/",
+      "units": [
+        "mL/min/1.73m2",
+        "mL/min/1.73"
+      ]
     },
     "glucose": {
       "name": "Glucose",
@@ -146,7 +206,16 @@
         "glucose random"
       ],
       "measures": "Glucose is the sugar in your blood. Your body uses it for energy.",
-      "link": "https://medlineplus.gov/lab-tests/blood-glucose-test/"
+      "link": "https://medlineplus.gov/lab-tests/blood-glucose-test/",
+      "units": [
+        "mg/dL"
+      ],
+      "unitsWithRange": {
+        "mmol/L": [
+          3.9,
+          5.6
+        ]
+      }
     },
     "a1c": {
       "name": "Hemoglobin A1c",
@@ -162,7 +231,16 @@
         "glycosylated hemoglobin"
       ],
       "measures": "A1c shows your average blood sugar over the last 2 to 3 months.",
-      "link": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/"
+      "link": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/",
+      "units": [
+        "%"
+      ],
+      "unitsWithRange": {
+        "mmol/mol": [
+          20,
+          39
+        ]
+      }
     },
     "albumin": {
       "name": "Albumin",
@@ -173,7 +251,16 @@
         "alb"
       ],
       "measures": "Albumin is a protein made by your liver. It helps keep fluid inside your blood vessels.",
-      "link": "https://medlineplus.gov/lab-tests/albumin-blood-test/"
+      "link": "https://medlineplus.gov/lab-tests/albumin-blood-test/",
+      "units": [
+        "g/dL"
+      ],
+      "unitsWithRange": {
+        "g/L": [
+          35,
+          50
+        ]
+      }
     },
     "total_protein": {
       "name": "Total protein",
@@ -185,7 +272,16 @@
         "protein"
       ],
       "measures": "This test adds up the main proteins in your blood.",
-      "link": "https://medlineplus.gov/lab-tests/total-protein-and-albumin-globulin-a-g-ratio/"
+      "link": "https://medlineplus.gov/lab-tests/total-protein-and-albumin-globulin-a-g-ratio/",
+      "units": [
+        "g/dL"
+      ],
+      "unitsWithRange": {
+        "g/L": [
+          60,
+          83
+        ]
+      }
     },
     "alt": {
       "name": "ALT",
@@ -199,7 +295,11 @@
         "alt (sgpt)"
       ],
       "measures": "ALT is an enzyme found mostly in your liver.",
-      "link": "https://medlineplus.gov/lab-tests/alt-blood-test/"
+      "link": "https://medlineplus.gov/lab-tests/alt-blood-test/",
+      "units": [
+        "U/L",
+        "IU/L"
+      ]
     },
     "ast": {
       "name": "AST",
@@ -213,7 +313,11 @@
         "ast (sgot)"
       ],
       "measures": "AST is an enzyme found in your liver and in your muscles.",
-      "link": "https://medlineplus.gov/lab-tests/ast-test/"
+      "link": "https://medlineplus.gov/lab-tests/ast-test/",
+      "units": [
+        "U/L",
+        "IU/L"
+      ]
     },
     "alk_phos": {
       "name": "Alkaline phosphatase",
@@ -226,7 +330,11 @@
         "alk phosphatase"
       ],
       "measures": "Alkaline phosphatase is an enzyme found in your liver and your bones.",
-      "link": "https://medlineplus.gov/lab-tests/alkaline-phosphatase/"
+      "link": "https://medlineplus.gov/lab-tests/alkaline-phosphatase/",
+      "units": [
+        "U/L",
+        "IU/L"
+      ]
     },
     "bilirubin": {
       "name": "Bilirubin, total",
@@ -241,7 +349,16 @@
         "bili total"
       ],
       "measures": "Bilirubin is a yellow substance made when old red blood cells break down. Your liver clears it.",
-      "link": "https://medlineplus.gov/lab-tests/bilirubin-blood-test/"
+      "link": "https://medlineplus.gov/lab-tests/bilirubin-blood-test/",
+      "units": [
+        "mg/dL"
+      ],
+      "unitsWithRange": {
+        "umol/L": [
+          3,
+          21
+        ]
+      }
     },
     "wbc": {
       "name": "White blood cells (WBC)",
@@ -256,7 +373,26 @@
         "leukocytes"
       ],
       "measures": "White blood cells help your body fight germs. This test counts them.",
-      "link": "https://medlineplus.gov/lab-tests/white-blood-count-wbc/"
+      "link": "https://medlineplus.gov/lab-tests/white-blood-count-wbc/",
+      "units": [
+        "10^3/uL",
+        "K/uL",
+        "x10^3/uL",
+        "10^9/L",
+        "x10^9/L",
+        "thou/uL",
+        "Thousand/uL"
+      ],
+      "unitsWithRange": {
+        "/uL": [
+          4000,
+          11000
+        ],
+        "cells/uL": [
+          4000,
+          11000
+        ]
+      }
     },
     "rbc": {
       "name": "Red blood cells (RBC)",
@@ -270,7 +406,15 @@
         "erythrocytes"
       ],
       "measures": "Red blood cells carry oxygen around your body. This test counts them.",
-      "link": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-count/"
+      "link": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-count/",
+      "units": [
+        "10^6/uL",
+        "M/uL",
+        "x10^6/uL",
+        "10^12/L",
+        "x10^12/L",
+        "Million/uL"
+      ]
     },
     "hemoglobin": {
       "name": "Hemoglobin",
@@ -283,7 +427,16 @@
         "haemoglobin"
       ],
       "measures": "Hemoglobin is the part of your red blood cells that carries oxygen.",
-      "link": "https://medlineplus.gov/lab-tests/hemoglobin-test/"
+      "link": "https://medlineplus.gov/lab-tests/hemoglobin-test/",
+      "units": [
+        "g/dL"
+      ],
+      "unitsWithRange": {
+        "g/L": [
+          120,
+          160
+        ]
+      }
     },
     "hematocrit": {
       "name": "Hematocrit",
@@ -295,7 +448,16 @@
         "haematocrit"
       ],
       "measures": "Hematocrit shows how much of your blood is made of red blood cells.",
-      "link": "https://medlineplus.gov/lab-tests/hematocrit-test/"
+      "link": "https://medlineplus.gov/lab-tests/hematocrit-test/",
+      "units": [
+        "%"
+      ],
+      "unitsWithRange": {
+        "L/L": [
+          0.36,
+          0.46
+        ]
+      }
     },
     "platelets": {
       "name": "Platelets",
@@ -309,7 +471,26 @@
         "plt count"
       ],
       "measures": "Platelets are small cells that help your blood clot when you are cut.",
-      "link": "https://medlineplus.gov/lab-tests/platelet-tests/"
+      "link": "https://medlineplus.gov/lab-tests/platelet-tests/",
+      "units": [
+        "10^3/uL",
+        "K/uL",
+        "x10^3/uL",
+        "10^9/L",
+        "x10^9/L",
+        "thou/uL",
+        "Thousand/uL"
+      ],
+      "unitsWithRange": {
+        "/uL": [
+          150000,
+          400000
+        ],
+        "cells/uL": [
+          150000,
+          400000
+        ]
+      }
     },
     "inr": {
       "name": "INR",
@@ -323,7 +504,11 @@
         "protime inr"
       ],
       "measures": "INR shows how long your blood takes to clot, compared with a standard.",
-      "link": "https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/"
+      "link": "https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/",
+      "units": [
+        "",
+        "ratio"
+      ]
     },
     "cholesterol": {
       "name": "Total cholesterol",
@@ -336,7 +521,16 @@
         "chol"
       ],
       "measures": "Cholesterol is a fat in your blood. This number adds up all the kinds.",
-      "link": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+      "link": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+      "units": [
+        "mg/dL"
+      ],
+      "unitsWithRange": {
+        "mmol/L": [
+          3.0,
+          5.2
+        ]
+      }
     },
     "ldl": {
       "name": "LDL cholesterol",
@@ -350,10 +544,21 @@
         "ldl calculated",
         "ldl cholesterol calc",
         "ldl calc",
-        "ldl-cholesterol"
+        "ldl-cholesterol",
+        "ldl chol calc nih",
+        "ldl cholesterol calc nih"
       ],
       "measures": "LDL is one kind of cholesterol. Over time it can build up in your blood vessels.",
-      "link": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+      "link": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+      "units": [
+        "mg/dL"
+      ],
+      "unitsWithRange": {
+        "mmol/L": [
+          1.5,
+          3.4
+        ]
+      }
     },
     "hdl": {
       "name": "HDL cholesterol",
@@ -366,7 +571,16 @@
         "hdl-cholesterol"
       ],
       "measures": "HDL is one kind of cholesterol. It helps carry extra cholesterol out of your blood.",
-      "link": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+      "link": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+      "units": [
+        "mg/dL"
+      ],
+      "unitsWithRange": {
+        "mmol/L": [
+          1.0,
+          2.0
+        ]
+      }
     },
     "triglycerides": {
       "name": "Triglycerides",
@@ -379,7 +593,16 @@
         "triglyceride"
       ],
       "measures": "Triglycerides are a kind of fat in your blood. Your body stores extra energy this way.",
-      "link": "https://medlineplus.gov/lab-tests/triglycerides-test/"
+      "link": "https://medlineplus.gov/lab-tests/triglycerides-test/",
+      "units": [
+        "mg/dL"
+      ],
+      "unitsWithRange": {
+        "mmol/L": [
+          0.5,
+          1.7
+        ]
+      }
     },
     "tsh": {
       "name": "TSH",
@@ -393,7 +616,11 @@
         "tsh 3rd gen"
       ],
       "measures": "TSH is a signal from your brain that tells your thyroid how hard to work.",
-      "link": "https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/"
+      "link": "https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/",
+      "units": [
+        "uIU/mL",
+        "mIU/L"
+      ]
     },
     "free_t4": {
       "name": "Free T4",
@@ -407,7 +634,16 @@
         "thyroxine free"
       ],
       "measures": "Free T4 is a hormone your thyroid makes. It helps set how fast your body uses energy.",
-      "link": "https://medlineplus.gov/lab-tests/thyroxine-t4-test/"
+      "link": "https://medlineplus.gov/lab-tests/thyroxine-t4-test/",
+      "units": [
+        "ng/dL"
+      ],
+      "unitsWithRange": {
+        "pmol/L": [
+          10,
+          23
+        ]
+      }
     },
     "vitamin_d": {
       "name": "Vitamin D, 25-hydroxy",
@@ -426,7 +662,16 @@
         "vitamin d, 25-hydroxy, total"
       ],
       "measures": "Vitamin D helps your body take in calcium to keep your bones strong.",
-      "link": "https://medlineplus.gov/lab-tests/vitamin-d-test/"
+      "link": "https://medlineplus.gov/lab-tests/vitamin-d-test/",
+      "units": [
+        "ng/mL"
+      ],
+      "unitsWithRange": {
+        "nmol/L": [
+          75,
+          250
+        ]
+      }
     },
     "b12": {
       "name": "Vitamin B12",
@@ -440,7 +685,16 @@
         "vitamin b-12"
       ],
       "measures": "Vitamin B12 helps your body make red blood cells and keeps your nerves healthy.",
-      "link": "https://medlineplus.gov/lab-tests/vitamin-b-test/"
+      "link": "https://medlineplus.gov/lab-tests/vitamin-b-test/",
+      "units": [
+        "pg/mL"
+      ],
+      "unitsWithRange": {
+        "pmol/L": [
+          150,
+          700
+        ]
+      }
     },
     "ferritin": {
       "name": "Ferritin",
@@ -450,7 +704,11 @@
         "ferritin"
       ],
       "measures": "Ferritin is a protein that stores iron. It shows how much iron your body has saved up.",
-      "link": "https://medlineplus.gov/lab-tests/ferritin-blood-test/"
+      "link": "https://medlineplus.gov/lab-tests/ferritin-blood-test/",
+      "units": [
+        "ng/mL",
+        "ug/L"
+      ]
     },
     "iron": {
       "name": "Iron",
@@ -464,7 +722,17 @@
         "total iron"
       ],
       "measures": "Iron is a mineral your body uses to make red blood cells.",
-      "link": "https://medlineplus.gov/lab-tests/iron-tests/"
+      "link": "https://medlineplus.gov/lab-tests/iron-tests/",
+      "units": [
+        "ug/dL",
+        "mcg/dL"
+      ],
+      "unitsWithRange": {
+        "umol/L": [
+          9,
+          30
+        ]
+      }
     },
     "ua_protein": {
       "name": "Protein, urine",
@@ -482,7 +750,16 @@
       "link": "https://medlineplus.gov/lab-tests/protein-in-urine/",
       "urineNames": [
         "protein"
-      ]
+      ],
+      "units": [
+        ""
+      ],
+      "unitsWithRange": {
+        "mg/dL": [
+          0,
+          14
+        ]
+      }
     },
     "ua_glucose": {
       "name": "Glucose, urine",
@@ -500,7 +777,16 @@
       "link": "https://medlineplus.gov/lab-tests/glucose-in-urine-test/",
       "urineNames": [
         "glucose"
-      ]
+      ],
+      "units": [
+        ""
+      ],
+      "unitsWithRange": {
+        "mg/dL": [
+          0,
+          15
+        ]
+      }
     },
     "ua_blood": {
       "name": "Blood, urine",
@@ -521,6 +807,9 @@
       "urineNames": [
         "blood",
         "hemoglobin"
+      ],
+      "units": [
+        ""
       ]
     },
     "ua_leukocytes": {
@@ -541,6 +830,9 @@
       "urineNames": [
         "leukocytes",
         "wbc esterase"
+      ],
+      "units": [
+        ""
       ]
     },
     "ua_nitrite": {
@@ -556,7 +848,10 @@
       ],
       "measures": "This checks your urine for nitrite, which some germs make.",
       "link": "https://medlineplus.gov/lab-tests/nitrites-in-urine/",
-      "urineNames": []
+      "urineNames": [],
+      "units": [
+        ""
+      ]
     },
     "ua_ketones": {
       "name": "Ketones, urine",
@@ -571,7 +866,16 @@
       ],
       "measures": "Ketones are made when your body burns fat for energy. This checks for them in your urine.",
       "link": "https://medlineplus.gov/lab-tests/ketones-in-urine/",
-      "urineNames": []
+      "urineNames": [],
+      "units": [
+        ""
+      ],
+      "unitsWithRange": {
+        "mg/dL": [
+          0,
+          5
+        ]
+      }
     },
     "urine_culture": {
       "name": "Urine culture",
@@ -587,6 +891,9 @@
       "link": "https://medlineplus.gov/lab-tests/bacteria-culture-test/",
       "urineNames": [
         "culture"
+      ],
+      "units": [
+        ""
       ]
     },
     "psa": {
@@ -601,7 +908,11 @@
         "prostate-specific antigen"
       ],
       "measures": "PSA is a protein made by the prostate gland.",
-      "link": "https://medlineplus.gov/lab-tests/prostate-specific-antigen-psa-test/"
+      "link": "https://medlineplus.gov/lab-tests/prostate-specific-antigen-psa-test/",
+      "units": [
+        "ng/mL",
+        "ug/L"
+      ]
     },
     "crp": {
       "name": "C-reactive protein (CRP)",
@@ -616,7 +927,16 @@
         "crp high sensitivity"
       ],
       "measures": "CRP is a protein your liver makes when there is swelling or irritation in your body.",
-      "link": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/"
+      "link": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/",
+      "units": [
+        "mg/L"
+      ],
+      "unitsWithRange": {
+        "mg/dL": [
+          0,
+          1
+        ]
+      }
     },
     "uric_acid": {
       "name": "Uric acid",
@@ -627,7 +947,16 @@
         "urate"
       ],
       "measures": "Uric acid is a waste made when your body breaks down some foods. Your kidneys clear it.",
-      "link": "https://medlineplus.gov/lab-tests/uric-acid-test/"
+      "link": "https://medlineplus.gov/lab-tests/uric-acid-test/",
+      "units": [
+        "mg/dL"
+      ],
+      "unitsWithRange": {
+        "umol/L": [
+          150,
+          420
+        ]
+      }
     },
     "hcv_ab": {
       "name": "Hepatitis C antibody",
@@ -643,7 +972,16 @@
         "hcv antibody screen"
       ],
       "measures": "This test looks for proteins your body makes to fight the hepatitis C virus.",
-      "link": "https://medlineplus.gov/lab-tests/hepatitis-testing/"
+      "link": "https://medlineplus.gov/lab-tests/hepatitis-testing/",
+      "units": [
+        ""
+      ],
+      "unitsWithRange": {
+        "S/CO": [
+          0,
+          1
+        ]
+      }
     },
     "troponin": {
       "name": "Troponin",
@@ -661,7 +999,18 @@
         "ctni"
       ],
       "measures": "Troponin is a protein in heart muscle. This test checks how much is in your blood.",
-      "link": "https://medlineplus.gov/lab-tests/troponin-test/"
+      "link": "https://medlineplus.gov/lab-tests/troponin-test/",
+      "units": [],
+      "unitsWithRange": {
+        "ng/L": [
+          0,
+          20
+        ],
+        "ng/mL": [
+          0,
+          0.05
+        ]
+      }
     }
   },
   "alsoKnown": [
@@ -697,7 +1046,150 @@
         "immature granulocytes",
         "segs",
         "bands"
-      ]
+      ],
+      "units": {
+        "mcv": [
+          "fL"
+        ],
+        "mch": [
+          "pg"
+        ],
+        "mchc": [
+          "g/dL"
+        ],
+        "rdw": [
+          "%"
+        ],
+        "rdw-cv": [
+          "%"
+        ],
+        "mpv": [
+          "fL"
+        ],
+        "neutrophils": [
+          "%"
+        ],
+        "neutrophils %": [
+          "%"
+        ],
+        "neutrophils absolute": [
+          "10^3/uL",
+          "K/uL",
+          "x10^3/uL",
+          "10^9/L",
+          "x10^9/L",
+          "thou/uL",
+          "Thousand/uL"
+        ],
+        "absolute neutrophils": [
+          "10^3/uL",
+          "K/uL",
+          "x10^3/uL",
+          "10^9/L",
+          "x10^9/L",
+          "thou/uL",
+          "Thousand/uL"
+        ],
+        "anc": [
+          "10^3/uL",
+          "K/uL",
+          "x10^3/uL",
+          "10^9/L",
+          "x10^9/L",
+          "thou/uL",
+          "Thousand/uL"
+        ],
+        "lymphocytes": [
+          "%"
+        ],
+        "lymphs": [
+          "%"
+        ],
+        "lymphocytes absolute": [
+          "10^3/uL",
+          "K/uL",
+          "x10^3/uL",
+          "10^9/L",
+          "x10^9/L",
+          "thou/uL",
+          "Thousand/uL"
+        ],
+        "monocytes": [
+          "%"
+        ],
+        "monos": [
+          "%"
+        ],
+        "eosinophils": [
+          "%"
+        ],
+        "eos": [
+          "%"
+        ],
+        "basophils": [
+          "%"
+        ],
+        "basos": [
+          "%"
+        ],
+        "neutrophils abs": [
+          "10^3/uL",
+          "K/uL",
+          "x10^3/uL",
+          "10^9/L",
+          "x10^9/L",
+          "thou/uL",
+          "Thousand/uL"
+        ],
+        "lymphocytes abs": [
+          "10^3/uL",
+          "K/uL",
+          "x10^3/uL",
+          "10^9/L",
+          "x10^9/L",
+          "thou/uL",
+          "Thousand/uL"
+        ],
+        "monocytes abs": [
+          "10^3/uL",
+          "K/uL",
+          "x10^3/uL",
+          "10^9/L",
+          "x10^9/L",
+          "thou/uL",
+          "Thousand/uL"
+        ],
+        "eosinophils abs": [
+          "10^3/uL",
+          "K/uL",
+          "x10^3/uL",
+          "10^9/L",
+          "x10^9/L",
+          "thou/uL",
+          "Thousand/uL"
+        ],
+        "basophils abs": [
+          "10^3/uL",
+          "K/uL",
+          "x10^3/uL",
+          "10^9/L",
+          "x10^9/L",
+          "thou/uL",
+          "Thousand/uL"
+        ],
+        "nrbc": [
+          "/100 WBC"
+        ],
+        "immature granulocytes": [
+          "%"
+        ],
+        "segs": [
+          "%"
+        ],
+        "bands": [
+          "%"
+        ]
+      }
     },
     {
       "group": "liver",
@@ -709,7 +1201,34 @@
         "direct bilirubin",
         "ggt",
         "ldh"
-      ]
+      ],
+      "units": {
+        "globulin": [
+          "g/dL"
+        ],
+        "a/g ratio": [
+          "",
+          "ratio"
+        ],
+        "albumin/globulin ratio": [
+          "",
+          "ratio"
+        ],
+        "bilirubin direct": [
+          "mg/dL"
+        ],
+        "direct bilirubin": [
+          "mg/dL"
+        ],
+        "ggt": [
+          "U/L",
+          "IU/L"
+        ],
+        "ldh": [
+          "U/L",
+          "IU/L"
+        ]
+      }
     },
     {
       "group": "kidney",
@@ -719,7 +1238,27 @@
         "anion gap",
         "phosphorus",
         "osmolality"
-      ]
+      ],
+      "units": {
+        "bun/creatinine ratio": [
+          "",
+          "ratio"
+        ],
+        "bun/creat ratio": [
+          "",
+          "ratio"
+        ],
+        "anion gap": [
+          "mmol/L",
+          "mEq/L"
+        ],
+        "phosphorus": [
+          "mg/dL"
+        ],
+        "osmolality": [
+          "mOsm/kg"
+        ]
+      }
     },
     {
       "group": "cholesterol",
@@ -730,7 +1269,29 @@
         "cholesterol/hdl ratio",
         "vldl",
         "vldl cholesterol"
-      ]
+      ],
+      "units": {
+        "non-hdl cholesterol": [
+          "mg/dL"
+        ],
+        "non hdl cholesterol": [
+          "mg/dL"
+        ],
+        "chol/hdl ratio": [
+          "",
+          "ratio"
+        ],
+        "cholesterol/hdl ratio": [
+          "",
+          "ratio"
+        ],
+        "vldl": [
+          "mg/dL"
+        ],
+        "vldl cholesterol": [
+          "mg/dL"
+        ]
+      }
     },
     {
       "group": "thyroid",
@@ -740,7 +1301,26 @@
         "t3",
         "total t4",
         "t4 total"
-      ]
+      ],
+      "units": {
+        "free t3": [
+          "pg/mL"
+        ],
+        "t3 free": [
+          "pg/mL"
+        ],
+        "t3": [
+          "ng/dL"
+        ],
+        "total t4": [
+          "ug/dL",
+          "mcg/dL"
+        ],
+        "t4 total": [
+          "ug/dL",
+          "mcg/dL"
+        ]
+      }
     },
     {
       "group": "vitamins",
@@ -752,7 +1332,32 @@
         "% saturation",
         "uibc",
         "transferrin"
-      ]
+      ],
+      "units": {
+        "folate": [
+          "ng/mL"
+        ],
+        "tibc": [
+          "ug/dL",
+          "mcg/dL"
+        ],
+        "iron saturation": [
+          "%"
+        ],
+        "transferrin saturation": [
+          "%"
+        ],
+        "% saturation": [
+          "%"
+        ],
+        "uibc": [
+          "ug/dL",
+          "mcg/dL"
+        ],
+        "transferrin": [
+          "mg/dL"
+        ]
+      }
     },
     {
       "group": "urine",
@@ -779,7 +1384,25 @@
         "casts",
         "crystals",
         "mucus"
-      ]
+      ],
+      "units": {
+        "specific gravity": [
+          ""
+        ],
+        "sp gravity": [
+          ""
+        ],
+        "ph": [
+          ""
+        ],
+        "urine ph": [
+          ""
+        ],
+        "urobilinogen": [
+          "mg/dL",
+          "EU/dL"
+        ]
+      }
     },
     {
       "group": "clotting",
@@ -789,7 +1412,34 @@
         "ptt",
         "aptt",
         "partial thromboplastin time"
-      ]
+      ],
+      "units": {
+        "pt": [
+          "sec",
+          "s",
+          "seconds"
+        ],
+        "prothrombin time": [
+          "sec",
+          "s",
+          "seconds"
+        ],
+        "ptt": [
+          "sec",
+          "s",
+          "seconds"
+        ],
+        "aptt": [
+          "sec",
+          "s",
+          "seconds"
+        ],
+        "partial thromboplastin time": [
+          "sec",
+          "s",
+          "seconds"
+        ]
+      }
     },
     {
       "group": "other",
@@ -804,7 +1454,47 @@
         "nt-probnp",
         "lactate",
         "cortisol"
-      ]
+      ],
+      "units": {
+        "ck": [
+          "U/L",
+          "IU/L"
+        ],
+        "creatine kinase": [
+          "U/L",
+          "IU/L"
+        ],
+        "lipase": [
+          "U/L",
+          "IU/L"
+        ],
+        "amylase": [
+          "U/L",
+          "IU/L"
+        ],
+        "esr": [
+          "mm/hr",
+          "mm/h"
+        ],
+        "sed rate": [
+          "mm/hr",
+          "mm/h"
+        ],
+        "bnp": [
+          "pg/mL"
+        ],
+        "nt-probnp": [
+          "pg/mL"
+        ],
+        "lactate": [
+          "mmol/L"
+        ],
+        "cortisol": [
+          "ug/dL",
+          "mcg/dL"
+        ]
+      }
     }
-  ]
+  ],
+  "unitNote": "units: the units a number must be in for plain code to call it Normal (all of them the same unit; \"\" means no unit). unitsWithRange: other units with the usual adult range in that unit. They count only when the printed range is in that unit (the range prints it, or the row's one unit is in a units column) and the range is on that unit's scale (its upper end within 4 times the usual one), so \"Creatinine 1.0 umol/L 0.6-1.2\" goes to a person. A number in any other unit, or with no unit where one is expected, goes to a person."
 }

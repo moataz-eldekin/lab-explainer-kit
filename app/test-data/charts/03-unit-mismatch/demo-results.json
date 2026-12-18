@@ -29,7 +29,7 @@
      "range": "70-99",
      "range_unit": "mg/dL",
      "flag": null,
-     "collected": "11/16/2026 07:40",
+     "collected": "11/16/2026",
      "status": "Final",
      "comment": null,
      "quote": "Glucose, Fasting          5.4 mmol/L       70-99 mg/dL"
@@ -43,7 +43,7 @@
      "range": "4.0-5.6",
      "range_unit": "%",
      "flag": null,
-     "collected": "11/16/2026 07:40",
+     "collected": "11/16/2026",
      "status": "Final",
      "comment": null,
      "quote": "Hemoglobin A1c            5.3              4.0-5.6             %"
@@ -57,7 +57,7 @@
      "range": "<200",
      "range_unit": "mg/dL",
      "flag": null,
-     "collected": "11/16/2026 07:40",
+     "collected": "11/16/2026",
      "status": "Final",
      "comment": null,
      "quote": "Cholesterol, Total        182              <200                mg/dL"
@@ -71,7 +71,7 @@
      "range": ">39",
      "range_unit": "mg/dL",
      "flag": null,
-     "collected": "11/16/2026 07:40",
+     "collected": "11/16/2026",
      "status": "Final",
      "comment": null,
      "quote": "HDL Cholesterol           58               >39                 mg/dL"
@@ -85,7 +85,7 @@
      "range": "<100",
      "range_unit": "mg/dL",
      "flag": null,
-     "collected": "11/16/2026 07:40",
+     "collected": "11/16/2026",
      "status": "Final",
      "comment": null,
      "quote": "LDL Cholesterol           98               <100                mg/dL"
@@ -99,7 +99,7 @@
      "range": "<150",
      "range_unit": "mg/dL",
      "flag": null,
-     "collected": "11/16/2026 07:40",
+     "collected": "11/16/2026",
      "status": "Final",
      "comment": null,
      "quote": "Triglycerides             110              <150                mg/dL"
@@ -113,7 +113,7 @@
      "range": "Non-reactive",
      "range_unit": null,
      "flag": "A",
-     "collected": "11/16/2026 07:40",
+     "collected": "11/16/2026",
      "status": "Final",
      "comment": null,
      "quote": "Hepatitis C Antibody      Reactive   A     Non-reactive"
@@ -127,7 +127,7 @@
      "range": "0.45-4.50",
      "range_unit": "uIU/mL",
      "flag": null,
-     "collected": "11/16/2026 07:40",
+     "collected": "11/16/2026",
      "status": "Final",
      "comment": null,
      "quote": "TSH                       1.92             0.45-4.50           uIU/mL"
@@ -140,35 +140,35 @@
    "results": [
     {
      "id": "R1",
-     "text": "Blood sugar (glucose) 5.4 mmol/L, printed range 70-99, needs review: value is in mmol/L but range is in mg/dL."
+     "text": "Blood sugar (glucose): 5.4 mmol/L, printed range 70-99, needs review \u2014 value is in mmol/L but range is in mg/dL."
     },
     {
      "id": "R2",
-     "text": "A1c 5.3%, printed range 4.0-5.6, inside the printed range."
+     "text": "A1c: 5.3%, printed range 4.0-5.6%."
     },
     {
      "id": "R3",
-     "text": "Total cholesterol 182 mg/dL, printed range <200, inside the printed range."
+     "text": "Total cholesterol: 182 mg/dL, printed range <200."
     },
     {
      "id": "R4",
-     "text": "HDL cholesterol 58 mg/dL, printed range >39, inside the printed range."
+     "text": "HDL cholesterol: 58 mg/dL, printed range >39."
     },
     {
      "id": "R5",
-     "text": "LDL cholesterol 98 mg/dL, printed range <100, inside the printed range."
+     "text": "LDL cholesterol: 98 mg/dL, printed range <100."
     },
     {
      "id": "R6",
-     "text": "Triglycerides 110 mg/dL, printed range <150, inside the printed range."
+     "text": "Triglycerides: 110 mg/dL, printed range <150."
     },
     {
      "id": "R7",
-     "text": "Hepatitis C antibody Reactive, printed range Non-reactive, not the result the lab expects."
+     "text": "Hepatitis C antibody: Reactive, printed range Non-reactive."
     },
     {
      "id": "R8",
-     "text": "TSH 1.92 uIU/mL, printed range 0.45-4.50, inside the printed range."
+     "text": "TSH: 1.92 uIU/mL, printed range 0.45-4.50."
     }
    ]
   },
@@ -188,7 +188,7 @@
     },
     {
      "group": "other",
-     "text": "Your hepatitis C antibody is not the result the lab expects."
+     "text": "Your hepatitis C antibody was not the result the lab expects."
     }
    ]
   }

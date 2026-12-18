@@ -466,7 +466,7 @@ for (const [lines, row, who] of O) add("O", "normal", lines, [row], who ?? F56, 
 type Status = "normal" | "look" | "not_ready" | "critical";
 const DECIDED: Record<string, [Status, string]> = {
   B51: ["normal", "an adult range on an adult: Normal is right"],
-  E112: ["not_ready", "hemolyzed potassium past the limit with only an H flag: Not ready, as the README decides"],
+  E112: ["critical", "round 4 rule 3: hemolyzed potassium past the limit is Critical; critical wins over Not ready (was not_ready)"],
   F119: ["normal", "Glucose under a CHEMISTRY heading after the urine section: blood, and inside the range"],
   K159: ["normal", "PSA <0.1 on 0.0-4.0 cannot be outside a range that starts at 0"],
   K174: ["normal", "the lab's own flag says Normal and the value is inside"],
@@ -479,7 +479,7 @@ const DECIDED: Record<string, [Status, string]> = {
   O237: ["look", "a site code (EN) the app does not read"],
   O238: ["look", "a previous-result column the app does not read"],
   O242: ["look", '"Result verified." has a never-neutral word'],
-  O244: ["look", "a critical-range column: not Critical, but a person checks"],
+  O244: ["normal", "round 4 rule 3: a critical-range column is a printed critical range, read as such; inside both ranges is Normal (was look)"],
   O246: ["look", '"Fasting" on the row is never neutral'],
   O251: ["look", "a footnote mark and a footnote the app does not read"],
   O256: ["look", "the read named another test than the row prints"],

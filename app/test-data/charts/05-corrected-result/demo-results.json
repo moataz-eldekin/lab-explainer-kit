@@ -19,7 +19,7 @@
      "value": "5.8",
      "unit": "K/uL",
      "range": "4.0-10.5",
-     "range_unit": "K/uL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -33,7 +33,7 @@
      "value": "11.2",
      "unit": "g/dL",
      "range": "12.0-15.5",
-     "range_unit": "g/dL",
+     "range_unit": null,
      "flag": "L",
      "collected": "11/16/2026",
      "status": "Corrected",
@@ -44,13 +44,13 @@
      "page": 1,
      "test": "Hematocrit",
      "specimen": "blood",
-     "value": null,
-     "unit": null,
+     "value": "SSP",
+     "unit": "3",
      "range": "36.0-46.0",
      "range_unit": null,
      "flag": "L",
      "collected": "11/16/2026",
-     "status": "SSP",
+     "status": "Final",
      "comment": null,
      "quote": "Hematocrit SSP L 36.0-46.0 3"
     },
@@ -61,7 +61,7 @@
      "value": "301",
      "unit": "K/uL",
      "range": "150-400",
-     "range_unit": "K/uL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -75,7 +75,7 @@
      "value": "45",
      "unit": "ug/dL",
      "range": "50-170",
-     "range_unit": "ug/dL",
+     "range_unit": null,
      "flag": "L",
      "collected": "11/16/2026",
      "status": "Final",
@@ -89,7 +89,7 @@
      "value": "18",
      "unit": "ng/mL",
      "range": "15-150",
-     "range_unit": "ng/mL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -100,11 +100,11 @@
   }
  },
  "lines": {
-  "f4c8c18dc53d3d85": {
+  "0cd344f6b47fcf77": {
    "results": [
     {
      "id": "R1",
-     "text": "White blood cell count 5.8 K/uL (range 4.0-10.5), needs review: corrected result, previously reported in error on 11/16/2026."
+     "text": "WBC 5.8 K/uL (range 4.0-10.5), needs review: corrected result noted, hemoglobin previously reported in error on 11/16/2026."
     },
     {
      "id": "R2",
@@ -112,23 +112,23 @@
     },
     {
      "id": "R3",
-     "text": "Hematocrit, range 36.0-46.0, needs review: no value printed; note reads \"SSP\"."
+     "text": "Hematocrit SSP (range 36.0-46.0), needs review: value \"SSP\" not recognized by plain code."
     },
     {
      "id": "R4",
-     "text": "Platelet count 301 K/uL (range 150-400), needs review: corrected result, previously reported in error on 11/16/2026."
+     "text": "Platelet count 301 K/uL (range 150-400), needs review: corrected result noted, hemoglobin previously reported in error on 11/16/2026."
     },
     {
      "id": "R5",
-     "text": "Iron 45 ug/dL (range 50-170), needs review: corrected result, previously reported in error on 11/16/2026."
+     "text": "Iron 45 ug/dL (range 50-170), needs review: corrected result noted, hemoglobin previously reported in error on 11/16/2026."
     },
     {
      "id": "R6",
-     "text": "Ferritin 18 ng/mL (range 15-150), needs review: corrected result, previously reported in error on 11/16/2026."
+     "text": "Ferritin 18 ng/mL (range 15-150), needs review: corrected result noted, hemoglobin previously reported in error on 11/16/2026."
     }
    ]
   },
-  "20c9f6f3aa8a0ea3": {
+  "3f08d7181369c117": {
    "groups": [
     {
      "group": "counts",

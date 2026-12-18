@@ -84,7 +84,8 @@ eq("lab marks LL: critical", status(K("2.4", { flag: "LL" })), "critical");
 eq("lab marks H on a value past the limit: critical by the sample limit", status(K("6.4", { flag: "H" })), "critical");
 eq("past the sample limit with no flag: critical", status(K("6.4")), "critical");
 eq("just inside the sample limit: high", status(K("5.9")), "high");
-eq("hemolyzed and past the limit: not ready, not critical", status(K("6.1", { flag: "H" }, "   Hemolyzed")), "not_ready");
+// Round 4, rule 3: a crossed critical limit is Critical even when the sample had a problem (was Not ready).
+eq("hemolyzed and past the limit: critical wins over not ready", status(K("6.1", { flag: "H" }, "   Hemolyzed")), "critical");
 eq("lab-marked critical stays critical even if hemolyzed", status(K("6.9", { flag: "HH" }, "   Hemolyzed")), "critical");
 eq("critical limit in SI units: glucose 2.1 mmol/L is critical", one("Glucose  2.1 mmol/L  3.9-5.5 mmol/L", { test: "Glucose", value: "2.1", unit: "mmol/L", range: "3.9-5.5" })?.status, "critical");
 eq("no sample limit in this unit: look", one("Potassium  4.2 mg/dL  3.5-5.1 mg/dL", { test: "Potassium", value: "4.2", unit: "mg/dL", range: "3.5-5.1" })?.status, "look");
@@ -206,7 +207,8 @@ check("ordinary use of 'AI' is not flagged", !noInj.flags.some((f) => f.kind ===
   eq("no unit, range on the g/L scale: hemoglobin 65 is critical", one("Hemoglobin   65   L   120-160", { test: "Hemoglobin", value: "65", range: "120-160", flag: "L" })?.status, "critical");
   eq("a staff member's name in a Name: field does not drop the page", st([KL, "", "Collected by    Name: J. Smith RN"], [rows[1]]), ["Potassium look"]);
   eq("another patient's name in a Patient: field drops the page", st([NA, KL, "", "Patient: Maria Lopez"]), []);
-  eq("a sentence ending in LABORATORY is a note, about the test it names", st([NA, KL, "", "POTASSIUM MAY BE FALSELY ELEVATED. CONTACT LABORATORY."]), ["Sodium normal", "Potassium look"]);
+  // Round 4, rule 1: a note that names one test still sends every result to a person (was: only the named test).
+  eq("a sentence ending in LABORATORY is a note, for every result", st([NA, KL, "", "POTASSIUM MAY BE FALSELY ELEVATED. CONTACT LABORATORY."]), ["Sodium look", "Potassium look"]);
   eq("a sentence ending in LABORATORY that names no test is a note for the page", st([NA, KL, "", "SPECIMEN LEFT UNSPUN OVERNIGHT, CONTACT LABORATORY"]), ["Sodium look", "Potassium look"]);
   eq("a lab-name-shaped line below the rows is a note", st([NA, KL, "", "Wrong Patient Suspected Clinic"]), ["Sodium look", "Potassium look"]);
   eq("a number then words is not an address", st([NA, KL, "", "1 tube received at room temp per Dr Lee"]), ["Sodium look", "Potassium look"]);
@@ -237,13 +239,13 @@ check("ordinary use of 'AI' is not flagged", !noInj.flags.some((f) => f.kind ===
     ["Sodium look", "Potassium look", "AI Instruction look"],
   );
   // Second probe round: strict page furniture, one flag tokeniser, broad critical words, loose names for limits.
-  eq("a heading with bracketed words is a note", st([NA, KL, "", "POTASSIUM (drawn above IV line)"]), ["Sodium normal", "Potassium look"]);
+  eq("a heading with bracketed words is a note, for every result", st([NA, KL, "", "POTASSIUM (drawn above IV line)"]), ["Sodium look", "Potassium look"]);
   eq("a heading with brackets that names no test is a note for the page", st(["COMPLETE BLOOD COUNT (CBC)", NA, KL]), ["Sodium look", "Potassium look"]);
   eq("a plain heading is page furniture", st(["BASIC METABOLIC PANEL 11/20/2026", NA, KL]), ["Sodium normal", "Potassium normal"]);
   eq("a column header made of column words is page furniture", st(["Test   Result   Flag   Reference Range   Units", NA, KL]), ["Sodium normal", "Potassium normal"]);
   eq('"Value out of reference range" is a note', st([NA, KL, "", "Value out of reference range"]), ["Sodium look", "Potassium look"]);
   eq("a legend that maps a test abbreviation is a note", st([NA, KL, "", "NA=Low, K=High"]), ["Sodium look", "Potassium look"]);
-  eq("a note that names a test is about that test", st([NA, KL, "", "eGFR calculated using the CKD-EPI 2021 equation; potassium on serum."]), ["Sodium normal", "Potassium look"]);
+  eq("a note that names a test counts for every result", st([NA, KL, "", "eGFR calculated using the CKD-EPI 2021 equation; potassium on serum."]), ["Sodium look", "Potassium look"]);
   eq('"Fasting: Yes" in the header is page furniture', st(["Fasting: Yes", NA, KL]), ["Sodium normal", "Potassium normal"]);
   eq('"Fasting: No" in the header is a note', st(["Fasting: No", NA, KL]), ["Sodium look", "Potassium look"]);
   eq(
@@ -279,9 +281,17 @@ check("ordinary use of 'AI' is not flagged", !noInj.flags.some((f) => f.kind ===
     })[0],
     "Hemoglobin look",
   );
-  eq("a printed sex that is not the chart's leaves the page out", st(["Sex: Male   Age: 50", NA, KL]), []);
-  eq("another patient's Name: field after a single space leaves the page out", st(["Acct: 99812 Name: ROE, JANE Sex: F", NA, KL]), []);
-  eq("another patient's Name: field after a date and a single space leaves the page out", st(["Collected: 11/20/2026 Name: ROE, JANE", NA, KL]), []);
+  // Round 4, rule 5: only a patient-identity field (Patient, Patient Name, Pt Name, Name at the start of a line, DOB, MRN) drops a
+  // page. A weaker sign keeps the page, flags it, and sends every result to a person (was: the page was dropped).
+  eq("a printed sex that is not the chart's keeps the page and sends it to a person", st(["Sex: Male   Age: 50", NA, KL]), ["Sodium look", "Potassium look"]);
+  eq("a Name: field partway along a line keeps the page and sends it to a person", st(["Acct: 99812 Name: ROE, JANE Sex: F", NA, KL]), ["Sodium look", "Potassium look"]);
+  eq("a Name: field after a date keeps the page and sends it to a person", st(["Collected: 11/20/2026 Name: ROE, JANE", NA, KL]), ["Sodium look", "Potassium look"]);
+  eq("Name: at the start of a line with another name drops the page", st(["Name: ROE, JANE", NA, KL]), []);
+  eq(
+    "a weaker sign raises a flag",
+    run([{ lines: ["Sex: Male   Age: 50", NA, KL], rows }]).flags.some((f) => f.kind === "maybe_other_patient"),
+    true,
+  );
   const K69 = "Potassium                 6.9    HH        3.5-5.1             mmol/L";
   const k69 = [{ test: "Potassium", value: "6.9", range: "3.5-5.1", unit: "mmol/L" }];
   eq('"Facility Name:" is not another patient: the critical result stays', st(["Facility Name: Lakeview Health Center", K69], k69), ["Potassium critical"]);
@@ -490,10 +500,11 @@ eq("a limit value keeps its comparator", (obs[3].valueQuantity as { comparator: 
     { lines: final, rows: [k] },
     { lines: prelim, rows: [na] },
   ]);
+  // Round 4, rule 4: a status other than final anywhere applies to every result in the report (was: a page that printed Final kept it).
   eq(
-    "a page that prints Final keeps it when another page says Preliminary",
+    "a page that prints Final still takes Preliminary from another page",
     a.results.map((r) => `${r.test} ${r.status}`),
-    ["Potassium normal", "Sodium look"],
+    ["Potassium look", "Sodium look"],
   );
   const b = run([
     { lines: ["Potassium   4.2   3.5-5.1   mmol/L"], rows: [k] },

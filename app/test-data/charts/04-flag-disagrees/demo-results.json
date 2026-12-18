@@ -168,43 +168,43 @@
    "results": [
     {
      "id": "R1",
-     "text": "TSH 4.21 uIU/mL, range 0.45-4.50, needs review: lab flagged \"H\" but value reads inside range."
+     "text": "TSH 4.21 uIU/mL, range 0.45-4.50, needs review: lab flagged H but value reads inside range."
     },
     {
      "id": "R2",
-     "text": "Free T4 1.1 ng/dL, range 0.8-1.8, inside range."
+     "text": "Free T4 1.1 ng/dL, range 0.8-1.8, inside printed range."
     },
     {
      "id": "R3",
-     "text": "Vitamin B12 412 pg/mL, no printed range, needs review: no range is printed."
+     "text": "Vitamin B12 412 pg/mL, no range printed, needs review: no range printed."
     },
     {
      "id": "R4",
-     "text": "Vitamin D 32 ng/mL, range 30-100, inside range."
+     "text": "Vitamin D 32 ng/mL, range 30-100, inside printed range."
     },
     {
      "id": "R5",
-     "text": "Ferritin 85 ng/mL, range 30-400, inside range."
+     "text": "Ferritin 85 ng/mL, range 30-400, inside printed range."
     },
     {
      "id": "R6",
-     "text": "Sodium 139 mmol/L, range 136-145, inside range."
+     "text": "Sodium 139 mmol/L, range 136-145, inside printed range."
     },
     {
      "id": "R7",
-     "text": "Potassium 4.4 mmol/L, range 3.5-5.1, inside range."
+     "text": "Potassium 4.4 mmol/L, range 3.5-5.1, inside printed range."
     },
     {
      "id": "R8",
-     "text": "Creatinine 1.12 mg/dL, range 0.70-1.30, inside range."
+     "text": "Creatinine 1.12 mg/dL, range 0.70-1.30, inside printed range."
     },
     {
      "id": "R9",
-     "text": "eGFR 74 mL/min/1.73m2, range >59, inside range."
+     "text": "eGFR 74 mL/min/1.73m2, range >59, inside printed range."
     },
     {
      "id": "R10",
-     "text": "Glucose 104 mg/dL, range 70-99, above range."
+     "text": "Glucose 104 mg/dL, range 70-99, above printed range."
     }
    ]
   },
@@ -224,11 +224,11 @@
     },
     {
      "group": "thyroid",
-     "text": "Your TSH, a thyroid test, your care team is checking this result. Your free T4, a thyroid hormone, was inside the lab's usual range."
+     "text": "Your TSH, a thyroid test, is being checked by your care team. Your free T4, a thyroid hormone, was inside the lab's usual range."
     },
     {
      "group": "vitamins",
-     "text": "Your vitamin B12, your care team is checking this result. Your vitamin D and ferritin were inside the lab's usual range."
+     "text": "Your vitamin B12 is being checked by your care team. Your vitamin D and ferritin were inside the lab's usual range."
     }
    ]
   }

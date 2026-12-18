@@ -6,7 +6,7 @@
      "page": 1,
      "patient_name": "Kenneth Okafor",
      "dob": "1971-07-02",
-     "report_type": "COMPREHENSIVE METABOLIC PANEL",
+     "report_type": "Comprehensive Metabolic Panel",
      "collected": "2026-11-17",
      "lab": "LAKEVIEW REFERENCE LABORATORY"
     },
@@ -14,7 +14,7 @@
      "page": 2,
      "patient_name": "Kenneth Okafor",
      "dob": "1971-07-02",
-     "report_type": "COMPLETE BLOOD COUNT",
+     "report_type": "Complete Blood Count",
      "collected": "2026-11-17",
      "lab": "LAKEVIEW REFERENCE LABORATORY"
     }
@@ -276,103 +276,79 @@
   }
  },
  "lines": {
-  "a1abd7acdfc15961": {
+  "dbdabda5acdf8674": {
    "results": [
     {
      "id": "R1",
-     "text": "Sodium 141 mmol/L, range 136-145, within range."
+     "text": "Sodium 141 mmol/L (136-145), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R2",
-     "text": "Potassium not ready."
+     "text": "Potassium 6.1 mmol/L (3.5-5.1), critical \u2014 care team has called patient."
     },
     {
      "id": "R3",
-     "text": "Chloride 102 mmol/L, range 98-107, within range."
+     "text": "Chloride 102 mmol/L (98-107), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R4",
-     "text": "Carbon dioxide 26 mmol/L, range 22-29, within range."
+     "text": "Carbon dioxide 26 mmol/L (22-29), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R5",
-     "text": "Urea nitrogen 14 mg/dL, range 8-23, within range."
+     "text": "Urea nitrogen 14 mg/dL (8-23), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R6",
-     "text": "Creatinine 1.04 mg/dL, range 0.70-1.30, within range."
+     "text": "Creatinine 1.04 mg/dL (0.70-1.30), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R7",
-     "text": "Glucose 88 mg/dL, range 70-99, within range."
+     "text": "Glucose 88 mg/dL (70-99), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R8",
-     "text": "Calcium 9.6 mg/dL, range 8.6-10.3, within range."
+     "text": "Calcium 9.6 mg/dL (8.6-10.3), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R9",
-     "text": "Albumin 4.3 g/dL, range 3.5-5.2, within range."
+     "text": "Albumin 4.3 g/dL (3.5-5.2), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R10",
-     "text": "Total protein 7.1 g/dL, range 6.0-8.3, within range."
+     "text": "Total protein 7.1 g/dL (6.0-8.3), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R11",
-     "text": "ALT 64 U/L, range 7-52, above range."
+     "text": "ALT 64 U/L (7-52), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R12",
-     "text": "AST 35 U/L, range 10-40, within range."
+     "text": "AST 35 U/L (10-40), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R13",
-     "text": "Alkaline phosphatase 88 U/L, range 40-129, within range."
+     "text": "Alkaline phosphatase 88 U/L (40-129), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R14",
-     "text": "Bilirubin 0.7 mg/dL, range 0.1-1.2, within range."
+     "text": "Bilirubin 0.7 mg/dL (0.1-1.2), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R15",
-     "text": "WBC 7.2 K/uL, range 4.0-10.5, within range."
+     "text": "WBC 7.2 K/uL (4.0-10.5), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R16",
-     "text": "Hemoglobin 15.1 g/dL, range 13.5-17.5, within range."
+     "text": "Hemoglobin 15.1 g/dL (13.5-17.5), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R17",
-     "text": "Hematocrit 44.6%, range 39.0-50.0, within range."
+     "text": "Hematocrit 44.6% (39.0-50.0), needs review \u2014 specimen hemolyzed noted on page."
     },
     {
      "id": "R18",
-     "text": "Platelet count 212 K/uL, range 150-400, within range."
-    }
-   ]
-  },
-  "cbba3b7cc87592dd": {
-   "groups": [
-    {
-     "group": "salts",
-     "text": "Your sodium, chloride, carbon dioxide, and calcium were inside the lab's usual range. Your potassium is not ready yet."
-    },
-    {
-     "group": "kidney",
-     "text": "Your urea nitrogen and creatinine were inside the lab's usual range."
-    },
-    {
-     "group": "sugar",
-     "text": "Your blood sugar (glucose) was inside the lab's usual range."
-    },
-    {
-     "group": "liver",
-     "text": "Your albumin, total protein, AST, alkaline phosphatase, and bilirubin were inside the lab's usual range. Your ALT, a liver enzyme, was higher than the lab's usual range."
-    },
-    {
-     "group": "counts",
-     "text": "Your white blood cell count, hemoglobin, hematocrit, and platelet count were inside the lab's usual range."
+     "text": "Platelet count 212 K/uL (150-400), needs review \u2014 specimen hemolyzed noted on page."
     }
    ]
   }

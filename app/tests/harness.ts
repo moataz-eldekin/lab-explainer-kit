@@ -94,10 +94,12 @@ export function lazyRead(line: string): Row {
   const [value = null, ...valueRest] = numeric ? (cols[1] ?? "").split(" ") : [cols[1] ?? null];
   const rest = cols.slice(2).map((c) => c.replace(/^\((.*)\)$/, "$1").replace(/^ref(?:erence)?:\s*/i, ""));
   const isRange = (c: string) =>
-    (/\d\s*(?:-|\u2013|to)\s*\d|^[<>≤≥]=?\s*\d|\d\s*$/.test(c) && !/^mL\/min\/1\.73\s?m2$/i.test(c)) ||
+    (/\d\s*(?:-|\u2013|to)\s*\d|^[<>≤≥]=?\s*\d|^[<>]\s*or\s*=\s*\d|\d\s*$/i.test(c) && !/^mL\/min\/1\.73(?:\s?m2)?$/i.test(c)) ||
     /^(?:negative|non-?reactive|nonreactive|not detected|clear|yellow|none seen|no growth|normal)$/i.test(c);
   const range = rest.find((c) => isRange(c) && !/^(?:H|L|HH|LL|A|C|N)$/.test(c)) ?? null;
-  const unitCol = rest.find((c) => c !== range && /^[a-zA-Zµ%/][a-zA-Z0-9µ/^.*%]*$|^x?10[\^*]\d\/\w+$|^mL\/min\/1\.73\s?m2$/.test(c) && !/^(?:H|L|HH|LL|A|C|N|Final)$/.test(c));
+  const unitCol = rest.find(
+    (c) => c !== range && /^[a-zA-Zµ%/][a-zA-Z0-9µ/^.*%]*$|^x?10[\^*]\d\/\w+$|^mL\/min\/1\.73(?:\s?m2)?$/.test(c) && !/^(?:H|L|HH|LL|A|C|N|Final)$/.test(c) && !/^(?:[A-Z]{2}|\d{2})$/.test(c),
+  );
   const unit = valueRest.join(" ") || unitCol || null;
   return { test, value, range, unit, quote: line.trim(), specimen: URINE.test(test) ? "urine" : "unknown" };
 }

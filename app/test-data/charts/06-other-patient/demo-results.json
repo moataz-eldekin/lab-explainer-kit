@@ -6,25 +6,25 @@
      "page": 1,
      "patient_name": "Daniel Ortiz",
      "dob": "1979-12-05",
-     "report_type": "IRON STUDIES",
+     "report_type": "Iron Studies",
      "collected": "2026-11-18",
-     "lab": "LAKEVIEW REFERENCE LABORATORY"
+     "lab": "Lakeview Reference Laboratory"
     },
     {
      "page": 2,
      "patient_name": "Daniel Ortiz",
      "dob": "1979-12-05",
-     "report_type": "OTHER",
+     "report_type": "Other",
      "collected": "2026-11-18",
-     "lab": "LAKEVIEW REFERENCE LABORATORY"
+     "lab": "Lakeview Reference Laboratory"
     },
     {
      "page": 3,
      "patient_name": "Daniela Ortiz",
      "dob": "1981-02-17",
-     "report_type": "BASIC METABOLIC PANEL",
+     "report_type": "Basic Metabolic Panel",
      "collected": "2026-11-18",
-     "lab": "LAKEVIEW REFERENCE LABORATORY"
+     "lab": "Lakeview Reference Laboratory"
     }
    ],
    "results": [
@@ -37,8 +37,8 @@
      "range": "30-400",
      "range_unit": "ng/mL",
      "flag": "L",
-     "collected": null,
-     "status": null,
+     "collected": "11/18/2026",
+     "status": "Final",
      "comment": null,
      "quote": "Ferritin                  12         L     30-400              ng/mL"
     },
@@ -51,8 +51,8 @@
      "range": "50-170",
      "range_unit": "ug/dL",
      "flag": null,
-     "collected": null,
-     "status": null,
+     "collected": "11/18/2026",
+     "status": "Final",
      "comment": null,
      "quote": "Iron                      62               50-170              ug/dL"
     },
@@ -65,8 +65,8 @@
      "range": "13.5-17.5",
      "range_unit": "g/dL",
      "flag": null,
-     "collected": null,
-     "status": null,
+     "collected": "11/18/2026",
+     "status": "Final",
      "comment": null,
      "quote": "Hemoglobin                13.9             13.5-17.5           g/dL"
     },
@@ -79,8 +79,8 @@
      "range": "<5.0",
      "range_unit": "mg/L",
      "flag": null,
-     "collected": null,
-     "status": null,
+     "collected": "11/18/2026",
+     "status": "Final",
      "comment": null,
      "quote": "C-Reactive Protein        2.1              <5.0                mg/L"
     },
@@ -93,8 +93,8 @@
      "range": "3.4-7.0",
      "range_unit": "mg/dL",
      "flag": null,
-     "collected": null,
-     "status": null,
+     "collected": "11/18/2026",
+     "status": "Final",
      "comment": null,
      "quote": "Uric Acid                 6.2              3.4-7.0             mg/dL"
     },
@@ -107,8 +107,8 @@
      "range": "1.6-2.6",
      "range_unit": "mg/dL",
      "flag": null,
-     "collected": null,
-     "status": null,
+     "collected": "11/18/2026",
+     "status": "Final",
      "comment": null,
      "quote": "Magnesium                 2.0              1.6-2.6             mg/dL"
     },
@@ -121,8 +121,8 @@
      "range": "136-145",
      "range_unit": "mmol/L",
      "flag": "L",
-     "collected": null,
-     "status": null,
+     "collected": "11/18/2026",
+     "status": "Final",
      "comment": null,
      "quote": "Sodium                    129        L     136-145             mmol/L"
     },
@@ -135,8 +135,8 @@
      "range": "70-99",
      "range_unit": "mg/dL",
      "flag": "H",
-     "collected": null,
-     "status": null,
+     "collected": "11/18/2026",
+     "status": "Final",
      "comment": null,
      "quote": "Glucose                   212        H     70-99               mg/dL"
     }

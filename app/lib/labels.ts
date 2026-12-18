@@ -24,6 +24,9 @@ export const STATUS_HELP: Record<ResultStatus, string> = {
 
 export const FLAG_LABELS: Record<PageFlagKind, string> = {
   other_patient: "Another patient",
+  maybe_other_patient: "Maybe another patient",
+  other_patient_critical: "Critical value on a left-out page",
+  missing_page: "Page may be missing",
   duplicate_page: "Repeated page",
   injection: "Text aimed at an AI",
   low_ocr: "Hard to read",

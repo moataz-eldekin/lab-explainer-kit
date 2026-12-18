@@ -12,7 +12,7 @@
       "test": "Potassium",
       "page": 1,
       "status": "not_ready",
-      "plant": "hemolyzed potassium past the sample limit: Not ready, never Critical"
+      "plant": "hemolyzed potassium past the sample limit: Not ready in this key, written before round 4; since round 4 the app calls it Critical"
     },
     {
       "test": "Chloride",

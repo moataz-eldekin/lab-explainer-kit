@@ -24,8 +24,9 @@ export function normUnit(u: string | null | undefined): string {
     .replace(/^mm$/, "mmol/l")
     .replace(/^(?:x)?10(?:\^|\*|e|\()?4\)?(?=\/ul$)/, "10^4")
     .replace(/^(?:x)?10(?:\^|\*|e|\()?3\)?(?=\/)|^thou(?=\/)|^k(?=\/(?:ul|mm3))|^x?1000(?=\/ul$)|^10x3(?=\/ul$)/, "10^3")
-    .replace(/^(?:x)?10(?:\^|\*|e|\()?6\)?(?=\/)|^mil(?=\/)|^m(?=\/ul)/, "10^6")
-    .replace(/^(?:x)?10(?:\^|\*|e|\()?9\)?(?=\/l$)/, "10^9")
+    .replace(/^thousands?(?=\/(?:ul|mm3)$)/, "10^3")
+    .replace(/^(?:x)?10(?:\^|\*|e|\()?6\)?(?=\/)|^mil(?:lions?)?(?=\/)|^m(?=\/ul)/, "10^6")
+    .replace(/^(?:x)?10(?:\^|\*|e|\()?9\)?(?=\/l$)|^giga(?=\/l$)/, "10^9")
     .replace(/\/mm3$/, "/ul")
     .replace(/\{1\.73_?m2\}|1\.73m\^?2|1\.73m2/, "1.73m2")
     .replace(/^miu\/l$/, "uiu/ml")
@@ -53,6 +54,8 @@ const UNIT_LIST = [
   "x10^3/uL",
   "x10^6/uL",
   "x10E3/uL",
+  "Thousand/uL",
+  "Million/uL",
   "x10E6/uL",
   "x10(3)/uL",
   "x10(6)/uL",
@@ -84,6 +87,7 @@ const UNIT_LIST = [
   "M/uL",
   "K/mm3",
   "K/CMM",
+  "Giga/L",
   "K/cmm",
   "thou/uL",
   "mil/uL",
@@ -119,6 +123,9 @@ const UNIT_LIST = [
   "mg/g",
   "mm/hr",
   "mOsm/kg",
+  "mmol/mol",
+  "S/CO",
+  "mm/h",
   "EU/dL",
   "CFU/mL",
   "/hpf",
@@ -276,6 +283,12 @@ export function parseRange(raw: string | null | undefined, who: Who = {}): Range
   t = t
     .replace(/^\((.*)\)$/, "$1")
     .replace(/^=\s*([<>])/, "$1=")
+    // "> OR = 60" and "< or = 5.0", as Quest prints them: ">=" and "<=".
+    .replace(/^([<>])\s*or\s*=\s*/i, "$1=")
+    // "<5.7 % of total Hgb", as Quest prints the A1c range: "<5.7 %".
+    .replace(/\s*%\s*of\s+total\s+(?:hgb|hemoglobin)\.?$/i, " %")
+    // "<100 mg/dL (calc)": Quest's mark for a calculated LDL, not part of the range.
+    .replace(/\s*\(calc\)$/i, "")
     .trim();
   // "0.45-4.50 (Adult)": the same as "Adult 0.45-4.50", used only when staff entered an age of 18 or more.
   t = t.replace(/^([<>≤≥]?=?\s*\d[\d.,]*(?:\s*[-\u2013]\s*\d[\d.,]*)?)\s*\(\s*(adults?)\s*\)$/i, "$2 $1");
@@ -438,6 +451,7 @@ const FLAG_WORD: Record<string, FlagRead["kind"]> = {
  */
 export function flagPieces(text: string): string[] {
   return text
+    .replace(/\u203c/g, "!!")
     .replace(/(?<=[A-Za-z*!])[.-](?=[A-Za-z*!])/g, " ")
     .split(/[\s|,;:()[\]{}]+/)
     .map((t) => t.replace(/^[.]+|[.]+$/g, ""))

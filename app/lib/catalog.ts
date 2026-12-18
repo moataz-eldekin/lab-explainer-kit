@@ -8,14 +8,46 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-export type TestInfo = { name: string; plain: string; group: string; names: string[]; urineNames?: string[]; measures: string; link: string };
+export type TestInfo = {
+  name: string;
+  plain: string;
+  group: string;
+  names: string[];
+  urineNames?: string[];
+  measures: string;
+  link: string;
+  units?: string[];
+  unitsWithRange?: Record<string, [number, number]>;
+};
 export type Catalog = {
   checkedOn: string;
   sourceNote: string;
   groups: Record<string, string>;
   tests: Record<string, TestInfo>;
-  alsoKnown: Array<{ group: string; names: string[] }>;
+  alsoKnown: Array<{ group: string; names: string[]; units?: Record<string, string[]> }>;
 };
+
+/**
+ * The units a number must be in for plain code to call it Normal: `units` always, `withRange` only when the printed range shows
+ * the same unit. Null when the list has no unit for this name: such a number is never Normal.
+ */
+export function expectedUnits(key: string | null, printed: string): { units: string[]; withRange: Record<string, [number, number]> } | null {
+  const c = catalog();
+  if (key) {
+    const t = c.tests[key];
+    return t?.units ? { units: t.units, withRange: t.unitsWithRange ?? {} } : null;
+  }
+  const n = normName(printed);
+  const stripped = n
+    .replace(/\b(?:urine|ua)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  for (const a of c.alsoKnown) {
+    const u = a.units?.[n] ?? a.units?.[stripped];
+    if (u) return { units: u, withRange: {} };
+  }
+  return null;
+}
 /** `ref` is a usual adult range in this unit and `plausible` the values that make sense in it: both pick the unit when none is printed. */
 export type Limit = { test: string; unit: string; below?: number; above?: number; ref?: [number, number]; plausible?: [number, number] };
 export type Critical = { note: string; sameUnits: string[][]; notSame?: Record<string, string[]>; alsoSame?: Record<string, string[][]>; limits: Limit[] };

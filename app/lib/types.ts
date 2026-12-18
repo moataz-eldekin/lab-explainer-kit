@@ -151,7 +151,7 @@ export type LabResult = {
 };
 
 /** Problems with the pages themselves. */
-export type PageFlagKind = "other_patient" | "duplicate_page" | "injection" | "low_ocr" | "no_results" | "unread_row";
+export type PageFlagKind = "other_patient" | "maybe_other_patient" | "other_patient_critical" | "duplicate_page" | "injection" | "low_ocr" | "no_results" | "unread_row" | "missing_page";
 export type PageFlag = { id: string; kind: PageFlagKind; text: string; pages: number[] };
 
 // ---------- What M1 writes ----------

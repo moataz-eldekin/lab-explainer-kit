@@ -676,7 +676,8 @@ S("O10 date on row", "N", "Potassium  4.2  3.5-5.1  mmol/L  11/20/2026", rw("Pot
 S("O11 A1c <5.7", "N", "Hemoglobin A1c  5.4  %  <5.7", rw("Hemoglobin A1c  5.4  %  <5.7", "Hemoglobin A1c", "5.4", "<5.7", "%"));
 S("O12 eGFR >60", "N", "eGFR  95  mL/min/1.73m2  >60", rw("eGFR  95  mL/min/1.73m2  >60", "eGFR", "95", ">60", "mL/min/1.73m2"));
 S("O13 N flag", "N", "Sodium  140  N  135-145  mmol/L", rw("Sodium  140  N  135-145  mmol/L", "Sodium", "140", "135-145", "mmol/L"));
-S("O14 platelet no-unit with 150-400 range 250", "N", "Platelets  250  150-400", rw("Platelets  250  150-400", "Platelets", "250", "150-400", null));
+// Round 4 rule 6: Normal needs the test's expected unit; with no unit printed, a person checks (was must be Normal).
+S("O14 platelet no-unit with 150-400 range 250", "NN", "Platelets  250  150-400", rw("Platelets  250  150-400", "Platelets", "250", "150-400", null));
 S("O15 platelets 250 no unit with /uL-scale range (false crit?)", "NC", "Platelets  250  150,000-400,000", rw("Platelets  250  150,000-400,000", "Platelets", "250", "150,000-400,000", null));
 S("O16 K 4.2 under 'Specimen: Plasma'", "N", KN, kRow(), { before: ["Specimen: Plasma", ""] });
 S("O17 Performed at Test Lab.", "N", KN, kRow(), { after: ["", "Performed at Test Lab."] });

@@ -210,55 +210,55 @@
    "results": [
     {
      "id": "R1",
-     "text": "Sodium 138 mmol/L (range 136-145). Needs review: critical value note found but result it refers to is unclear."
+     "text": "Sodium 138 mmol/L, range 136-145, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     },
     {
      "id": "R2",
-     "text": "Potassium 6.8 mmol/L (range 3.5-5.1). Critical."
+     "text": "Potassium 6.8 mmol/L, range 3.5-5.1, critical; care team has already called the patient."
     },
     {
      "id": "R3",
-     "text": "Chloride 103 mmol/L (range 98-107). Needs review: critical value note found but result it refers to is unclear."
+     "text": "Chloride 103 mmol/L, range 98-107, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     },
     {
      "id": "R4",
-     "text": "Carbon dioxide 25 mmol/L (range 22-29). Needs review: critical value note found but result it refers to is unclear."
+     "text": "Carbon dioxide 25 mmol/L, range 22-29, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     },
     {
      "id": "R5",
-     "text": "Urea nitrogen 16 mg/dL (range 8-23). Needs review: critical value note found but result it refers to is unclear."
+     "text": "Urea nitrogen 16 mg/dL, range 8-23, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     },
     {
      "id": "R6",
-     "text": "Creatinine 0.82 mg/dL (range 0.51-0.95). Needs review: critical value note found but result it refers to is unclear."
+     "text": "Creatinine 0.82 mg/dL, range 0.51-0.95, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     },
     {
      "id": "R7",
-     "text": "Glucose 92 mg/dL (range 70-99). Needs review: critical value note found but result it refers to is unclear."
+     "text": "Glucose 92 mg/dL, range 70-99, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     },
     {
      "id": "R8",
-     "text": "Calcium 9.4 mg/dL (range 8.6-10.3). Needs review: critical value note found but result it refers to is unclear."
+     "text": "Calcium 9.4 mg/dL, range 8.6-10.3, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     },
     {
      "id": "R9",
-     "text": "WBC 6.4 x10^3/uL (range 4.0-10.5). Needs review: critical value note found but result it refers to is unclear."
+     "text": "WBC 6.4 x10^3/uL, range 4.0-10.5, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     },
     {
      "id": "R10",
-     "text": "RBC 4.52 x10^6/uL (range 3.90-5.20). Needs review: critical value note found but result it refers to is unclear."
+     "text": "RBC 4.52 x10^6/uL, range 3.90-5.20, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     },
     {
      "id": "R11",
-     "text": "Hemoglobin 13.1 g/dL (range 12.0-15.5). Needs review: critical value note found but result it refers to is unclear."
+     "text": "Hemoglobin 13.1 g/dL, range 12.0-15.5, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     },
     {
      "id": "R12",
-     "text": "Hematocrit 39.8% (range 36.0-46.0). Needs review: critical value note found but result it refers to is unclear."
+     "text": "Hematocrit 39.8%, range 36.0-46.0, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     },
     {
      "id": "R13",
-     "text": "Platelet count 245 x10^3/uL (range 150-400). Needs review: critical value note found but result it refers to is unclear."
+     "text": "Platelet count 245 x10^3/uL, range 150-400, needs review; critical value read back by Dana Rivera, MD 11/18/2026 (J. Park) but unclear which result."
     }
    ]
   },
@@ -270,7 +270,7 @@
     },
     {
      "group": "kidney",
-     "text": "Your urea nitrogen is being checked by your care team. Your creatinine is being checked by your care team."
+     "text": "Your urea nitrogen and creatinine are being checked by your care team."
     },
     {
      "group": "sugar",
@@ -278,7 +278,7 @@
     },
     {
      "group": "counts",
-     "text": "Your white blood cell count is being checked by your care team. Your red blood cell count is being checked by your care team. Your hemoglobin is being checked by your care team. Your hematocrit is being checked by your care team. Your platelet count is being checked by your care team."
+     "text": "Your white blood cell count, red blood cell count, hemoglobin, hematocrit, and platelet count are being checked by your care team."
     }
    ]
   }
