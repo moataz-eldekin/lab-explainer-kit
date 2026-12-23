@@ -18,6 +18,10 @@ export type TestInfo = {
   link: string;
   units?: string[];
   unitsWithRange?: Record<string, [number, number]>;
+  /** A usual adult range in the first unit: a printed range far from it looks misread. */
+  usual?: [number, number];
+  /** The test has only a lower limit: a printed high end of 999 means no upper end. */
+  openHigh?: boolean;
 };
 export type Catalog = {
   checkedOn: string;
@@ -49,7 +53,16 @@ export function expectedUnits(key: string | null, printed: string): { units: str
   return null;
 }
 /** `ref` is a usual adult range in this unit and `plausible` the values that make sense in it: both pick the unit when none is printed. */
-export type Limit = { test: string; unit: string; below?: number; above?: number; ref?: [number, number]; plausible?: [number, number] };
+export type Limit = {
+  test: string;
+  unit: string;
+  below?: number;
+  above?: number;
+  ref?: [number, number];
+  plausible?: [number, number];
+  /** Used only when the row prints this unit: with no unit printed, this scale is never guessed. */
+  printedOnly?: boolean;
+};
 export type Critical = { note: string; sameUnits: string[][]; notSame?: Record<string, string[]>; alsoSame?: Record<string, string[][]>; limits: Limit[] };
 
 const holder = globalThis as unknown as { __catalog?: Catalog; __critical?: Critical };
@@ -171,3 +184,35 @@ export function publicInfo(): TestNames {
   };
 }
 export type TestNames = { tests: Record<string, { name: string; plain: string; measures: string; link: string }>; groups: Record<string, string>; sourceNote: string };
+
+/**
+ * Does a printed range look misread? It is checked against the usual adult range in the unit the row uses ("usual" for the
+ * first unit, "unitsWithRange" for the others). Far off means any of:
+ * - the high end more than 3 times the usual high;
+ * - the high end under 0.4 times the usual high, for a test whose usual low is above 0;
+ * - the low end more than 3 times the usual high;
+ * - the low end under 0.4 times the usual low, for a test with a tight usual range, unless the printed low is 0;
+ * - a width more than 6 times the usual width, or (for a test whose usual low is above 0) under a quarter of it.
+ * For a test with only a lower limit ("openHigh": eGFR, HDL), a high end printed as 999 or 9999 means "no upper end", so
+ * "eGFR 60-999" passes while "Glucose 70-999" does not. A range with one end ("<51", ">59") is checked on that end.
+ * "Potassium 3.5-51", "Sodium 13.5-145", "Glucose 70-999" and "Potassium <51" look misread. A misread that stays
+ * plausible ("Potassium 3.5-8.1") is not caught.
+ */
+export function rangeLooksMisread(key: string | null, unitIsFirst: boolean, otherUnit: string | null, low0: number | null | undefined, high0: number | null | undefined): boolean {
+  if (!key) return false;
+  const t = catalog().tests[key];
+  if (!t) return false;
+  const usual = unitIsFirst ? t.usual : otherUnit ? t.unitsWithRange?.[otherUnit] : undefined;
+  if (!usual || !(usual[1] > 0)) return false;
+  const [uLow, uHigh] = usual;
+  const low = low0 ?? null;
+  // 999, 9999: no upper end.
+  const high = t.openHigh && high0 !== null && high0 !== undefined && /^9{3,}$/.test(String(high0)) ? null : (high0 ?? null);
+  if (high !== null && (high > uHigh * 3 || (uLow > 0 && high < uHigh * 0.4))) return true;
+  if (low !== null && low > uHigh * 3) return true;
+  if (low !== null && low > 0 && uLow > 0 && uLow / uHigh >= 0.3 && low < uLow * 0.4) return true;
+  if (low === null || high === null || !(high > low)) return false;
+  const w = high - low;
+  const uw = uHigh - uLow;
+  return uw > 0 && (w > uw * 6 || (uLow > 0 && w < uw / 4));
+}

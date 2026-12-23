@@ -20,9 +20,9 @@ export type LetterDoc = {
 };
 
 export const MEANS: Record<string, string> = {
-  normal: "Inside the usual range",
-  high: "Higher than the usual range",
-  low: "Lower than the usual range",
+  normal: "Inside the range printed on your report",
+  high: "Higher than the range printed on your report",
+  low: "Lower than the range printed on your report",
   abnormal: "Not the expected result",
   critical: "We called you about this",
   not_ready: "Not ready yet",
@@ -76,7 +76,7 @@ export function letterText(d: LetterDoc): string {
     d.greeting,
     d.intro,
     ...d.sections.map((s) => `${s.title}\n${s.text}`),
-    `Your results\n${d.table.map((t) => `- ${t.test}: ${t.result} (usual range: ${t.range}). ${t.means}.`).join("\n")}`,
+    `Your results\n${d.table.map((t) => `- ${t.test}: ${t.result} (range on your report: ${t.range}). ${t.means}.`).join("\n")}`,
     ...(d.personalNote ? [d.personalNote] : []),
     `What these tests measure\n${d.measures.map((m) => `- ${m.name}: ${m.text} ${m.link}`).join("\n")}`,
     d.closing,

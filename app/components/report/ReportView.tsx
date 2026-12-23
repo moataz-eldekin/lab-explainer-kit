@@ -15,8 +15,8 @@ import { formatDate, formatDay, REPORT_STATUS_LABELS, reportStatus } from "@/lib
 import { FLAG_LABELS, STATUS_HELP, STATUS_WORDS, TREND_WORDS } from "@/lib/labels";
 import { letterDoc, letterText } from "@/lib/letterdoc";
 import { findQuote } from "@/lib/quote";
-import { approvalBlockers, criticals, current, effective, letterBlocked, STATUS_ORDER, undecided } from "@/lib/status";
-import type { AppError, CheckResult, LabResult, Page, Report, ResultStatus } from "@/lib/types";
+import { approvalBlockers, criticals, current, effective, letterBlocked, linesKey, STATUS_ORDER, undecided } from "@/lib/status";
+import type { AppError, CheckResult, LabResult, Page, Report, ResultStatus, UnusedPage } from "@/lib/types";
 import { ApiCallsPanel } from "@/components/report/ApiCallsPanel";
 
 type ReportResponse = { report: Report };
@@ -127,6 +127,7 @@ export function ReportView({
   const editLine = (group: string, text: string) => act(async () => setRep((await api<ReportResponse>(`/api/reports/${rep.id}/letter`, json({ group, text }))).report));
   const saveNote = (personalNote: string) => act(async () => setRep((await api<ReportResponse>(`/api/reports/${rep.id}/letter`, json({ personalNote }))).report));
   const approve = () => quiet(act(async () => setRep((await postJson<ReportResponse>(`/api/reports/${rep.id}/approve`, {})).report)));
+  const tickLines = (p: UnusedPage, read: boolean) => quiet(act(async () => setRep((await postJson<ReportResponse>(`/api/reports/${rep.id}/lines`, { page: p.page, read, key: linesKey(p) })).report)));
 
   const firstName = rep.patient.name.split(" ")[0];
   const calls = rep.calls.filter((c) => !c.demo);
@@ -333,6 +334,8 @@ export function ReportView({
                     <PageList pages={rep.pages} onPage={openPage} />
                   )}
                 </div>
+
+                <UnusedLines report={rep} readOnly={readOnly} busy={busy || running} onPage={openPage} onTick={tickLines} />
 
                 <div className="flex flex-col gap-3 rounded-[16px] border border-ink bg-paper p-6 md:flex-row md:items-center md:justify-between">
                   <div className="flex flex-col gap-1">
@@ -685,7 +688,7 @@ function LetterPanel({
               <tr>
                 <th className="py-1 pr-3 font-normal">Test</th>
                 <th className="py-1 pr-3 font-normal">Your result</th>
-                <th className="py-1 pr-3 font-normal">Usual range</th>
+                <th className="py-1 pr-3 font-normal">Range on your report</th>
                 <th className="py-1 font-normal">What it means</th>
               </tr>
             </thead>
@@ -770,6 +773,77 @@ function Checks({ checks }: { checks: CheckResult[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+// ---------- Lines the app did not use ----------
+
+function UnusedLines({ report, readOnly, busy, onPage, onTick }: { report: Report; readOnly: boolean; busy: boolean; onPage: (n: number) => void; onTick: (p: UnusedPage, read: boolean) => void }) {
+  const unused = report.analysis?.unused;
+  const left = report.pages.filter((p) => p.status !== "ok");
+  if (!unused) return null;
+  const total = unused.reduce((t, p) => t + p.lines.length, 0);
+  return (
+    <div id="unused-lines" className="flex flex-col gap-4 rounded-[16px] border border-ink bg-paper p-6 md:p-8">
+      <div className="flex flex-col gap-1">
+        <h2 className="text-[20px] font-medium">Lines the app did not use</h2>
+        <p className="text-[14px] text-graphite">
+          Every line on the pages that is not a result row, word for word: headers, footers, notes, comments, and anything the rules skipped. No text rule catches everything, so read each page&apos;s
+          lines and tick it before you approve. {count(total, "line")} on {count(unused.filter((p) => p.lines.length).length, "page")}.
+        </p>
+      </div>
+      {unused.map((p) => {
+        const tick = report.linesRead?.[String(p.page)];
+        const ok = Boolean(tick && tick.key === linesKey(p));
+        return (
+          <section key={p.page} aria-label={`Page ${p.page}: lines the app did not use`} className="flex flex-col gap-2 border-t border-fog pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onClick={() => onPage(p.page)} className="w-fit rounded-[30px] border border-fog px-2 py-0.5 font-mono text-[11px] hover:border-ink">
+                p. {p.page}
+              </button>
+              {p.lines.length ? (
+                <label className={`flex items-center gap-2 text-[14px] ${readOnly ? "text-graphite" : ""}`}>
+                  <input type="checkbox" checked={ok} disabled={readOnly || busy} onChange={(e) => onTick(p, e.target.checked)} className="h-4 w-4 accent-ink" />I read these lines
+                  {ok && tick ? (
+                    <span className="text-[12px] text-graphite">
+                      ({tick.by}, {formatDate(tick.at)})
+                    </span>
+                  ) : null}
+                </label>
+              ) : (
+                <span className="text-[13px] text-graphite">Every line on this page is a result row.</span>
+              )}
+            </div>
+            {p.lines.length ? (
+              <ol className="flex flex-col rounded-[8px] border border-fog bg-cream/40 py-2 font-mono text-[12px] leading-[1.6]">
+                {p.lines.map((l) => (
+                  <li key={l.n} className="flex gap-3 px-3">
+                    <span aria-hidden className="w-8 shrink-0 text-right text-graphite select-none">
+                      {l.n}
+                    </span>
+                    <span className="break-words whitespace-pre-wrap">{l.text}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+          </section>
+        );
+      })}
+      {left.length ? (
+        <p className="border-t border-fog pt-4 text-[13px] text-graphite">
+          Left out whole, so nothing on them is used:{" "}
+          {left.map((p, i) => (
+            <Fragment key={p.n}>
+              {i ? ", " : ""}
+              <button type="button" onClick={() => onPage(p.n)} className="underline">
+                p. {p.n}
+              </button>
+            </Fragment>
+          ))}
+          . Their reason is in the page list.
+        </p>
+      ) : null}
+    </div>
   );
 }
 

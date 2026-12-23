@@ -19,7 +19,8 @@ export function normUnit(u: string | null | undefined): string {
     .replace(/mcg/g, "ug")
     .replace(/\u00b3/g, "^3")
     .replace(/\/c(?:u)?mm$/, "/ul")
-    .replace(/^gm?%$|^gm\/dl$/, "g/dl")
+    .replace(/^gm?%$|^gm\/dl$|^g\/100ml$/, "g/dl")
+    .replace(/^cells(?=\/(?:ul|mm3)$)/, "")
     .replace(/^mg%$/, "mg/dl")
     .replace(/^mm$/, "mmol/l")
     .replace(/^(?:x)?10(?:\^|\*|e|\()?4\)?(?=\/ul$)/, "10^4")
@@ -92,6 +93,8 @@ const UNIT_LIST = [
   "thou/uL",
   "mil/uL",
   "cells/uL",
+  "g/100 mL",
+  "g/100mL",
   "cells/mm3",
   "/uL",
   "/mm3",
@@ -235,6 +238,11 @@ export function parseValue(raw: string | null | undefined): ValueRead {
   const stuck = t.match(new RegExp(`^([<>≤≥=~+]*\\s*-?[\\d.,]+)\\s*(${UNIT_ALT})$`, "i"));
   if (stuck) [t, unit] = [stuck[1], stuck[2]];
   const problems: string[] = [];
+  // "19 000": digits grouped by a space. Read as 19000 for the critical limits, never Normal.
+  if (/^[<>]?\s*\d{1,3}(?: \d{3})+(?:\.\d+)?$/.test(t)) {
+    t = t.replace(/(?<=\d) (?=\d{3})/g, "");
+    problems.push(`the value is printed with its digits grouped by a space ("${raw!.trim()}")`);
+  }
   // ".9" is 0.9. "~6.9", "=6.9", "+4.2" and "4.2." are read as the number for the critical limits, but never Normal:
   // a mark before the number, or a dot after it, can hide a lost digit or a flag.
   if (/^[~=+]/.test(t) || /\d\.$/.test(t)) problems.push(`the value is printed as "${raw!.trim()}"`);
@@ -279,6 +287,8 @@ export function parseRange(raw: string | null | undefined, who: Who = {}): Range
   let t = (raw ?? "").replace(/\s+/g, " ").trim();
   if (!t || /^(?:n\/?a|none|-+|not established|see (?:note|comment|below))$/i.test(t)) return { kind: "none", why: t ? `the printed range says "${t}"` : "no range is printed" };
   t = t.replace(/^(?:ref(?:erence)?(?: range| interval)?|normal(?: range)?|range)\s*[:=]\s*/i, "");
+  // "150 000-400 000": digits grouped by a space.
+  t = t.replace(/(?<![\d.])\d{1,3}(?: \d{3})+(?![\d.])/g, (g) => g.replace(/ /g, ""));
   // "(3.5-5.1)" is the range in brackets; "=<5.7" and "=>60" are "<=" and ">=".
   t = t
     .replace(/^\((.*)\)$/, "$1")
@@ -460,7 +470,7 @@ export function flagPieces(text: string): string[] {
 
 /** A piece that reads as a flag: capitals and flag signs ("H", "LL", "L*", "↓↓", "C", "PH"), or a flag word ("Hi", "CRIT", "Panic"). */
 export function isFlagPiece(p: string): boolean {
-  return /^(?:[HLACN*!↑↓<>^#+]{1,4}|P[HL])$/.test(p) || Object.hasOwn(FLAG_WORD, p.toLowerCase()) || /^crit\w*$/i.test(p);
+  return /^(?:[HLACN*!↑↓<>^#+]{1,4}|P[HL]|V[HL]|[HL]P|CR|<<|>>)$/.test(p) || Object.hasOwn(FLAG_WORD, p.toLowerCase()) || /^crit\w*$/i.test(p);
 }
 
 /** One flag piece. Anything with C, CRIT, PANIC, LL, HH, !, ↑↑, ↓↓, or * on H or L is critical. Any other piece the app does not know is "unknown". */
@@ -470,9 +480,10 @@ function pieceKind(p: string): FlagRead["kind"] {
   if (Object.hasOwn(FLAG_WORD, w)) return FLAG_WORD[w];
   if (p === "N") return "normal";
   // "***" next to a flag is the usual critical banner on a row ("L ***").
-  const crit = /C|!|LL|HH|↑↑|↓↓|^P[HL]$|^<L$|^>H$|^\*{3}$/.test(p) || (p.includes("*") && /[HL]/.test(p));
-  const up = /H|↑/.test(p);
-  const down = /L|↓/.test(p);
+  // AA (critically abnormal), VL and VH (very low and high), LP and HP (panic), CR, << and >> are critical marks too.
+  const crit = /C|!|LL|HH|↑↑|↓↓|^P[HL]$|^V[HL]$|^[HL]P$|^AA$|^<<$|^>>$|^<L$|^>H$|^\*{3}$/.test(p) || (p.includes("*") && /[HL]/.test(p));
+  const up = /H|↑|^>>$/.test(p);
+  const down = /L|↓|^<<$/.test(p);
   if (crit) return up && !down ? "critical_high" : down && !up ? "critical_low" : "critical";
   if (/^(?:H|↑|\+)$/.test(p)) return "high";
   if (/^(?:L|↓)$/.test(p)) return "low";

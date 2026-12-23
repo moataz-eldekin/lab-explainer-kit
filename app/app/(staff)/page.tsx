@@ -7,7 +7,7 @@ import { PageHeading } from "@/components/ui/Card";
 import { requirePageUser } from "@/lib/auth";
 import { formatDay, REPORT_STATUS_LABELS, reportStatus } from "@/lib/format";
 import { STATUS_WORDS } from "@/lib/labels";
-import { criticals, current, effective, STATUS_ORDER, undecided } from "@/lib/status";
+import { criticals, current, effective, linesToRead, STATUS_ORDER, undecided } from "@/lib/status";
 import { listProviders, listReports } from "@/lib/store";
 import type { LabResult, Report } from "@/lib/types";
 
@@ -67,7 +67,7 @@ function Worklist({ reports }: { reports: Report[] }) {
         </span>
       </div>
       {rows.length === 0 ? (
-        <p className="rounded-[16px] bg-paper px-5 py-4 text-[14px] text-graphite">Nothing waiting. Results that are not normal show here until their report is approved.</p>
+        <p className="rounded-[16px] bg-paper px-5 py-4 text-[14px] text-graphite">Nothing waiting. Results that are not In range show here until their report is approved.</p>
       ) : (
         <div className="overflow-x-auto rounded-[16px] border border-fog bg-paper">
           <table className="w-full text-left text-[14px]">
@@ -114,6 +114,7 @@ function nextStep(rep: Report, r: LabResult): string {
   if (st === "critical" && !rep.call) return "Call the patient first";
   if (r.status === "look" && !r.override) return "Decide the status";
   if (!rep.letter) return "Draft the letter";
+  if (!rep.analysis?.unused || linesToRead(rep).length) return "Read the lines not used";
   return "Approve the letter";
 }
 

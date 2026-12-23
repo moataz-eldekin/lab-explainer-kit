@@ -95,6 +95,9 @@ export type Page = {
   note?: string;
 };
 
+/** The lines of one usable page that are not a result row. `n` is the line number on the page, from 1. */
+export type UnusedPage = { page: number; lines: Array<{ n: number; text: string }> };
+
 // ---------- Results ----------
 
 /**
@@ -206,6 +209,8 @@ export type Analysis = {
   teamIssues: Issue[];
   teamSource?: unknown;
   teamKey?: string;
+  /** Every line of each usable page that is not a result row. A person ticks each page as read before approving. */
+  unused?: UnusedPage[];
   /** Raw Text to JSON output per chunk, cached by chunk hash. */
   chunks: Record<string, unknown>;
   key: string;
@@ -238,5 +243,10 @@ export type Report = {
   /** The clinician's own words, added to the letter. */
   personalNote?: string;
   approved?: { by: string; at: string };
+  /**
+   * Per page: who ticked "I read these lines" for the lines the app did not use, when, and the key of the lines they read.
+   * Any new read clears it.
+   */
+  linesRead?: Record<string, { by: string; at: string; key: string }>;
   calls: ApiCall[];
 };

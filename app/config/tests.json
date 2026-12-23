@@ -30,6 +30,10 @@
       "units": [
         "mmol/L",
         "mEq/L"
+      ],
+      "usual": [
+        135,
+        145
       ]
     },
     "potassium": {
@@ -46,6 +50,10 @@
       "units": [
         "mmol/L",
         "mEq/L"
+      ],
+      "usual": [
+        3.5,
+        5.1
       ]
     },
     "chloride": {
@@ -62,6 +70,10 @@
       "units": [
         "mmol/L",
         "mEq/L"
+      ],
+      "usual": [
+        98,
+        107
       ]
     },
     "co2": {
@@ -82,6 +94,10 @@
       "units": [
         "mmol/L",
         "mEq/L"
+      ],
+      "usual": [
+        22,
+        29
       ]
     },
     "calcium": {
@@ -98,6 +114,10 @@
       "link": "https://medlineplus.gov/lab-tests/calcium-blood-test/",
       "units": [
         "mg/dL"
+      ],
+      "usual": [
+        8.5,
+        10.5
       ],
       "unitsWithRange": {
         "mmol/L": [
@@ -123,6 +143,10 @@
       "units": [
         "mg/dL"
       ],
+      "usual": [
+        1.6,
+        2.6
+      ],
       "unitsWithRange": {
         "mmol/L": [
           0.7,
@@ -145,6 +169,10 @@
       "units": [
         "mg/dL"
       ],
+      "usual": [
+        7,
+        20
+      ],
       "unitsWithRange": {
         "mmol/L": [
           2.5,
@@ -165,6 +193,10 @@
       "link": "https://medlineplus.gov/lab-tests/creatinine-test/",
       "units": [
         "mg/dL"
+      ],
+      "usual": [
+        0.6,
+        1.2
       ],
       "unitsWithRange": {
         "umol/L": [
@@ -192,7 +224,12 @@
       "units": [
         "mL/min/1.73m2",
         "mL/min/1.73"
-      ]
+      ],
+      "usual": [
+        60,
+        120
+      ],
+      "openHigh": true
     },
     "glucose": {
       "name": "Glucose",
@@ -210,10 +247,18 @@
       "units": [
         "mg/dL"
       ],
+      "usual": [
+        70,
+        99
+      ],
       "unitsWithRange": {
         "mmol/L": [
           3.9,
           5.6
+        ],
+        "g/L": [
+          0.7,
+          1.0
         ]
       }
     },
@@ -235,6 +280,10 @@
       "units": [
         "%"
       ],
+      "usual": [
+        4.0,
+        5.6
+      ],
       "unitsWithRange": {
         "mmol/mol": [
           20,
@@ -254,6 +303,10 @@
       "link": "https://medlineplus.gov/lab-tests/albumin-blood-test/",
       "units": [
         "g/dL"
+      ],
+      "usual": [
+        3.5,
+        5.0
       ],
       "unitsWithRange": {
         "g/L": [
@@ -275,6 +328,10 @@
       "link": "https://medlineplus.gov/lab-tests/total-protein-and-albumin-globulin-a-g-ratio/",
       "units": [
         "g/dL"
+      ],
+      "usual": [
+        6.0,
+        8.3
       ],
       "unitsWithRange": {
         "g/L": [
@@ -299,6 +356,10 @@
       "units": [
         "U/L",
         "IU/L"
+      ],
+      "usual": [
+        7,
+        56
       ]
     },
     "ast": {
@@ -317,6 +378,10 @@
       "units": [
         "U/L",
         "IU/L"
+      ],
+      "usual": [
+        10,
+        40
       ]
     },
     "alk_phos": {
@@ -334,6 +399,10 @@
       "units": [
         "U/L",
         "IU/L"
+      ],
+      "usual": [
+        44,
+        147
       ]
     },
     "bilirubin": {
@@ -352,6 +421,10 @@
       "link": "https://medlineplus.gov/lab-tests/bilirubin-blood-test/",
       "units": [
         "mg/dL"
+      ],
+      "usual": [
+        0.1,
+        1.2
       ],
       "unitsWithRange": {
         "umol/L": [
@@ -382,6 +455,10 @@
         "x10^9/L",
         "thou/uL",
         "Thousand/uL"
+      ],
+      "usual": [
+        4.0,
+        11.0
       ],
       "unitsWithRange": {
         "/uL": [
@@ -414,6 +491,10 @@
         "10^12/L",
         "x10^12/L",
         "Million/uL"
+      ],
+      "usual": [
+        3.8,
+        5.8
       ]
     },
     "hemoglobin": {
@@ -429,7 +510,12 @@
       "measures": "Hemoglobin is the part of your red blood cells that carries oxygen.",
       "link": "https://medlineplus.gov/lab-tests/hemoglobin-test/",
       "units": [
-        "g/dL"
+        "g/dL",
+        "g/100mL"
+      ],
+      "usual": [
+        12.0,
+        17.5
       ],
       "unitsWithRange": {
         "g/L": [
@@ -451,6 +537,10 @@
       "link": "https://medlineplus.gov/lab-tests/hematocrit-test/",
       "units": [
         "%"
+      ],
+      "usual": [
+        36,
+        50
       ],
       "unitsWithRange": {
         "L/L": [
@@ -481,6 +571,10 @@
         "thou/uL",
         "Thousand/uL"
       ],
+      "usual": [
+        150,
+        450
+      ],
       "unitsWithRange": {
         "/uL": [
           150000,
@@ -508,6 +602,10 @@
       "units": [
         "",
         "ratio"
+      ],
+      "usual": [
+        0.9,
+        1.2
       ]
     },
     "cholesterol": {
@@ -524,6 +622,10 @@
       "link": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
       "units": [
         "mg/dL"
+      ],
+      "usual": [
+        0,
+        199
       ],
       "unitsWithRange": {
         "mmol/L": [
@@ -553,6 +655,10 @@
       "units": [
         "mg/dL"
       ],
+      "usual": [
+        0,
+        99
+      ],
       "unitsWithRange": {
         "mmol/L": [
           1.5,
@@ -575,6 +681,11 @@
       "units": [
         "mg/dL"
       ],
+      "usual": [
+        40,
+        100
+      ],
+      "openHigh": true,
       "unitsWithRange": {
         "mmol/L": [
           1.0,
@@ -596,6 +707,10 @@
       "link": "https://medlineplus.gov/lab-tests/triglycerides-test/",
       "units": [
         "mg/dL"
+      ],
+      "usual": [
+        0,
+        149
       ],
       "unitsWithRange": {
         "mmol/L": [
@@ -620,6 +735,10 @@
       "units": [
         "uIU/mL",
         "mIU/L"
+      ],
+      "usual": [
+        0.45,
+        4.5
       ]
     },
     "free_t4": {
@@ -637,6 +756,10 @@
       "link": "https://medlineplus.gov/lab-tests/thyroxine-t4-test/",
       "units": [
         "ng/dL"
+      ],
+      "usual": [
+        0.8,
+        1.8
       ],
       "unitsWithRange": {
         "pmol/L": [
@@ -666,6 +789,10 @@
       "units": [
         "ng/mL"
       ],
+      "usual": [
+        30,
+        100
+      ],
       "unitsWithRange": {
         "nmol/L": [
           75,
@@ -689,6 +816,10 @@
       "units": [
         "pg/mL"
       ],
+      "usual": [
+        200,
+        900
+      ],
       "unitsWithRange": {
         "pmol/L": [
           150,
@@ -708,6 +839,10 @@
       "units": [
         "ng/mL",
         "ug/L"
+      ],
+      "usual": [
+        15,
+        300
       ]
     },
     "iron": {
@@ -726,6 +861,10 @@
       "units": [
         "ug/dL",
         "mcg/dL"
+      ],
+      "usual": [
+        50,
+        170
       ],
       "unitsWithRange": {
         "umol/L": [
@@ -912,6 +1051,10 @@
       "units": [
         "ng/mL",
         "ug/L"
+      ],
+      "usual": [
+        0,
+        4
       ]
     },
     "crp": {
@@ -930,6 +1073,10 @@
       "link": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/",
       "units": [
         "mg/L"
+      ],
+      "usual": [
+        0,
+        10
       ],
       "unitsWithRange": {
         "mg/dL": [
@@ -950,6 +1097,10 @@
       "link": "https://medlineplus.gov/lab-tests/uric-acid-test/",
       "units": [
         "mg/dL"
+      ],
+      "usual": [
+        2.6,
+        7.2
       ],
       "unitsWithRange": {
         "umol/L": [
@@ -996,7 +1147,12 @@
         "troponin i hs",
         "hs-troponin t",
         "tni",
-        "ctni"
+        "ctni",
+        "hs-troponin i",
+        "hs-troponin",
+        "hs troponin t",
+        "hstni",
+        "hs-tni"
       ],
       "measures": "Troponin is a protein in heart muscle. This test checks how much is in your blood.",
       "link": "https://medlineplus.gov/lab-tests/troponin-test/",
@@ -1496,5 +1652,5 @@
       }
     }
   ],
-  "unitNote": "units: the units a number must be in for plain code to call it Normal (all of them the same unit; \"\" means no unit). unitsWithRange: other units with the usual adult range in that unit. They count only when the printed range is in that unit (the range prints it, or the row's one unit is in a units column) and the range is on that unit's scale (its upper end within 4 times the usual one), so \"Creatinine 1.0 umol/L 0.6-1.2\" goes to a person. A number in any other unit, or with no unit where one is expected, goes to a person."
+  "unitNote": "units: the units a number must be in for plain code to call it In range (status \"normal\"; all of them the same unit; \"\" means no unit). unitsWithRange: other units with the usual adult range in that unit. They count only when the printed range is in that unit (the range prints it, or the row's one unit is in a units column) and the range is on that unit's scale (its upper end within 4 times the usual one), so \"Creatinine 1.0 umol/L 0.6-1.2\" goes to a person. A number in any other unit, or with no unit where one is expected, goes to a person. \"usual\" is a usual adult range in the first unit. A printed range far from it looks misread, so the result goes to a person: a high end more than 3 times the usual high (or under 0.4 times it when the usual low is above 0), a low end more than 3 times the usual high, a low end under 0.4 times the usual low for a test with a tight range (not when the printed low is 0), or a width more than 6 times the usual width (or under a quarter of it). \"openHigh\" marks a test with only a lower limit (eGFR, HDL): there, a high end of 999 means no upper end. The same check uses \"unitsWithRange\" for the other units. 36 of the 45 tests have \"usual\"; the 6 urine dipstick tests read as words, the urine culture, the hepatitis C antibody and troponin do not."
 }

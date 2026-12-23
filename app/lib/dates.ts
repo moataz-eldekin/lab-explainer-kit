@@ -27,12 +27,26 @@ export function parseDate(raw: string | null | undefined): string | null {
   let m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
   if (m) return valid(+m[1], +m[2], +m[3]);
   m = t.match(/\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{2}|\d{4})\b/);
-  if (m) return valid(m[3].length === 2 ? 2000 + +m[3] : +m[3], +m[1], +m[2]);
+  // A two-digit year is this century unless that is more than a year ahead: "05/04/70" is 1970.
+  if (m) return valid(m[3].length === 2 ? (2000 + +m[3] > new Date().getFullYear() + 1 ? 1900 : 2000) + +m[3] : +m[3], +m[1], +m[2]);
   m = t.match(/\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/);
   if (m && MONTHS.indexOf(m[1].slice(0, 3).toLowerCase()) >= 0) return valid(+m[3], MONTHS.indexOf(m[1].slice(0, 3).toLowerCase()) + 1, +m[2]);
   m = t.match(/\b(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})\b/);
   if (m && MONTHS.indexOf(m[2].slice(0, 3).toLowerCase()) >= 0) return valid(+m[3], MONTHS.indexOf(m[2].slice(0, 3).toLowerCase()) + 1, +m[1]);
   return null;
+}
+
+/** Every date a printed date can be: month first and, when it can be, day first ("04/05/1970" is 5 April or 4 May). */
+export function dateReadings(raw: string): string[] {
+  const out = new Set<string>();
+  const first = parseDate(raw);
+  if (first) out.add(first);
+  const m = raw.trim().match(/\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{2}|\d{4})\b/);
+  if (m) {
+    const swapped = parseDate(`${m[2]}/${m[1]}/${m[3]}`);
+    if (swapped) out.add(swapped);
+  }
+  return [...out];
 }
 
 /** The ways a page can print a YYYY-MM-DD date. */

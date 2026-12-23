@@ -56,7 +56,7 @@ export default async function LetterPage({ params }: PageProps<"/print/[id]">) {
             <tr>
               <th className="py-1 pr-3 font-medium">Test</th>
               <th className="py-1 pr-3 font-medium">Your result</th>
-              <th className="py-1 pr-3 font-medium">Usual range</th>
+              <th className="py-1 pr-3 font-medium">Range on your report</th>
               <th className="py-1 font-medium">What it means</th>
             </tr>
           </thead>

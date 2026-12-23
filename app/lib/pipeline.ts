@@ -36,7 +36,7 @@ import {
 import { summarize } from "./checks";
 import { buildResults } from "./results";
 import { demoResults } from "./samples";
-import { approvalBlockers, current, letterBlocked } from "./status";
+import { approvalBlockers, current, letterBlocked, linesKey } from "./status";
 import { getReport, updateReport } from "./store";
 import { demoCall, SullyError, TEXT_TO_JSON_PATH, type ChatMessage } from "./sully";
 import type { ApiCall, Issue, LabResult, Letter, Line, Report, ResultStatus } from "./types";
@@ -211,8 +211,14 @@ export async function runRead(id: string, hooks: RunHooks = {}): Promise<Report 
         teamKey,
         chunks: pruneCache(cache, chunks),
         key: reportKey(chunks),
+        unused: built.unused,
         at: new Date().toISOString(),
       };
+      // Any new read clears the ticks on the lines the app did not use, and so the approval.
+      if (c.linesRead) {
+        c.linesRead = undefined;
+        c.approved = undefined;
+      }
       if (changed) {
         c.approved = undefined;
         c.letter = undefined;
@@ -409,6 +415,29 @@ export async function setPersonalNote(id: string, note: string): Promise<Report>
 }
 
 /** Approves the letter and the statuses. Refused while anything is open. */
+/** A person ticks (or unticks) "I read these lines" for one page's lines the app did not use. */
+export async function markLinesRead(id: string, by: string, page: number, read: boolean, seen: string): Promise<Report | { error: string }> {
+  const r = await getReport(id);
+  if (!r) return { error: "Report not found." };
+  if (r.read.status !== "done" || !r.analysis?.unused) return { error: "Read the report first." };
+  const p = r.analysis.unused.find((x) => x.page === page);
+  if (!p || !p.lines.length) return { error: `Page ${page} has no lines the app did not use.` };
+  const key = linesKey(p);
+  // A tick counts only for the lines the person saw: if the report was read again since, they read the new lines first.
+  if (read && seen !== key) return { error: `The lines on page ${page} changed since this screen loaded. Reload the page and read them again.` };
+  return updateReport(id, (c) => {
+    const now = c.analysis?.unused?.find((x) => x.page === page);
+    if (!now || linesKey(now) !== key) return;
+    const all = { ...(c.linesRead ?? {}) };
+    if (read) all[String(page)] = { by, at: new Date().toISOString(), key };
+    else {
+      delete all[String(page)];
+      c.approved = undefined;
+    }
+    c.linesRead = Object.keys(all).length ? all : undefined;
+  });
+}
+
 export async function approve(id: string, by: string): Promise<Report | { error: string }> {
   const r = await getReport(id);
   if (!r) return { error: "Report not found." };

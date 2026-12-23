@@ -339,7 +339,7 @@ const noTrend = run([
 eq("no trend across different units", noTrend.results.find((r) => r.role === "current")?.trend, undefined);
 
 // ---------- Letter blocked, approval ----------
-const rep = (results: LabResult[], extra: Partial<Report> = {}) => ({ analysis: { results } as never, read: { status: "done" }, ...extra }) as unknown as Report;
+const rep = (results: LabResult[], extra: Partial<Report> = {}) => ({ analysis: { results, unused: [] } as never, read: { status: "done" }, ...extra }) as unknown as Report;
 const kCrit = one(K("6.8", { flag: "HH" }).line, K("6.8", { flag: "HH" }).row)!;
 const kNorm = one(K("4.2").line, K("4.2").row)!;
 check("a critical result with no call blocks the letter", letterBlocked(rep([kCrit])));

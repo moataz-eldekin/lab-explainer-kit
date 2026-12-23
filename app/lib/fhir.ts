@@ -86,7 +86,9 @@ function observation(r: LabResult, subject: { reference: string; display: string
     res.referenceRange = [{ ...(p.kind === "interval" ? { low: q(p.low), high: q(p.high) } : {}), text: r.range }];
   }
   const interp = interpretation(r, st);
-  if (interp) res.interpretation = [{ coding: [{ system: V3, ...interp }], text: interp.display }];
+  // The code and its display follow HL7 ("N", "Normal"). The text is the app's own word: "In range" means only inside the
+  // range printed on this report.
+  if (interp) res.interpretation = [{ coding: [{ system: V3, ...interp }], text: interp.code === "N" ? "In range (inside the range printed on this report)" : interp.display }];
   res.note = [
     { text: r.why },
     ...(r.override ? [{ text: `Status changed by ${r.override.by}: ${r.override.reason}` }] : []),

@@ -8,7 +8,7 @@ export const STATUS_WORDS: Record<ResultStatus, string> = {
   high: "High",
   low: "Low",
   abnormal: "Abnormal",
-  normal: "Normal",
+  normal: "In range",
 };
 
 /** One line on what each status means, for the screen. */
@@ -19,7 +19,7 @@ export const STATUS_HELP: Record<ResultStatus, string> = {
   high: "A number above the printed range.",
   low: "A number below the printed range.",
   abnormal: "A word result that is not the one the lab expects.",
-  normal: "Every word known and the value inside the printed range.",
+  normal: "Inside the range printed on this report, with every word known. It does not mean nothing is wrong: read the lines the app did not use.",
 };
 
 export const FLAG_LABELS: Record<PageFlagKind, string> = {

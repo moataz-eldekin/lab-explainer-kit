@@ -50,7 +50,7 @@ export default async function TestsPage() {
             <h2 className="text-[20px] font-medium">Tests the letter explains · {tests.length}</h2>
             <p className="text-[14px] text-graphite">
               Source: MedlinePlus, National Library of Medicine. The links go to medlineplus.gov. The lines are in our own words, not copied. Not endorsed by NLM or MedlinePlus. Samples, not medical
-              advice. A test that is not on this list always gets Needs a look: the app calls a result Normal only when it knows every word on the row. Add your lab&apos;s tests here.
+              advice. A test that is not on this list always gets Needs a look: the app calls a result In range only when it knows every word on the row. Add your lab&apos;s tests here.
             </p>
             <ul className="flex flex-col divide-y divide-fog">
               {tests.map(([key, t]) => (

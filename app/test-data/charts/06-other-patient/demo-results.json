@@ -144,51 +144,51 @@
   }
  },
  "lines": {
-  "789ac34da94b1b6b": {
+  "86ddeb4978f6e79c": {
    "results": [
     {
      "id": "R1",
-     "text": "Ferritin 12 ng/mL, range 30-400, below the printed range."
+     "text": "Ferritin 12 ng/mL, range 30-400, needs review; page MRN mismatch found."
     },
     {
      "id": "R2",
-     "text": "Iron 62 ug/dL, range 50-170, inside the printed range."
+     "text": "Iron 62 ug/dL, range 50-170, needs review; page MRN mismatch found."
     },
     {
      "id": "R3",
-     "text": "Hemoglobin 13.9 g/dL, range 13.5-17.5, inside the printed range."
+     "text": "Hemoglobin 13.9 g/dL, range 13.5-17.5, needs review; page MRN mismatch found."
     },
     {
      "id": "R4",
-     "text": "C-reactive protein 2.1 mg/L, range <5.0, inside the printed range."
+     "text": "C-reactive protein 2.1 mg/L, range <5.0, needs review; page MRN mismatch found."
     },
     {
      "id": "R5",
-     "text": "Uric acid 6.2 mg/dL, range 3.4-7.0, inside the printed range."
+     "text": "Uric acid 6.2 mg/dL, range 3.4-7.0, needs review; page MRN mismatch found."
     },
     {
      "id": "R6",
-     "text": "Magnesium 2.0 mg/dL, range 1.6-2.6, inside the printed range."
+     "text": "Magnesium 2.0 mg/dL, range 1.6-2.6, needs review; page MRN mismatch found."
     }
    ]
   },
-  "d94af9c6e879f911": {
+  "932dad472cc53257": {
    "groups": [
     {
      "group": "salts",
-     "text": "Your magnesium was inside the lab's usual range."
+     "text": "Your magnesium is being checked by your care team."
     },
     {
      "group": "counts",
-     "text": "Your hemoglobin was inside the lab's usual range."
+     "text": "Your hemoglobin is being checked by your care team."
     },
     {
      "group": "vitamins",
-     "text": "Your ferritin was lower than the lab's usual range. Your iron was inside the lab's usual range."
+     "text": "Your ferritin is being checked by your care team. Your iron is being checked by your care team."
     },
     {
      "group": "other",
-     "text": "Your C-reactive protein and uric acid were inside the lab's usual range."
+     "text": "Your C-reactive protein is being checked by your care team. Your uric acid is being checked by your care team."
     }
    ]
   }
