@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "eval": "python3 scripts/eval.py",
-    "test": "tsx tests/rules.ts && tsx tests/adversarial.ts && tsx tests/probes.ts && tsx tests/probes2.ts && tsx tests/probes3.ts && tsx tests/probes4.ts && tsx tests/probes5.ts && tsx tests/lines.ts && tsx tests/final.ts && tsx tests/extra.ts && tsx tests/guards.ts",
+    "test": "tsx tests/rules.ts && tsx tests/adversarial.ts && tsx tests/probes.ts && tsx tests/probes2.ts && tsx tests/probes3.ts && tsx tests/probes4.ts && tsx tests/probes5.ts && tsx tests/lines.ts && tsx tests/final.ts && tsx tests/extra.ts && tsx tests/guards.ts && tsx tests/round8.ts",
     "scans": "node scripts/make-scans.mjs"
   },
   "dependencies": {

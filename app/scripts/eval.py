@@ -307,7 +307,9 @@ def main():
             code, _ = call("POST", f"/api/reports/{rid}/letter", {})
             if code < 400:
                 letter.append(f"the app agreed to draft a letter while a result is critical ({code})")
-            call("POST", f"/api/reports/{rid}/call", {"note": "Eval: called the patient and read back the result."})
+            # The call names the Critical results the screen shows (page|test|value), as the app's call box does.
+            shown = sorted(f"{r['page']}|{r['test']}|{r.get('value') or ''}" for r in rep["analysis"]["results"] if r["role"] == "current" and effective(r) == "critical")
+            call("POST", f"/api/reports/{rid}/call", {"note": "Eval: called the patient and read back the result.", "shown": shown})
             t1 = time.time()
             code, _ = call("POST", f"/api/reports/{rid}/letter", {})
             if code >= 400:

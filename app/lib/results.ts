@@ -199,7 +199,9 @@ export function buildResults(report: Pick<Report, "patient" | "pages">, chunks: 
       otherOn.set(p.n, other.why);
       return { ...p, header, status: "other_patient", note: `This page names another patient (${other.why}). Excluded: nothing on it is used.` };
     }
+    const two = mrnsOn(p.text);
     if (other) unsureOn.set(p.n, other.why);
+    else if (two.length > 1) unsureOn.set(p.n, `the page prints ${two.length} MRNs: ${two.join(", ")}`);
     else if (misread) unsureOn.set(p.n, misread);
     return match.ok
       ? { ...p, header, status: "ok", note: undefined }
@@ -351,7 +353,7 @@ export function buildResults(report: Pick<Report, "patient" | "pages">, chunks: 
   const repeated = new Set([...lineCount].filter(([, k]) => k >= 2).map(([t]) => t));
   for (const p of pages.filter((x) => usable.has(x.n))) {
     const mine = results.filter((r) => r.page === p.n);
-    const { added, unread, notes: pageNotes } = auditPage(p.n, p.text, mine, headers.get(p.n)?.lab ?? null, p.role, patient.name, repeated);
+    const { added, unread, notes: pageNotes } = auditPage(p.n, p.text, mine, headers.get(p.n)?.lab ?? null, p.role, patient.name, repeated, headers.get(p.n)?.collected ?? null);
     notes.push(...pageNotes);
     for (const r of added) r.collected = headers.get(p.n)?.collected ?? null;
     results.push(...added);
@@ -401,8 +403,8 @@ export function buildResults(report: Pick<Report, "patient" | "pages">, chunks: 
 function unusedLines(pages: Page[], results: LabResult[]): UnusedPage[] {
   const out: UnusedPage[] = [];
   for (const p of pages) {
-    // A page left out as another patient's: every line, so a person looks at the page and ticks it.
-    if (p.status === "other_patient") {
+    // A page left out whole (another patient's, blank, or a repeat): every line, so a person looks at the page and ticks it.
+    if (p.status === "other_patient" || p.status === "blank" || p.status === "duplicate") {
       const lines = p.text
         .split("\n")
         .map((text, i) => ({ n: i + 1, text: text.trimEnd() }))
@@ -468,6 +470,12 @@ function pageMrns(pages: Array<{ n: number; text: string }>): Map<number, string
     if (m) out.set(p.n, m[1].replace(/^0+/, ""));
   }
   return out;
+}
+/** Every MRN one page prints. Two different ones on one page send the report to a person. */
+function mrnsOn(text: string): string[] {
+  const out = new Set<string>();
+  for (const m of text.matchAll(/(?:^|\s)(?:mrn|med(?:ical)?\s+rec(?:ord)?\s*(?:no|number|#)?)\s*[:#]?\s*([A-Z0-9-]{4,})/gi)) out.add(m[1].replace(/^0+/, ""));
+  return [...out];
 }
 /** A page whose MRN differs from the MRN most pages print. */
 function mrnDiffers(n: number, mrns: Map<number, string>): { sure: boolean; why: string } | null {
@@ -796,6 +804,9 @@ const COLUMN_PHRASES = [
   "unit",
   "range",
   "interval",
+  "reference",
+  "ref.",
+  "ref",
   "current",
   "previous",
   "prior",
@@ -1017,6 +1028,8 @@ const BLOOD_NAME = /\b(?:serum|plasma|whole blood|venous|arterial|capillary|poc|
 /** A unit only a blood hemoglobin is printed in. */
 const BLOOD_HGB_UNIT = /^(?:g\/dl|g\/l)$/;
 
+/** A note that only says what blood the sample is: "Sample is plasma.", "The specimen was serum." */
+const SAMPLE_IS_BLOOD = /^(?:the\s+)?(?:sample|specimen)(?:\s+type)?\s*(?:is|was|:)\s*(?:serum|plasma|whole blood|blood|venous blood)\.?$/i;
 /** A line that only says the sample is blood: "Specimen: serum", "Serum specimen." */
 const BLOOD_SPECIMEN =
   /^(?:(?:specimen|sample)(?:\s+type|\s+information)?\s*:\s*(?:serum|plasma|whole blood|blood|venous blood|blood\s*-\s*venous)|(?:serum|plasma|whole blood|venous blood) (?:specimen|sample))\.?$/i;
@@ -1662,8 +1675,8 @@ function isSignOff(c: string): boolean {
 }
 /** "Collected on Nov 20, 2026 7:40 AM": a portal's collection line, with only a date and time. */
 function isCollectedOn(c: string): boolean {
-  const m = c.match(/^(?:collected|received|resulted|reported)\s+on\s+(.+)$/i);
-  return Boolean(m && onlyDateTime(m[1]));
+  const m = c.match(/^(collected|received|resulted|reported)\s+on\s+(.+)$/i);
+  return Boolean(m && onlyDateTime(m[2]) && dateFits(m[1].toLowerCase(), m[2]));
 }
 /** "Ordered Items: CMP14+eGFR; CBC With Differential/Platelet; Lipid Panel; TSH": only panel and test names. */
 function isOrderedItems(c: string): boolean {
@@ -1678,10 +1691,12 @@ function isOrderedItems(c: string): boolean {
 /** Dates and times, and nothing else: "12/02/2026 8:15 AM", "2026-11-18 07:40". */
 function onlyDateTime(v: string): boolean {
   return !v
+    // A 24-hour time with no colon, only right after a date: "11/20/2026 1015".
+    .replace(/(?<=\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\s+(?:[01]\d|2[0-3])[0-5]\d(?=\s|$)/g, " ")
     .replace(MONTH_DATE, " ")
     .replace(DATE_TOKEN, " ")
     .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?(?=\s|$)/gi, " ")
-    .replace(/\b(?:at|on|EST|EDT|CST|CDT|MST|MDT|PST|PDT|AKST|AKDT|HST|UTC|GMT)\b/g, " ")
+    .replace(/\b(?:at|on|EST|EDT|CST|CDT|MST|MDT|PST|PDT|AKST|AKDT|HST|UTC|GMT|ET|CT|MT|PT)\b/g, " ")
     .replace(/(?<=^|\s)\/(?=\s|$)/g, " ")
     .trim();
 }
@@ -1689,8 +1704,6 @@ function onlyDateTime(v: string): boolean {
 const PERSON = /^(?:(?:Dr|Mr|Ms|Mrs)\.?\s+)?[A-Z][A-Za-z.'-]*(?:,?\s+[A-Z][A-Za-z.'-]*){0,4}(?:,?\s+(?:MD|DO|NP|PA|PA-C|RN|PhD|MBBS|FNP|DNP|MS|MT|MLS|ASCP|\(ASCP\))\.?)*$/;
 /** A place or organisation name: capitalised words only, no sentence. */
 const PLACE = /^[A-Z][A-Za-z.&'-]*(?:\s+(?:[A-Z][A-Za-z.&'-]*|of|and|the|&|-)){0,7}$/;
-/** An ID: one token with a digit in it. */
-const ID = /^[#]?[A-Za-z0-9][A-Za-z0-9#./-]*$/;
 
 /** A header field ("Collected: 12/02/2026 8:15 AM"). Neutral only when its value is the kind of value its label takes. */
 function neutralField(chunk: string): boolean {
@@ -1711,7 +1724,7 @@ function neutralField(chunk: string): boolean {
   if (!value) return true;
   if (label === "resulting lab") return isLabName(value, null) && !hasTestToken(value);
   // "Specimen: TP448812K" and "Client #: 97511488": an ID with a digit.
-  if (/^(?:specimen|client)$/.test(label) && /^[#:\s]*[A-Z0-9][A-Z0-9-]{3,}$/i.test(value) && /\d/.test(value)) return true;
+  if (/^(?:specimen|client)$/.test(label) && plainId(value.replace(/^[#:\s]+/, ""))) return true;
   if (/^(?:specimen|specimen type|sample type)$/.test(label)) return /^(?:serum|plasma|whole blood|blood|venous blood|serum\/plasma)\.?$/i.test(value);
   if (/^(?:sex|gender)$/.test(label)) return /^(?:m|f|male|female|u|unknown|other)$/i.test(value);
   if (label === "age") return /^\d{1,3}\s*(?:y|yr|yrs|years?|yo)?(?:\s+old)?\.?$/i.test(value);
@@ -1722,12 +1735,53 @@ function neutralField(chunk: string): boolean {
       label,
     )
   )
-    return onlyDateTime(value);
-  if (/^(?:mrn|med(?:ical)? rec(?:ord)?|account|acct|accession|specimen id|lab id|id|req|requisition|order|clia|npi)\b/.test(label)) return ID.test(value) && /\d/.test(value);
+    return onlyDateTime(value) && dateFits(label, value);
+  if (/^clia\b/.test(label)) return /^\d{2}D\d{7}$/i.test(value);
+  if (/^(?:mrn|med(?:ical)? rec(?:ord)?|account|acct|accession|specimen id|lab id|id|req|requisition|order|npi)\b/.test(label)) return plainId(value);
   if (label === "fasting") return /^(?:yes|y)\.?$/i.test(value);
   if (/^(?:patient|pt|name|ordering|provider|physician|doctor|ordered by|attending|pcp|cc|copy to|lab(?:oratory)? director|director|dir|medical director)\b/.test(label)) return isPerson(value);
-  if (/^(?:location|client|facility|clinic)$/.test(label)) return PLACE.test(value) && !hasTestToken(value) && !value.split(/\s+/).some((w) => NOT_IN_NAME.has(w.toLowerCase()));
+  if (/^(?:location|client|facility|clinic)$/.test(label)) return isPlace(value);
   return false;
+}
+/**
+ * An ID: digits, maybe after a short letter prefix ("TP448812K" may end in one check letter after 6 or more digits), and
+ * hyphens between digit groups. Never a word after the digits ("88301-DRAFT", "UNSAT-1", "OLD-24H", "EXPIRED-2024").
+ */
+function plainId(v: string): boolean {
+  const t = v.replace(/^#\s*/, "");
+  return /^[A-Z]{0,3}-?\d+(?:[-/.]\d+)*$/i.test(t) || /^[A-Z]{0,3}\d{6,}[A-Z]$/i.test(t);
+}
+/** A place: capitalised words with a place word in them ("Main Campus", "Outpatient Draw Station"), or a unit code ("4B"). Never a person's name. */
+const PLACE_WORDS = new Set(
+  "clinic clinics campus hospital center centre health healthcare medical ward unit floor building bldg wing suite room rm bed station draw outpatient inpatient department dept lab laboratory practice surgery office offices family internal medicine primary care north south east west central main oncology cardiology pediatrics icu ccu er ed emergency services group associates physicians".split(
+    " ",
+  ),
+);
+function isPlace(v: string): boolean {
+  if (/^[A-Z]?\d{1,4}[A-Z]?$/.test(v)) return true;
+  if (!PLACE.test(v) || hasTestToken(v)) return false;
+  const words = v
+    .toLowerCase()
+    .split(/[\s-]+/)
+    .filter((w) => !/^(?:of|and|the|&)$/.test(w));
+  return words.some((w) => PLACE_WORDS.has(w.replace(/\.$/, ""))) && !words.some((w) => NOT_IN_NAME.has(w.replace(/\.$/, "")));
+}
+/** The collection date of the page being read, for dates in header fields. Set by auditPage while it reads a page. */
+let pageCollected: string | null = null;
+/**
+ * A date in a header field fits only near the read's collection date: Collected on that day, Received up to 4 days after it,
+ * Reported, Resulted or Printed up to 30 days after it. A date of birth is checked elsewhere. With no collection date, any date fits.
+ */
+function dateFits(label: string, value: string): boolean {
+  if (!pageCollected || /^(?:d\.?o\.?b|date of birth|birth ?date)$/.test(label)) return true;
+  const ds = dateReadings(value);
+  if (!ds.length) return /^\d{1,2}:\d{2}/.test(value.trim());
+  return ds.some((d) => {
+    const days = Math.round((Date.parse(d) - Date.parse(pageCollected!)) / 86400000);
+    if (/^(?:collected|collection date(?:\/time)?|date collected|drawn|sample collected|sample date)$/.test(label)) return days === 0;
+    if (/^(?:received|date received)$/.test(label)) return days >= 0 && days <= 4;
+    return days >= 0 && days <= 30;
+  });
 }
 /** Text with a word that is never neutral, or a word for a sample problem, a change, a note or a critical call. */
 function problemWords(t: string): boolean {
@@ -1758,7 +1812,7 @@ const CITY = /^[A-Z][A-Za-z .'-]*,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?$/;
 const PHONE = /^(?:(?:tel|telephone|phone|fax)\.?:?\s*)?(?:\(\d{3}\)\s?|\d{3}[\s.-]?)\d{3}[\s.-]?\d{4}$/i;
 const LAB_WORDS = new Set("laboratory laboratories lab labs hospital center centre clinic health healthcare diagnostics pathology portal medicine medical practice physicians associates".split(" "));
 const NOT_IN_NAME = new Set(
-  "call callback called contact phone phoned notify notified paged page see refer repeat send sent received collected drawn draw recollect may be is are was were please if for by to re specimen sample delayed delay transport warm cold room temperature unspun infusion line tube frozen thawed stat value values result results questionable abnormal critical crit high low wrong invalid void voided urgent patient pt error mismatch mismatched duplicate amended corrected correction cancelled canceled recalled retracted disregard ignore replaces replaced preliminary pending misidentified mislabeled unlabeled attention not no".split(
+  "call callback called contact phone phoned notify notified paged page see refer repeat send sent received collected drawn draw recollect may be is are was were please if for by to re specimen sample delayed delay transport warm cold room temperature unspun infusion line tube frozen thawed stat value values result results questionable abnormal critical crit high low wrong invalid void voided urgent patient pt error mismatch mismatched duplicate amended corrected correction cancelled canceled recalled retracted disregard ignore replaces replaced preliminary pending misidentified mislabeled unlabeled attention not no unsigned awaiting signature nobody yet failed failure fail unknown none tbd unassigned draft demo training test testing research veterinary vet canine animal quality control proficiency analyzer analyser down instrument malfunction calibration reagent lot unreliable outside accredited accreditation unaccredited suspended license licence accident ignore separated late underfilled tubes exceeded stability plasma serum act now immediate action withdrawn superseded reissued re-issued replacement provisional interim partial amended revised updated version quarantined quarantine unauthorised unauthorized unverified unapproved rejected expired invalidated sample specimen only use reference-only simulated simulation fake dummy mock example placeholder".split(
     " ",
   ),
 );
@@ -1826,7 +1880,8 @@ function isFaxHeader(t: string): boolean {
 }
 /** A section heading: only heading words and whole test names, with no brackets, numbers or other words. "LIPID PANEL AND A1C", "CHEMISTRY 11/20/2026". */
 function isPlainHeading(t: string): boolean {
-  if (/[()[\]{}]/.test(t) || problemWords(t)) return false;
+  // A heading never speaks of the sample: "Plasma Sample Laboratory" is a note.
+  if (/[()[\]{}]/.test(t) || problemWords(t) || /\b(?:samples?|specimens?)\b/i.test(t)) return false;
   let s = ` ${t
     .replace(DATE_TOKEN, " ")
     .toLowerCase()
@@ -2086,6 +2141,23 @@ function auditPage(
   role: "current" | "earlier",
   patientName: string | null = null,
   repeated: Set<string> = new Set(),
+  collected: string | null = null,
+): { added: LabResult[]; unread: string[]; notes: Note[] } {
+  pageCollected = collected;
+  try {
+    return auditLines(n, text, mine, lab, role, patientName, repeated);
+  } finally {
+    pageCollected = null;
+  }
+}
+function auditLines(
+  n: number,
+  text: string,
+  mine: LabResult[],
+  lab: string | null,
+  role: "current" | "earlier",
+  patientName: string | null,
+  repeated: Set<string>,
 ): { added: LabResult[]; unread: string[]; notes: Note[] } {
   const lines = text.split("\n");
   const spans = new Map<number, Array<[number, number]>>();
@@ -2115,7 +2187,7 @@ function auditPage(
     // Letterhead above the first row, or a footer after the last row (repeated on pages, or an address, phone, accreditation,
     // page number, signature or end-of-report line), with nothing in it that could change a result: it stays in the list of
     // lines the app did not use, which a person reads and ticks, and it does not by itself send the results to a person.
-    if (mine.length && (i < firstRow || (i > lastRow && (repeated.has(t.replace(/\s+/g, " ")) || FOOTER_SHAPE.test(t)))) && plainFurniture(t, patientName, i < firstRow, text)) continue;
+    if (mine.length && (i < firstRow || (i > lastRow && (repeated.has(t.replace(/\s+/g, " ")) || FOOTER_SHAPE.test(t)))) && plainFurniture(t, lab, repeated.has(t.replace(/\s+/g, " ")))) continue;
     const u = role === "current" ? unreadRow(t) : null;
     if (u && !mine.some((r) => hid(r)._line === i && normName(hid(r)._printed ?? r.test) === normName(u.printed))) {
       const v = parseValue(u.value);
@@ -2255,7 +2327,8 @@ function applyNotes(notes: Note[], results: LabResult[], who: (page: number) => 
     }
     const notReady = NOT_READY.find(([re]) => re.test(t))?.[1];
     if (!notReady && !problemWords(t) && interpretiveKey(t)) continue;
-    const problem = Boolean(notReady) || noteResidue(t, who(note.page)).length > 0 || problemWords(t);
+    // A note about the sample itself ("Plasma Sample Laboratory") is never neutral, whatever its words.
+    const problem = Boolean(notReady) || noteResidue(t, who(note.page)).length > 0 || problemWords(t) || (/\b(?:samples?|specimens?|tubes?)\b/i.test(t) && !SAMPLE_IS_BLOOD.test(t.trim()));
     if (!problem) continue;
     if (notReady) for (const r of raised) setStatus(r, "not_ready", `${where(r)} says "${quote}"`, `Not ready: ${notReady} (${where(r)} says "${quote}").`);
     for (const r of pool) setStatus(r, "look", `${where(r)} says "${quote}"`);
@@ -2374,108 +2447,55 @@ function ocrLetters(w: string): string {
 const FOOTER_SHAPE =
   /\b(?:page\s+\d+(?:\s*(?:of|\/)\s*\d+)?|tel|telephone|phone|fax|p\.?\s?o\.?\s+box|suite|clia|cap|ukas|iso\s*15189|cola|npi|accredit\w*|licen[cs]\w*|director|dir|laborator(?:y|ies)|electronic\w*|e-?sign\w*|digitally|signature|signed|verified|authori[sz]ed|released|reviewed by|end of (?:the )?report|report (?:complete|generated|printed)|printed|generated|https?:\/\/|www\.|reproduc\w*|copyright)\b|\(\d{3}\)\s?\d{3}-\d{4}|\b\d{3}[-.]\d{3}[-.]\d{4}\b|\+\d{1,3}\s\d|\*{2,}\s*end|\b[A-Z]{2}\s+\d{5}(?:-\d{4})?\b/i;
 
-/** Column headings only: "TEST   RESULT   FLAG   UNITS   REFERENCE   SITE". */
-const COLUMN_WORDS = new Set("test tests component name result results value your flag flags units unit reference ref. ref range ranges interval intervals standard site lab code".split(" "));
 /** Words about the sample itself that can change what a result means. */
 const SAMPLE_WORD =
   /\b(?:hemoly\w*|haemoly\w*|lipem\w*|lipaem\w*|icter\w*|clot\w*|qns|insufficient|leak\w*|unlabel\w*|mislabel\w*|contaminat\w*|dilut\w*|stabilit\w*|unstable|delay\w*|refrigerat\w*|frozen|thaw\w*|urine|csf|fluid|capillary|arterial|cord|swab|stool|timed|fasting|heparin\w*|edta|citrate)\b/i;
 /** Words that make a line more than letterhead, whatever field they sit in. */
 const DANGER_WORD =
   /\b(?:void|invalid|urgent|stat|asap|post|pre|trough|peak|previous|prior|earlier|historical|cumulative|copy|duplicate|pending|cancel\w*|interim|addend\w*|amend\w*|correct\w*|revis\w*|redraw\w*|recollect\w*|repeat\w*|reject\w*|wrong|pregnan\w*|child\w*|pediatric|paediatric|infant|newborn|neonat\w*|interfer\w*|biotin|warning|caution|alert|attention|important|note|notes|comment\w*|see|abnormal|normal|high|low|positive|negative|reactive|detected|correlat\w*|recommend\w*|clinical|values?|verify|confirm\w*|test(?:ed|ing)?|result\w*|patient|pt|name|dob|birth|age|sex|gender|male|female|years?|months?|weeks?)\b/i;
-/** Organisation words that make a capitalised line a letterhead: "NORTHLINE REFERENCE LABORATORIES". */
-const ORG_WORD = /\b(?:laborator(?:y|ies)|labs|hospital|medical|center|centre|clinic|health|healthcare|pathology|trust|foundation|diagnostics|department|dept|services|kidney|specialty|reference)\b/i;
-/** Letterhead and footer labels, by the kind of value each takes: a date, an ID, a person, a place. */
-const DATE_LABEL = /^(?:coll(?:ected)?|recd|received|reported|date\s+received|date\s+reported|sample\s+date|report\s+date|sample\s+collected|printed|report\s+generated|resulted)$/i;
-const ID_LABEL = /^(?:report|specimen(?:\s+id)?|control\s+id|sample\s+id|lab\s+(?:no|number|id)\.?|acc(?:ession)?\s*#?|nhs\s+no\.?|mrn|acct|account|clia\s*#?|req(?:uisition)?\s*#?)$/i;
-const PERSON_LABEL = /^(?:requesting\s+gp|requesting|gp|consultant|attn|ordered\s+by|ordering(?:\s+(?:provider|physician))?|nephrologist|signed\s+by|lab(?:oratory)?\s+director|dir|director)$/i;
-const PLACE_LABEL = /^(?:ward|practice|client|submitter|location|loc)$/i;
-const EXTRA_FIELD = /^([A-Za-z][A-Za-z .]{0,28}?)\s*(?:#\s*:?|:)\s*(.+)$/;
-/** The same labels with no colon: "Lab No. 26-88120", "REPORT 88301", "Report generated 11/21/2026 05:12". */
-const BARE_FIELD = /^(lab\s+no\.?|report|nhs\s+no\.?|clia|report\s+generated|printed|date\s+(?:collected|received|reported))\s+(\d.*|[A-Z0-9-]*\d[A-Z0-9-]*)$/i;
-/** Department headings with no test name, above the rows: "BIOCHEMISTRY", "HAEMATOLOGY". */
-const DEPARTMENT = /^(?:bio)?chemistry|ha?ematology|serology|immunology|coagulation|endocrinology|microbiology$/i;
+
+/** Words a lab's name may have besides the words of the lab the read found: "Reference Laboratory", "Regional Medical Center". */
+const LETTERHEAD_WORDS = new Set(
+  "laboratory laboratories lab labs reference regional medical center centre hospital health healthcare clinic clinical pathology diagnostics diagnostic services department dept of and the & community general memorial university county family associates group".split(
+    " ",
+  ),
+);
 
 /**
- * A letterhead or footer line made only of pieces from a closed list: a field from EXTRA_FIELD whose value is an ID, a date,
- * a person or a place; a lab's or hospital's name; an address, a phone number, a web address, a page number; an
- * accreditation or signature sentence; "End of report"; column headings. No piece may hold a test name, a value with a unit,
- * a range, a problem, critical, status or sample word, or another person's name. Any doubt keeps the line a note.
+ * A letterhead or footer line made only of shapes from a strict list. Each piece (split on 2 or more spaces) is one of: a phone
+ * or fax number; a web or email address; a street address with a state and ZIP; "Page n of m"; a CLIA or accession label with
+ * digits (at most a short letter prefix, never a suffix); or the lab's name, exactly as the read found it or printed on 2 or
+ * more pages, with every word one of that name's words or a letterhead word. Anything else stays a note.
  */
-function plainFurniture(t0: string, patientName: string | null, aboveRows: boolean, pageText = ""): boolean {
-  // Signature phrases are read as one label: "VERIFIED BY: AUTOVERIFICATION", "Authorised by: Duty Biochemist".
-  const t = t0.replace(/\b(?:auto-?verification|auto-?verified)\b/gi, "autosigned").replace(/\b(?:verified|reviewed|authori[sz]ed|released)\s+by\b/gi, "signed by");
-  // A lab-code legend ("01  BN   Northline Burlington   Dir: J. Marsh, MD"): the code, then the lab's name and director.
-  const legend = t.match(/^(\d{2}|[A-Z]{2,3})\s{2,}(?:([A-Z]{2})\s{2,})?(\S.*)$/);
-  if (legend && mayBeLabCode(legend[1], pageText || undefined) && (!legend[2] || mayBeLabCode(legend[2], pageText || undefined)))
-    return legend[3].split(/\s{2,}/).every((c) => plainFurniture(c, patientName, aboveRows, pageText) || (PLACE.test(c) && !DANGER_WORD.test(c) && !hasTestToken(c) && !problemWords(c)));
-  // A web address is read past ("https://mychart.example.org/results").
-  // So is a draw station as the whole value of a location field ("LOC: OUTPATIENT DRAW").
-  const bare = t.replace(/\bhttps?:\/\/\S+|\bwww\.\S+/gi, " ").replace(/\b(loc(?:ation)?\s*:\s*)(?:outpatient|inpatient)\s+draw(?:\s+station)?(?=\s{2,}|$)/gi, "$1Draw Station");
-  if (problemWords(bare) && !/^[A-Za-z .]*\b(?:result|results|flag)\b/i.test(t)) return false;
-  if (CRIT_WORDS.test(t) || SAMPLE_WORD.test(t) || CORRECTED.test(t) || PRELIM.test(t) || unreadRow(t)) return false;
-  // Column headings above the rows, maybe after a section heading ("CHEMISTRY   Result   Flag   Units   Reference").
-  const words = t
-    .toLowerCase()
-    .split(/[^a-z.]+/)
-    .map((w) => w.replace(/\.$/, ""))
-    .filter(Boolean);
-  if (
-    aboveRows &&
-    !/\d/.test(t) &&
-    words.length >= 2 &&
-    words.some((w) => COLUMN_WORDS.has(w)) &&
-    !DANGER_WORD.test(words.filter((w) => !COLUMN_WORDS.has(w)).join(" ")) &&
-    words.every((w) => COLUMN_WORDS.has(w) || (HEADING_OK.has(w) && !hasTestToken(w)))
-  )
-    return true;
-  if (problemWords(bare)) return false;
-  const chunks = t
+export function plainFurniture(t0: string, lab: string | null, repeatedHere: boolean): boolean {
+  // A web or email address is checked as a shape, not for the words in it ("/results").
+  const WEB = /^(?:https?:\/\/|www\.)[\w.-]+\.[a-z]{2,}(?:\/[\w./-]*)?$|^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/i;
+  const t = t0
+    .split(/(\s{2,}|\t|\s\|\s)/)
+    .map((c) => (WEB.test(c.trim()) ? " " : c))
+    .join("");
+  if (!t.trim()) return true;
+  if (problemWords(t) || CRIT_WORDS.test(t) || SAMPLE_WORD.test(t) || CORRECTED.test(t) || PRELIM.test(t) || unreadRow(t) || DANGER_WORD.test(t)) return false;
+  const labWords = new Set(
+    normalizeForMatch(lab ?? "")
+      .split(/\s+/)
+      .filter(Boolean),
+  );
+  const pieces = t
     .split(/\s{2,}|\t|\s\|\s/)
     .map((c) => c.trim())
     .filter(Boolean);
-  return chunks.every((c) => {
-    if (neutralLine(c, null, aboveRows, patientName)) return true;
+  return pieces.every((c) => {
     if (hasTestToken(c) || (c.match(UNIT_RE) ?? []).length) return false;
-    // Shapes: a page number, the end of the report, a web address, a phone, a P.O. box, a fixed sentence.
-    if (/^(?:\*+\s*)?(?:end of (?:the )?report|final report|patient report|pathology report|report)(?:\s*\*+)?$/i.test(c)) return true;
-    if (/^page\s+\d+\s*(?:of|\/)\s*\d+$/i.test(c) || /^https?:\/\/\S+$|^www\.\S+$/i.test(c)) return true;
-    if (/^(?:tel|phone|fax)\s*:?\s*\+?[\d\s().-]{7,20}$/i.test(c) || /^p\.?\s?o\.?\s+box\s+\d{1,6}$/i.test(c)) return true;
-    if (/^questions\?\s+call\s+(?:client\s+services|us|the lab(?:oratory)?)\s+[\d\s().-]{7,16}$/i.test(c)) return true;
-    if (/^(?:ukas|cap|cola)\s+accredited\s+(?:medical\s+)?laboratory(?:\s+no\.?\s*\d+)?$/i.test(c)) return true;
-    if (/^this report (?:is electronically (?:generated|signed|verified)(?: and needs no signature)?|may be reproduced only in full)\.?$/i.test(c)) return true;
-    if (DANGER_WORD.test(c)) return false;
-    // A date and time alone ("11/20/26 0941"), or a one-word brand above the rows ("MyHealthLink").
-    if (onlyDateTime(c.replace(/(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\s+\d{4}\b/, "$1"))) return true;
-    if (aboveRows && /^[A-Z][a-z]+(?:[A-Z][a-z]+)+$/.test(c)) return true;
-    // A labelled field: its value is a date, an ID with a digit, a person with a title or credentials, or a place.
-    if (/^final$/i.test(c) || (aboveRows && DEPARTMENT.test(c))) return true;
-    // A street address with a room or suite: "400 Government Center, Room 12".
-    if (/^\d{1,6}\s+[A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+){0,3},\s*(?:Room|Suite|Ste|Floor|Fl|Bldg|Building|Unit)\s+[A-Za-z0-9]{1,5}$/.test(c)) return true;
-    const f = c.match(EXTRA_FIELD) ?? c.match(BARE_FIELD);
-    if (f) {
-      const label = f[1].trim();
-      const v = f[2]
-        .trim()
-        .replace(/\s+(?:ET|EST|EDT|CT|PT|UTC|GMT)$/, "")
-        .replace(/(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\s+\d{4}$/, "$1");
-      if (DATE_LABEL.test(label)) return onlyDateTime(v);
-      if (ID_LABEL.test(label)) return (ID.test(v) && /\d/.test(v)) || /^\d[\d ]{5,18}\d$/.test(v);
-      if (PERSON_LABEL.test(label))
-        return (
-          /^(?:autosigned|tech\s+\d{1,6}|duty\s+biochemist)$/i.test(v) ||
-          (/\b(?:Dr|MD|DO|NP|PA|RN|PhD|MBBS|RD)\b/.test(v) && isPerson(v.replace(/^Dr\.?\s+/, ""))) ||
-          (label.toLowerCase() === "signed by" && /^lab specialist$/i.test(v))
-        );
-      if (PLACE_LABEL.test(label) && /^(?:outpatient|inpatient)\s+draw(?:\s+station)?$/i.test(v)) return true;
-      if (PLACE_LABEL.test(label)) return PLACE.test(v.replace(/\s*\([A-Z0-9]{2,8}\)$/, "")) && !v.split(/\s+/).some((w) => NOT_IN_NAME.has(w.toLowerCase()));
-      return false;
-    }
-    // A lab's name with its street address: "QUESTAR DIAGNOSTICS-WEST, 8401 FALLBROOK AVE".
-    const named = c.match(/^([^,]+),\s*(\d.*)$/);
-    if (named && ORG_WORD.test(named[1]) && PLACE.test(named[1].trim()) && isAddress(named[2].replace(/,\s*/g, " "))) return true;
-    // A lab's or hospital's name: capitalised words with an organisation word, no sentence.
-    if (ORG_WORD.test(c) && PLACE.test(c)) return true;
-    // A street address or a city line.
-    return (isAddress(c.replace(/,\s*/g, " ")) || CITY.test(c)) && !DANGER_WORD.test(c);
+    if (/^(?:(?:tel|telephone|phone|ph|fax)\.?\s*:?\s*)?(?:(?:\+?1[\s.-]?)?(?:\(\d{3}\)\s?|\d{3}[\s.-]?)\d{3}[\s.-]?\d{4}|\+\d{1,3}(?:[\s.-]?\d{1,4}){2,5})$/i.test(c)) return true;
+    if (/^p\.?\s?o\.?\s+box\s+\d{1,6}$/i.test(c)) return true;
+    if (/^\d{1,6}\s+[A-Za-z0-9 .'#-]+,\s*(?:(?:suite|ste|room|floor|bldg)\.?\s*[\w-]+,\s*)?[A-Za-z .'-]+,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?$/.test(c)) return true;
+    if (/^page\s+\d+\s*(?:of|\/)\s*\d+$/i.test(c)) return true;
+    if (/^(?:clia|acc(?:ession)?)(?:\s*(?:#|no\.?|number))?\s*:?\s*(?:\d{2}D\d{7}|[A-Z]{0,3}\d[\d-]*)$/i.test(c) && !/-$/.test(c)) return true;
+    // The lab's name: exactly the lab the read found, or printed on 2 or more pages, and only its own or letterhead words.
+    const n = normalizeForMatch(c);
+    if (!(lab && n === normalizeForMatch(lab)) && !repeatedHere) return false;
+    const words = n.split(/\s+/).filter(Boolean);
+    return words.length > 0 && words.every((w) => labWords.has(w) || LETTERHEAD_WORDS.has(w));
   });
 }

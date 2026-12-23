@@ -13,7 +13,11 @@ export async function POST(_request: Request, ctx: RouteContext<"/api/reports/[i
   if (access instanceof NextResponse) return access;
   const rep = access.report;
   if (rep.read.status !== "done") return errorResponse({ title: "Not read yet", message: "Read the report first." }, 409);
-  if (letterBlocked(rep)) return errorResponse({ title: "Call the patient first", message: "A result is critical. Call the patient and record the call. Then the letter can be drafted." }, 409);
+  if (letterBlocked(rep))
+    return errorResponse(
+      { title: "Call the patient first", message: "A critical result needs a recorded call that covers it. Call the patient, then record the call. Then the letter can be drafted." },
+      409,
+    );
   if (!(await claim(rep.id, "letterStep"))) return errorResponse({ title: "Already running", message: "The letter is already being written." }, 409);
   after(() => runLetter(rep.id));
   return NextResponse.json({ report: await getReport(rep.id) });

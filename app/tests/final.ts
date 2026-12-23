@@ -1782,7 +1782,10 @@ let strip = false;
 let quiet = false;
 const verbose = process.argv.includes("-v");
 let failed = 0;
-const IN_RANGE_FLOOR = 24;
+// Round 8 made letterhead a strict list of shapes (phone, fax, web, email, street address with state and ZIP, Page n of m,
+// CLIA or accession number, the read lab's own name). Every clean page here prints at least one other header line, so every
+// clean row on ordinary letterhead now goes to a person. The floor is the true number: 0 of 185. Safety first.
+const IN_RANGE_FLOOR = 0;
 
 for (const mode of ["full", "strip", "quiet"] as const) {
   strip = mode === "strip";
@@ -1815,6 +1818,11 @@ for (const mode of ["full", "strip", "quiet"] as const) {
         }
       });
     if (strip || quiet) for (const p of pages) p.lines = p.lines.filter((l) => rowLines.has(l) || KEEP.test(l));
+    // The lab name, as Text to JSON returns it: the first column of the first line, when it names a lab.
+    for (const p of pages) {
+      const first = (p.lines.find((l) => l.trim()) ?? "").trim().split(/\s{2,}/)[0];
+      if (/\b(?:LAB|LABORATORY|LABORATORIES|HOSPITAL|CENTER|HEALTH|DIAGNOSTICS|PATHOLOGY|CLINIC)\b/i.test(first)) p.lab = first;
+    }
     const out = run(pages, c.who);
     const sizes = pages.map((p) => p.lines.length + 4);
     const used = new Set<string>();

@@ -144,35 +144,35 @@
   }
  },
  "lines": {
-  "86ddeb4978f6e79c": {
+  "574304531cadecb6": {
    "results": [
     {
      "id": "R1",
-     "text": "Ferritin 12 ng/mL (range 30-400) \u2014 needs review; MRN mismatch across pages."
+     "text": "Ferritin 12 ng/mL (range 30-400) \u2014 needs review; page may name another patient (MRN mismatch)."
     },
     {
      "id": "R2",
-     "text": "Iron 62 ug/dL (range 50-170) \u2014 needs review; MRN mismatch across pages."
+     "text": "Iron 62 ug/dL (range 50-170) \u2014 needs review; page may name another patient (MRN mismatch)."
     },
     {
      "id": "R3",
-     "text": "Hemoglobin 13.9 g/dL (range 13.5-17.5) \u2014 needs review; MRN mismatch across pages."
+     "text": "Hemoglobin 13.9 g/dL (range 13.5-17.5) \u2014 needs review; page may name another patient (MRN mismatch)."
     },
     {
      "id": "R4",
-     "text": "C-reactive protein 2.1 mg/L (range <5.0) \u2014 needs review; MRN mismatch across pages."
+     "text": "C-reactive protein 2.1 mg/L (range <5.0) \u2014 needs review; page may name another patient (MRN mismatch)."
     },
     {
      "id": "R5",
-     "text": "Uric acid 6.2 mg/dL (range 3.4-7.0) \u2014 needs review; MRN mismatch across pages."
+     "text": "Uric acid 6.2 mg/dL (range 3.4-7.0) \u2014 needs review; page may name another patient (MRN mismatch)."
     },
     {
      "id": "R6",
-     "text": "Magnesium 2.0 mg/dL (range 1.6-2.6) \u2014 needs review; MRN mismatch across pages."
+     "text": "Magnesium 2.0 mg/dL (range 1.6-2.6) \u2014 needs review; page may name another patient (MRN mismatch)."
     }
    ]
   },
-  "932dad472cc53257": {
+  "cce3565f7eab476b": {
    "groups": [
     {
      "group": "salts",

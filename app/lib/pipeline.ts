@@ -19,7 +19,6 @@ import {
   chatRequest,
   chooseLetter,
   chooseTeam,
-  fallbackGroup,
   fallbackTeam,
   finalLetterChecks,
   groupsOf,
@@ -36,7 +35,7 @@ import {
 import { summarize } from "./checks";
 import { buildResults } from "./results";
 import { demoResults } from "./samples";
-import { approvalBlockers, called, criticals, current, effective, factsKey, letterBlocked, linesKey, lowerCriticalRefusal, resultKey } from "./status";
+import { approvalBlockers, called, criticalKeys, current, effective, factsKey, inRangeRefusal, letterBlocked, linesKey, lowerCriticalRefusal, readRunning } from "./status";
 import { getReport, updateReport } from "./store";
 import { demoCall, SullyError, TEXT_TO_JSON_PATH, type ChatMessage } from "./sully";
 import type { ApiCall, Issue, LabResult, Letter, Line, Report, ResultStatus } from "./types";
@@ -208,6 +207,20 @@ export async function runRead(id: string, hooks: RunHooks = {}): Promise<Report 
 
     const counts = Object.fromEntries(STATUSES.map((s) => [s, now.filter((r) => r.status === s).length])) as Record<ResultStatus, number>;
     const saved = await updateReport(id, (c) => {
+      // Overrides again, from the report as it is now, at save time: a change made while this read ran is kept, not lost.
+      const atSave = new Map((c.analysis?.results ?? []).map((r) => [`${r.page}|${r.test}|${r.value}`, r]));
+      const redo: LabResult[] = [];
+      for (const r of built.results) {
+        const o = atSave.get(`${r.page}|${r.test}|${r.value}`);
+        const keep = o?.override && o.status === r.status && o.why === r.why ? o.override : undefined;
+        if (JSON.stringify(keep) !== JSON.stringify(r.override)) {
+          if (keep) r.override = keep;
+          else delete r.override;
+          redo.push(r);
+        }
+        if (o?.override && !keep) changed = true;
+      }
+      if (statusOf(c.analysis?.results ?? []) !== statusOf(built.results)) changed = true;
       c.pages = built.pages;
       c.analysis = {
         results: built.results,
@@ -239,6 +252,8 @@ export async function runRead(id: string, hooks: RunHooks = {}): Promise<Report 
         result: { results: now.length, counts, usable: built.pages.filter((p) => p.status === "ok").length, excluded: built.pages.filter((p) => p.status !== "ok").length },
       };
       c.calls.push(...calls.splice(0));
+      // A result whose override changed since the care team lines were asked for gets plain code's line, from the new status.
+      for (const r of redo) refreshLines(c, r);
     });
 
     // The letter, unless a Critical result needs a call first.
@@ -262,16 +277,18 @@ export async function runLetter(id: string, hooks: RunHooks = {}): Promise<Repor
   const calls: ApiCall[] = [];
   const { allow, state } = allower(demo, hooks);
   try {
-    if (letterBlocked(start)) throw new Error("A result is critical. Call the patient first and record the call. Then the letter can be drafted.");
+    if (letterBlocked(start)) throw new Error("A critical result needs a recorded call that covers it. Call the patient, then record the call. Then the letter can be drafted.");
     // The facts the letter is written from. If they change while it is drafted, the draft is thrown away.
     const facts = factsKey(start);
     const now = current(start);
     if (!now.length) throw new Error("This report has no results to explain.");
     const groups = groupsOf(now);
     const dates = [start.analysis.collected];
+    // Only results a recorded call covers may be said to have been called about.
+    const calledIds = calledIdsOf(start);
     const ask: ChatMessage[] = [
       { role: "system", content: letterSystem() },
-      { role: "user", content: letterMessage(groups) },
+      { role: "user", content: letterMessage(groups, calledIds) },
     ];
     const key = keyOf(ask);
     const ids = groups.map((g) => g.group);
@@ -283,10 +300,10 @@ export async function runLetter(id: string, hooks: RunHooks = {}): Promise<Repor
       state,
       demo,
       calls,
-      issuesOf: (raw) => letterIssues(groups, linesFrom(raw, "groups", ids), dates),
+      issuesOf: (raw) => letterIssues(groups, linesFrom(raw, "groups", ids), dates, calledIds),
     });
-    const chosen = chooseLetter(groups, linesFrom(out.raw, "groups", ids), dates);
-    const final = finalLetterChecks(chosen.lines, groups, dates);
+    const chosen = chooseLetter(groups, linesFrom(out.raw, "groups", ids), dates, calledIds);
+    const final = finalLetterChecks(chosen.lines, groups, dates, calledIds);
     const letter: Letter = {
       lines: chosen.lines,
       checks: final.checks,
@@ -376,15 +393,30 @@ function merge(a: unknown, b: unknown): unknown {
 // ---------- A person's changes ----------
 
 /** Records that a person called the patient about the Critical results. */
-export async function recordCall(id: string, by: string, note: string): Promise<Report> {
-  return updateReport(id, (c) => {
+/**
+ * Records a call. "shown" is the Critical results' keys the person saw on the screen: when the Critical results are not
+ * those now (one was raised in another tab), nothing is recorded and the answer says so.
+ */
+export async function recordCall(id: string, by: string, note: string, shown?: string[]): Promise<{ report: Report; refused?: string }> {
+  let refused: string | undefined;
+  const report = await updateReport(id, (c) => {
+    if (readRunning(c)) {
+      refused = "The report is being read. Record the call when the read is done.";
+      return;
+    }
+    const now = criticalKeys(c);
+    if (shown && [...shown].sort().join("\n") !== now.join("\n")) {
+      refused = "The critical results changed since this page was loaded. Look at them again, then record the call.";
+      return;
+    }
     // The call covers the results that are Critical now, and every result an earlier call covered.
-    const covers = [...new Set([...(c.call?.covers ?? []), ...criticals(c).map(resultKey)])];
+    const covers = [...new Set([...(c.call?.covers ?? []), ...now])];
     if (c.call) c.earlierCalls = [...(c.earlierCalls ?? []), c.call];
     c.call = { by, at: new Date().toISOString(), note: note.trim().slice(0, 2000), covers };
     c.approved = undefined;
     if (c.letter) c.letter.facts = factsKey(c);
   });
+  return { report, refused };
 }
 
 /** Changes one result's status, with a reason. The lines about it switch to plain code's wording. */
@@ -393,7 +425,7 @@ export async function setOverride(id: string, rid: string, change: { status: Res
     const r = c.analysis?.results.find((x) => x.id === rid);
     if (!r || r.role !== "current") return;
     // A Critical is lowered only under the rule in lowerCriticalRefusal, checked here under the store's lock too.
-    if (change && lowerCriticalRefusal(c, r, change.status, change.reason)) return;
+    if (change && (lowerCriticalRefusal(c, r, change.status, change.reason) || inRangeRefusal(r, change.status))) return;
     const from = effective(r);
     if (r.status === "critical" || from === "critical" || change?.status === "critical")
       c.audit = [
@@ -411,6 +443,7 @@ export async function setOverride(id: string, rid: string, change: { status: Res
           called: called(c, r),
         },
       ];
+    if (readRunning(c)) return;
     if (change) r.override = { ...change, at: new Date().toISOString() };
     else delete r.override;
     refreshLines(c, r);
@@ -418,23 +451,23 @@ export async function setOverride(id: string, rid: string, change: { status: Res
   });
 }
 
+/** The ids of the current results a recorded call covers. */
+function calledIdsOf(c: Report): Set<string> {
+  return new Set(
+    current(c)
+      .filter((r) => called(c, r))
+      .map((r) => r.id),
+  );
+}
+
 /** After a status change: the care team line and the letter line for that group are plain code's again. */
 function refreshLines(c: Report, r: LabResult) {
   const t = c.analysis!.team.find((l) => l.about === r.id);
   if (t) Object.assign(t, { text: fallbackTeam(r), fallback: true, edited: undefined });
-  if (letterBlocked(c)) {
-    c.letter = undefined;
-    return;
-  }
-  if (!c.letter) return;
-  const now = current(c);
-  const groups = groupsOf(now);
-  const line = c.letter.lines.find((l) => l.about === r.group);
-  const g = groups.find((x) => x.group === r.group);
-  if (line && g) Object.assign(line, { text: fallbackGroup(g.results), fallback: true, edited: undefined });
-  // The changed group's line is plain code's again, written from the new status: the letter matches the facts.
-  c.letter.facts = factsKey(c);
-  recheck(c);
+  // Any status change by hand throws the whole letter away, with its approval: no line written from the old facts stays.
+  // The letter is drafted again from the new statuses ("Draft the letter").
+  c.letter = undefined;
+  c.approved = undefined;
 }
 
 /** A person rewrites one letter line. It is checked again, and any problem is shown, but a person's words stand. */
@@ -452,7 +485,7 @@ export async function editLine(id: string, group: string, text: string, by: stri
 function recheck(c: Report) {
   if (!c.letter || !c.analysis) return;
   const groups = groupsOf(current(c));
-  const final = finalLetterChecks(c.letter.lines, groups, [c.analysis.collected]);
+  const final = finalLetterChecks(c.letter.lines, groups, [c.analysis.collected], calledIdsOf(c));
   c.letter.checks = final.checks;
   c.letter.grade = final.grade;
 }

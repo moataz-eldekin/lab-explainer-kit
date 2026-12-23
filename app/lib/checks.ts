@@ -15,6 +15,7 @@
  */
 import { allTestNames, normName, testInfo } from "./catalog";
 import { UNIT_RE } from "./labs";
+import { claimFit } from "./fit";
 import { effective } from "./status";
 import type { CheckId, CheckResult, Issue, LabResult, Line } from "./types";
 
@@ -22,6 +23,8 @@ export const CHECK_LABELS: Record<CheckId, string> = {
   numbers: "Every number is in the results",
   named: "Every result that is not normal is named",
   status: "No result gets the wrong status",
+  range: "Every word about a range matches the value and the printed range",
+  action: "Says no one did anything the record does not show",
   invented: "No test is named that is not in the results",
   trend: "Trend words match the earlier report",
   diagnosis: "No diagnosis or cause",
@@ -114,12 +117,20 @@ const STATUS_SAYS: Record<string, RegExp> = {
   high: /\b(?:high|higher|above)\b/i,
   low: /\b(?:low|lower|below)\b/i,
   abnormal:
-    /\b(?:not the (?:usual|expected)|not what the lab expects|differ\w*|outside|positive|reactive|found|showed|shows|detected|present|trace|small|moderate|large|1\+|2\+|3\+|4\+|abnormal|unusual|not usual)\b/i,
+    /\b(?:not the (?:usual|expected)|not the result the lab expects|not what the lab expects|differ\w*|outside|positive|reactive|found|showed|shows|detected|present|trace|small|moderate|large|1\+|2\+|3\+|4\+|abnormal|unusual|not usual)\b/i,
   normal: /\b(?:inside|within|in the (?:usual|normal|lab'?s?) range|in range|usual range|normal|expected)\b/i,
   not_ready: /\b(?:not ready|not back|pending|not done|not finished|new sample|another sample|redo|re-?done|again|repeat\w*|could not|couldn'?t|cancel\w*|still working|in progress|waiting)\b/i,
   look: /\b(?:check\w*|review\w*|look\w* (?:at|over|into)|confirm\w*|going over|will (?:tell|let) you)\b/i,
   critical: /\b(?:called|call|spoke|talked|critical|very high|very low|far (?:above|below|outside))\b/i,
 };
+/** Range claims, for the check against the numbers. "No range is printed" is the one sentence about no range that is allowed. */
+const RANGE_NOUN = String.raw`(?:range|ranges|limits?|reference interval|normal values?)`;
+const RANGE_INSIDE = new RegExp(String.raw`\b(?:inside|within|in)\s+(?:the\s+|your\s+|its\s+)?(?:[\w']+\s+){0,3}${RANGE_NOUN}\b|\bin range\b|\bin the normal\b`, "i");
+const RANGE_ABOVE = new RegExp(String.raw`\b(?:above|higher than|over|exceeds?|exceeding)\s+(?:the\s+|your\s+|its\s+)?(?:[\w']+\s+){0,3}${RANGE_NOUN}\b`, "i");
+const RANGE_BELOW = new RegExp(String.raw`\b(?:below|lower than|under|beneath)\s+(?:the\s+|your\s+|its\s+)?(?:[\w']+\s+){0,3}${RANGE_NOUN}\b`, "i");
+const RANGE_OUTSIDE = new RegExp(String.raw`\b(?:outside(?:\s+of)?|out of)\s+(?:the\s+|your\s+|its\s+)?(?:[\w']+\s+){0,3}${RANGE_NOUN}\b`, "i");
+const RANGE_WORD = new RegExp(String.raw`\b${RANGE_NOUN}\b`, "i");
+const NO_RANGE_SAID = /\bno (?:reference )?range (?:is|was) printed(?: on (?:your|the|this) report)?\.?/gi;
 /** Words that say a status. Used to catch the wrong status on a result. */
 const SAYS_HIGH = /\b(?:high|higher|above|elevated|raised)\b/i;
 const SAYS_LOW = /\b(?:low|lower|below|decreased|reduced)\b/i;
@@ -128,6 +139,12 @@ const SAYS_IN_RANGE =
   /\b(?:inside|within|in)\s+(?:the\s+)?(?:lab(?:'?s|\s+s)?\s+)?(?:usual\s+|normal\s+|expected\s+|reference\s+)?(?:range|limits)\b|\bnormal\b(?!\s+(?:range|limits))|\bas expected\b|\bwhat the lab expects\b/i;
 const SAYS_CRITICAL = /\b(?:critical|very high|very low|panic|dangerous\w*)\b/i;
 const SAYS_NOT_READY = /\b(?:not ready|not back|pending|not done|not finished|cancel\w*)\b/i;
+/** A claim that a person called, told or reached someone. Quoted page text is read past before this is checked. */
+const CALL_CLAIM =
+  /\b(?:called|calling|phoned|telephoned|rang|spoke|spoken|talked|told|notified|informed|contacted|paged|messaged|texted|e-?mailed|alerted|read back|aware|voicemail|left (?:a )?message|reached (?:you|the patient|patient|them|him|her|(?:the )?family|(?:the )?provider|(?:the )?doctor|dr))\b|\bcalls? (?:was|were|has been|have been|is|are) (?:made|placed|completed|done)\b/i;
+/** A claim that something was done or arranged: a test ordered, a redraw, a visit booked. */
+const DONE_CLAIM =
+  /\b(?:ordered|re-?ordered|scheduled|rescheduled|arranged|booked|referred|redrawn|re-?drawn|recollected|re-?collected|retested|re-?tested|repeated|redone|re-done|followed up|taken care of|handled|addressed|(?:was|were|has been|have been|is being|are being) (?:done|sent|set up|drawn))\b/i;
 
 /** Splits text into sentences. Decimal points and "Dr." do not end a sentence. */
 export function sentences(text: string): string[] {
@@ -161,6 +178,21 @@ export function named(text: string, results: LabResult[]): LabResult[] {
   return results.filter((r) => namesFor(r).some((n) => has(t, n)));
 }
 
+/**
+ * Which results a piece of text names, where a longer name wins its spot: "HDL cholesterol" names HDL cholesterol only, not
+ * total cholesterol as well. Used where a claim is tied to the results it names (calls, ranges).
+ */
+export function namedExactly(text: string, results: LabResult[]): LabResult[] {
+  const t = flat(text);
+  const spans = results.map((r) =>
+    namesFor(r).flatMap((n) => {
+      const re = new RegExp(`(?<=^|[^a-z0-9])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[\\s-]+")}(?=$|[^a-z0-9])`, "gi");
+      return [...t.matchAll(re)].map((m) => [m.index!, m.index! + m[0].length] as [number, number]);
+    }),
+  );
+  return results.filter((_, i) => spans[i].some(([a, b]) => !spans.some((other, j) => j !== i && other.some(([c, d]) => c <= a && d >= b && d - c > b - a))));
+}
+
 /** Test names in the text that are not any of these results. Longest names first, each spot used once. */
 export function otherTests(text: string, results: LabResult[]): string[] {
   let t = flat(text);
@@ -191,6 +223,7 @@ export function allowedNumbers(results: LabResult[], extraDates: Array<string | 
   const dates = [...extraDates];
   for (const r of results) {
     addAll(r.value);
+    addAll(r.unit);
     addAll(r.range);
     addAll(r.trend?.earlier);
     dates.push(r.collected, r.trend?.earlierDate ?? null, r.trend?.date ?? null);
@@ -250,10 +283,11 @@ function withoutNames(text: string): string {
   return t;
 }
 
-export type LineInput = { line: Line; results: LabResult[]; part: "letter" | "team"; dates?: Array<string | null> };
+/** `calledIds`: the ids of the results a recorded call covers. Only those may be said, in the letter, to have been called about. */
+export type LineInput = { line: Line; results: LabResult[]; part: "letter" | "team"; dates?: Array<string | null>; calledIds?: ReadonlySet<string> };
 
 /** Every check on one line. Returns the issues found. */
-export function checkLine({ line, results, part, dates = [] }: LineInput): Issue[] {
+export function checkLine({ line, results, part, dates = [], calledIds = new Set() }: LineInput): Issue[] {
   const issues: Issue[] = [];
   const add = (check: CheckId, text: string) => issues.push({ check, text, about: line.about, part });
   const text = line.text.trim();
@@ -330,6 +364,66 @@ export function checkLine({ line, results, part, dates = [] }: LineInput): Issue
     if (wrong.length) add("status", `"${s.slice(0, 80)}" says ${wrong.join(", ")} about ${about.map((r) => `${plainName(r)} (${statusWord(effective(r))})`).join(", ")}.`);
   }
 
+  // Claims about a range, against the numbers. A clause that says inside, above, below or outside a range, or mentions a range
+  // at all, is allowed only when each result it is about has a printed range and the value sits on that side of it. The
+  // results a clause is about: the ones it names, else the ones named just before it in the line, else every result of the line.
+  {
+    let last: LabResult[] = [];
+    for (const s of sents) {
+      for (const clause0 of s.replace(/"[^"]*"|\u201c[^\u201d]*\u201d/g, " ").split(/[,;:]|\s(?:and|but|while|whereas)\s/i)) {
+        const here = namedExactly(clause0, results);
+        if (here.length) last = here;
+        const clause = clause0.replace(NO_RANGE_SAID, " ");
+        const claims: Array<[RegExp, (f: string) => boolean, string]> = [
+          [RANGE_INSIDE, (f) => f === "inside", "inside the range"],
+          [RANGE_ABOVE, (f) => f === "above", "above the range"],
+          [RANGE_BELOW, (f) => f === "below", "below the range"],
+          [RANGE_OUTSIDE, (f) => f === "above" || f === "below", "outside the range"],
+          [RANGE_WORD, (f) => f !== "none", "a range"],
+        ];
+        const about = last.length ? last : results;
+        for (const [re, ok, what] of claims) {
+          if (!re.test(clause)) continue;
+          const bad = about.filter((r) => !ok(claimFit(r)));
+          if (bad.length)
+            add(
+              "range",
+              `"${clause.trim().slice(0, 80)}" says ${what}, but ${bad
+                .map(
+                  (r) =>
+                    `${plainName(r)} ${r.value ?? ""}${claimFit(r) === "none" ? " has no printed range" : ` is ${claimFit(r) === "unknown" ? "not placed by the numbers against" : claimFit(r)} ${claimFit(r) === "unknown" ? "" : "the range "}(${r.range})`}`,
+                )
+                .join(", ")}.`,
+            );
+          break;
+        }
+      }
+    }
+  }
+
+  // Claims that someone did something. The care team's lines make none: the screen shows the call state from the record,
+  // so a line written before a call never goes stale. In the letter the only claim allowed is a recorded call, about Critical
+  // results that call covers (named in the sentence, or in the one before it). Quoted page text is read past.
+  for (let i = 0; i < sents.length; i++) {
+    const s = sents[i].replace(/"[^"]*"|\u201c[^\u201d]*\u201d/g, " ");
+    const short = sents[i].slice(0, 80);
+    const done = s.match(DONE_CLAIM);
+    if (done) {
+      add("action", `"${short}" says "${done[0]}". Lines must not say anything was done or arranged.`);
+      continue;
+    }
+    const call = s.match(CALL_CLAIM);
+    if (!call) continue;
+    if (part === "team") {
+      add("action", `"${short}" says "${call[0]}". The care team's lines must not say anyone was called or told: the screen shows the recorded call.`);
+      continue;
+    }
+    const here = namedExactly(sents[i], results);
+    const about = here.length ? here : i > 0 ? namedExactly(sents[i - 1], results) : [];
+    const ok = about.length > 0 && about.every((r) => effective(r) === "critical" && calledIds.has(r.id));
+    if (!ok) add("action", `"${short}" says "${call[0]}", but no recorded call covers ${about.length ? about.map((r) => plainName(r)).join(", ") : "a result named there"}.`);
+  }
+
   // trend
   for (const s of sents) {
     const about = named(s, results);
@@ -371,8 +465,8 @@ export function statusWord(s: string): string {
 export function summarize(issues: Issue[], part: "letter" | "team", grade?: number): CheckResult[] {
   const ids: CheckId[] =
     part === "letter"
-      ? ["numbers", "named", "status", "invented", "trend", "diagnosis", "advice", "reassurance", "reading", "length"]
-      : ["numbers", "named", "status", "invented", "trend", "diagnosis", "advice", "length"];
+      ? ["numbers", "named", "status", "range", "action", "invented", "trend", "diagnosis", "advice", "reassurance", "reading", "length"]
+      : ["numbers", "named", "status", "range", "action", "invented", "trend", "diagnosis", "advice", "length"];
   return ids.map((id) => {
     const mine = issues.filter((i) => i.check === id);
     let detail = mine.length ? mine.map((i) => i.text).join(" ") : "Passed.";

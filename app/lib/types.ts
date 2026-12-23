@@ -180,7 +180,7 @@ export type Line = {
   edited?: { by: string; at: string };
 };
 
-export type CheckId = "numbers" | "named" | "invented" | "status" | "trend" | "diagnosis" | "advice" | "reassurance" | "reading" | "length";
+export type CheckId = "numbers" | "named" | "invented" | "status" | "range" | "action" | "trend" | "diagnosis" | "advice" | "reassurance" | "reading" | "length";
 export type Issue = { check: CheckId; text: string; about?: string; part?: "letter" | "team" };
 export type CheckResult = { id: CheckId; label: string; pass: boolean; detail: string };
 

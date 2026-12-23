@@ -14,6 +14,7 @@
 import sharp from "sharp";
 import { createWorker, type Worker } from "tesseract.js";
 import { MAX_PAGES, MIN_TEXT_CHARS, RENDER_DPI, TESSDATA_DIR } from "./config";
+import { allTestNames, normName } from "./catalog";
 import type { Page } from "./types";
 
 export type Ingested = { pages: Page[]; images: Map<number, Buffer> };
@@ -102,19 +103,27 @@ const body = (t: string) =>
       .join("\n"),
   );
 
+/** True when the text names a test the app knows ("potassium", "TSH"). */
+function namesATest(t: string): boolean {
+  const n = ` ${normName(t)} `;
+  return allTestNames().some((x) => x.name.length >= 2 && n.includes(` ${x.name} `));
+}
+
 /** Blank pages, and repeats of an earlier page (word for word once fax and copy stamps are left out). Plain code. */
 export function markPages(pages: Page[]): Page[] {
   const seen = new Map<string, number>();
   const seenBody = new Map<string, number>();
   return pages.map((p) => {
     const t = norm(p.text);
-    if (t.length < 20 || (t.length < 250 && /intentionally (left )?blank/.test(t))) return { ...p, status: "blank", note: "No clinical text on this page." };
+    // A page with any digit or any test name is never blank ("POTASSIUM 6.9 HH"): it is read like the others.
+    if (!/\d/.test(t) && !namesATest(t) && (t.length < 20 || (t.length < 250 && /intentionally (left )?blank/.test(t))))
+      return { ...p, status: "blank", note: "No clinical text on this page. Look at it and tick it." };
     const first = seen.get(t);
-    if (first && t.length > 100) return { ...p, status: "duplicate", duplicateOf: first, note: `Word for word the same as page ${first}. Not read again.` };
+    if (first && t.length > 100) return { ...p, status: "duplicate", duplicateOf: first, note: `Word for word the same as page ${first}. Not read again. Look at it and tick it.` };
     seen.set(t, p.n);
     const b = body(p.text);
     const same = seenBody.get(b);
-    if (same && b.length > 200) return { ...p, status: "duplicate", duplicateOf: same, note: `The same as page ${same} apart from the fax or copy stamp. Not read again.` };
+    if (same && b.length > 200) return { ...p, status: "duplicate", duplicateOf: same, note: `The same as page ${same} apart from the fax or copy stamp. Not read again. Look at it and tick it.` };
     if (!seenBody.has(b)) seenBody.set(b, p.n);
     return p;
   });

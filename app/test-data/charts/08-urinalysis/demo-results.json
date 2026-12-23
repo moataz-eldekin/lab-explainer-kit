@@ -206,63 +206,63 @@
   }
  },
  "lines": {
-  "e56a38ab6a0eeb04": {
+  "f585c8c0c749a942": {
    "results": [
     {
      "id": "R1",
-     "text": "Color: Yellow, range Yellow, within range."
+     "text": "Color: Yellow (range: Yellow), within range."
     },
     {
      "id": "R2",
-     "text": "Clarity: Clear, range Clear, within range."
+     "text": "Clarity: Clear (range: Clear), within range."
     },
     {
      "id": "R3",
-     "text": "Specific Gravity: 1.020, range 1.005-1.030, within range."
+     "text": "Specific Gravity: 1.020 (range: 1.005-1.030), within range."
     },
     {
      "id": "R4",
-     "text": "pH: 6.0, range 5.0-8.0, within range."
+     "text": "pH: 6.0 (range: 5.0-8.0), within range."
     },
     {
      "id": "R5",
-     "text": "Protein in urine: Trace, range Negative, outside expected."
+     "text": "Protein in the urine: Trace (range: Negative), outside expected."
     },
     {
      "id": "R6",
-     "text": "Sugar in urine: Negative, range Negative, within range."
+     "text": "Sugar in the urine: Negative (range: Negative), within range."
     },
     {
      "id": "R7",
-     "text": "Ketones in urine: Negative, range Negative, within range."
+     "text": "Ketones in the urine: Negative (range: Negative), within range."
     },
     {
      "id": "R8",
-     "text": "Blood in urine: Negative, range Negative, within range."
+     "text": "Blood in the urine: Negative (range: Negative), within range."
     },
     {
      "id": "R9",
-     "text": "Nitrite in urine: Negative, range Negative, within range."
+     "text": "Nitrite in the urine: Negative (range: Negative), within range."
     },
     {
      "id": "R10",
-     "text": "White cells in urine (leukocyte esterase): 1+, range Negative, outside expected."
+     "text": "White cells in the urine (leukocyte esterase): 1+ (range: Negative), outside expected."
     },
     {
      "id": "R11",
-     "text": "PSA: 1.8 ng/mL, range 0.0-4.0 ng/mL, within range."
+     "text": "PSA: 1.8 ng/mL (range: 0.0-4.0), within range."
     },
     {
      "id": "R12",
-     "text": "Creatinine: 0.98 mg/dL, range 0.70-1.30 mg/dL, within range."
+     "text": "Creatinine: 0.98 mg/dL (range: 0.70-1.30), within range."
     },
     {
      "id": "R13",
-     "text": "Kidney filter rate (eGFR): >60 mL/min/1.73m2, range >59 mL/min/1.73m2, within range."
+     "text": "Kidney filter rate (eGFR): >60 mL/min/1.73m2 (range: >59), within range."
     }
    ]
   },
-  "1813c21ed7cfb3be": {
+  "5d05f968560249c2": {
    "groups": [
     {
      "group": "kidney",

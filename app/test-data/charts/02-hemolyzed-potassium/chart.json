@@ -1,6 +1,6 @@
 {
   "title": "CMP with a hemolyzed potassium",
-  "description": "Potassium 6.1 from a hemolyzed sample is Not ready, not Critical. ALT is high. Page 2 is a scan.",
+  "description": "Potassium 6.1 from a hemolyzed sample is Critical: it is past the sample critical limit, and the sample problem does not lower that. ALT is high. Page 2 is a scan.",
   "patient": {
     "name": "Kenneth Okafor",
     "dob": "1971-07-02",

@@ -4,6 +4,7 @@
  * No LOINC codes: the app does not guess codes. Add them from your lab interface.
  * Plain code, no Sully call. Nothing is sent anywhere: the file is for your EHR.
  */
+import { rangeFit } from "./fit";
 import { parseRange } from "./labs";
 import { current, effective } from "./status";
 import type { LabResult, Report } from "./types";
@@ -53,7 +54,7 @@ export function toFhirBundle(rep: Report) {
 
 function observation(r: LabResult, subject: { reference: string; display: string }, rep: Report) {
   const st = effective(r);
-  const words = `${r.statusWords ?? ""} ${r.comment ?? ""} ${r.why}`;
+  const words = `${r.value ?? ""} ${r.statusWords ?? ""} ${r.comment ?? ""} ${r.why}`;
   const status =
     /cancel|not performed/i.test(words) && st === "not_ready"
       ? "cancelled"
@@ -89,7 +90,19 @@ function observation(r: LabResult, subject: { reference: string; display: string
   const interp = interpretation(r, st);
   // The code and its display follow HL7 ("N", "Normal"). The text is the app's own word: "In range" means only inside the
   // range printed on this report.
-  if (interp) res.interpretation = [{ coding: [{ system: V3, ...interp }], text: interp.code === "N" ? "In range (inside the range printed on this report)" : interp.display }];
+  // The text never claims a side the numbers do not show: a status a person set with no printed range says so.
+  const fit = rangeFit(r, { sex: rep.patient.sex, age: rep.patient.age });
+  const byPerson = r.override ? `set by ${r.override.by}` : "";
+  const text = !interp
+    ? ""
+    : fit === "none" && r.override
+      ? `${interp.code === "N" ? "In range" : interp.display} (${byPerson}; no range is printed on this report)`
+      : interp.code === "N"
+        ? fit === "inside"
+          ? "In range (inside the range printed on this report)"
+          : `In range (${byPerson || "set by plain code"})`
+        : interp.display;
+  if (interp) res.interpretation = [{ coding: [{ system: V3, ...interp }], text }];
   res.note = [
     { text: r.why },
     ...(r.override ? [{ text: `Status changed by ${r.override.by}: ${r.override.reason}` }] : []),

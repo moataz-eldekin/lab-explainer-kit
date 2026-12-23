@@ -276,87 +276,87 @@
   }
  },
  "lines": {
-  "dbdabda5acdf8674": {
+  "2f746a5940eb36b2": {
    "results": [
     {
      "id": "R1",
-     "text": "Sodium 141 mmol/L (range 136-145). Needs review; specimen hemolyzed noted on page."
+     "text": "Sodium 141 mmol/L (136-145), needs review, specimen hemolyzed."
     },
     {
      "id": "R2",
-     "text": "Potassium 6.1 mmol/L (range 3.5-5.1). Critical; care team has called patient."
+     "text": "Potassium 6.1 mmol/L (3.5-5.1), critical."
     },
     {
      "id": "R3",
-     "text": "Chloride 102 mmol/L (range 98-107). Needs review; specimen hemolyzed noted on page."
+     "text": "Chloride 102 mmol/L (98-107), needs review, specimen hemolyzed."
     },
     {
      "id": "R4",
-     "text": "Carbon dioxide 26 mmol/L (range 22-29). Needs review; specimen hemolyzed noted on page."
+     "text": "Carbon dioxide 26 mmol/L (22-29), needs review, specimen hemolyzed."
     },
     {
      "id": "R5",
-     "text": "Urea nitrogen 14 mg/dL (range 8-23). Needs review; specimen hemolyzed noted on page."
+     "text": "Urea nitrogen 14 mg/dL (8-23), needs review, specimen hemolyzed."
     },
     {
      "id": "R6",
-     "text": "Creatinine 1.04 mg/dL (range 0.70-1.30). Needs review; specimen hemolyzed noted on page."
+     "text": "Creatinine 1.04 mg/dL (0.70-1.30), needs review, specimen hemolyzed."
     },
     {
      "id": "R7",
-     "text": "Glucose 88 mg/dL (range 70-99). Needs review; specimen hemolyzed noted on page."
+     "text": "Glucose 88 mg/dL (70-99), needs review, specimen hemolyzed."
     },
     {
      "id": "R8",
-     "text": "Calcium 9.6 mg/dL (range 8.6-10.3). Needs review; specimen hemolyzed noted on page."
+     "text": "Calcium 9.6 mg/dL (8.6-10.3), needs review, specimen hemolyzed."
     },
     {
      "id": "R9",
-     "text": "Albumin 4.3 g/dL (range 3.5-5.2). Needs review; specimen hemolyzed noted on page."
+     "text": "Albumin 4.3 g/dL (3.5-5.2), needs review, specimen hemolyzed."
     },
     {
      "id": "R10",
-     "text": "Total protein 7.1 g/dL (range 6.0-8.3). Needs review; specimen hemolyzed noted on page."
+     "text": "Total protein 7.1 g/dL (6.0-8.3), needs review, specimen hemolyzed."
     },
     {
      "id": "R11",
-     "text": "ALT 64 U/L (range 7-52). Needs review; specimen hemolyzed noted on page."
+     "text": "ALT 64 U/L (7-52), needs review, specimen hemolyzed."
     },
     {
      "id": "R12",
-     "text": "AST 35 U/L (range 10-40). Needs review; specimen hemolyzed noted on page."
+     "text": "AST 35 U/L (10-40), needs review, specimen hemolyzed."
     },
     {
      "id": "R13",
-     "text": "Alkaline phosphatase 88 U/L (range 40-129). Needs review; specimen hemolyzed noted on page."
+     "text": "Alkaline phosphatase 88 U/L (40-129), needs review, specimen hemolyzed."
     },
     {
      "id": "R14",
-     "text": "Bilirubin 0.7 mg/dL (range 0.1-1.2). Needs review; specimen hemolyzed noted on page."
+     "text": "Bilirubin 0.7 mg/dL (0.1-1.2), needs review, specimen hemolyzed."
     },
     {
      "id": "R15",
-     "text": "WBC 7.2 K/uL (range 4.0-10.5). Needs review; specimen hemolyzed noted on page."
+     "text": "WBC 7.2 K/uL (4.0-10.5), needs review, specimen hemolyzed."
     },
     {
      "id": "R16",
-     "text": "Hemoglobin 15.1 g/dL (range 13.5-17.5). Needs review; specimen hemolyzed noted on page."
+     "text": "Hemoglobin 15.1 g/dL (13.5-17.5), needs review, specimen hemolyzed."
     },
     {
      "id": "R17",
-     "text": "Hematocrit 44.6% (range 39.0-50.0). Needs review; specimen hemolyzed noted on page."
+     "text": "Hematocrit 44.6% (39.0-50.0), needs review, specimen hemolyzed."
     },
     {
      "id": "R18",
-     "text": "Platelet count 212 K/uL (range 150-400). Needs review; specimen hemolyzed noted on page."
+     "text": "Platelet count 212 K/uL (150-400), needs review, specimen hemolyzed."
     }
    ]
   },
-  "7be67ed055dd228f": {
+  "52c22e2e73e0b762": {
    "groups": [
     {
      "group": "salts",
-     "text": "Your potassium was 6.1, which is higher than the lab's usual range. Your care team called you about this result. Your care team is checking your sodium, chloride, carbon dioxide, and calcium."
+     "text": "Your care team called you about your potassium. Your care team is checking your sodium. Your care team is checking your chloride. Your care team is checking your carbon dioxide. Your care team is checking your calcium."
     },
     {
      "group": "kidney",
@@ -368,7 +368,7 @@
     },
     {
      "group": "liver",
-     "text": "Your ALT, a liver enzyme, was 64, which is higher than the lab's usual range. Your care team is checking this result. Your care team is checking your albumin, total protein, AST, alkaline phosphatase, and bilirubin."
+     "text": "Your care team is checking your ALT, a liver enzyme. Your care team is checking your albumin, total protein, AST, alkaline phosphatase, and bilirubin."
     },
     {
      "group": "counts",

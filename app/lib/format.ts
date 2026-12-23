@@ -1,9 +1,8 @@
 import { letterBlocked } from "./status";
 import type { Report } from "./types";
 
-export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
-}
+// Stored times (calls, ticks, approvals) are shown with <LocalTime> in components/LocalDay.tsx, never formatted here: the
+// server's time zone and the browser's differ, and React would report a hydration error.
 
 /** "2026-08-14" -> "Aug 14, 2026" (no time zone shift). */
 export function formatDay(day: string): string {

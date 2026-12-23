@@ -164,11 +164,11 @@
   }
  },
  "lines": {
-  "a8a91ae3f73b13d9": {
+  "372bf4318053b74e": {
    "results": [
     {
      "id": "R1",
-     "text": "TSH 4.21 uIU/mL, range 0.45-4.50, needs review \u2014 lab flagged H but value is inside range."
+     "text": "TSH 4.21 uIU/mL, range 0.45-4.50, needs review; lab flagged H but value is inside range."
     },
     {
      "id": "R2",
@@ -176,7 +176,7 @@
     },
     {
      "id": "R3",
-     "text": "Vitamin B12 412 pg/mL, no printed range, needs review \u2014 no range printed."
+     "text": "Vitamin B12 412 pg/mL, needs review; no range is printed."
     },
     {
      "id": "R4",
@@ -208,7 +208,7 @@
     }
    ]
   },
-  "6624e61b3169c43d": {
+  "3dc65faa047c7ea7": {
    "groups": [
     {
      "group": "salts",
@@ -220,15 +220,15 @@
     },
     {
      "group": "sugar",
-     "text": "Your blood sugar (glucose) was 104, which is higher than the lab's usual range."
+     "text": "Your blood sugar (glucose) was higher than the lab's usual range."
     },
     {
      "group": "thyroid",
-     "text": "Your care team is checking this result: TSH, a thyroid test. Your free T4, a thyroid hormone, was inside the lab's usual range."
+     "text": "Your care team is checking this result for TSH, a thyroid test. Your free T4, a thyroid hormone, was inside the lab's usual range."
     },
     {
      "group": "vitamins",
-     "text": "Your care team is checking this result: vitamin B12. Your vitamin D and ferritin were inside the lab's usual range."
+     "text": "Your care team is checking this result for vitamin B12. Your vitamin D and ferritin were inside the lab's usual range."
     }
    ]
   }

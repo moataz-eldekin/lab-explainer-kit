@@ -136,11 +136,11 @@
   }
  },
  "lines": {
-  "148c0d2790b0a6e2": {
+  "1b87f27c4d2886fb": {
    "results": [
     {
      "id": "R1",
-     "text": "Blood sugar (glucose) 5.4 mmol/L, printed range 70-99 mg/dL \u2014 needs review: value unit (mmol/L) and range unit (mg/dL) mismatch."
+     "text": "Blood sugar (glucose) 5.4 mmol/L, printed range 70-99 mg/dL, needs review: value in mmol/L but range in mg/dL."
     },
     {
      "id": "R2",
@@ -164,7 +164,7 @@
     },
     {
      "id": "R7",
-     "text": "Hepatitis C antibody Reactive, printed range Non-reactive, outside range."
+     "text": "Hepatitis C antibody Reactive, printed range Non-reactive."
     },
     {
      "id": "R8",
@@ -172,7 +172,7 @@
     }
    ]
   },
-  "3f254c266bc068d9": {
+  "0fdc02bca18c8f68": {
    "groups": [
     {
      "group": "sugar",
@@ -188,7 +188,7 @@
     },
     {
      "group": "other",
-     "text": "Your hepatitis C antibody is not the result the lab expects."
+     "text": "Your hepatitis C antibody was not the result the lab expects."
     }
    ]
   }

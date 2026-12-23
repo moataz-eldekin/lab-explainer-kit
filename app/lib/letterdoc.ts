@@ -4,6 +4,7 @@
  */
 import type { TestNames } from "./catalog";
 import { longDay } from "./format";
+import { claimFit, NO_RANGE } from "./fit";
 import { called, effective } from "./status";
 import type { LabResult, Line, Report } from "./types";
 
@@ -33,6 +34,22 @@ export const MEANS: Record<string, string> = {
   not_ready: "Not ready yet",
   look: "Your care team is checking it",
 };
+
+/**
+ * What a result means, for the table. A phrase about the range only when the value and the printed range agree with it;
+ * with no printed range, only the decision a person stored.
+ */
+export function meansOf(r: LabResult, isCalled: boolean): string {
+  const st = effective(r);
+  const f = claimFit(r);
+  const none = f === "none" ? ` ${NO_RANGE.replace(/\.$/, "")}` : "";
+  if (st === "critical") return isCalled ? MEANS.critical : MEANS.critical_uncalled;
+  if (st === "normal") return f === "inside" ? MEANS.normal : r.override ? `Your care team reviewed this result.${none}` : MEANS.look;
+  if (st === "high") return f === "above" ? MEANS.high : `Your care team marked this result high.${none}`;
+  if (st === "low") return f === "below" ? MEANS.low : `Your care team marked this result low.${none}`;
+  if (st === "abnormal" && r.override && f === "none") return `Your care team marked this result as not the usual result.${none}`;
+  return MEANS[st];
+}
 
 export const plainOf = (r: LabResult, info: TestNames) => (r.key && info.tests[r.key]?.plain) || r.test;
 
@@ -70,7 +87,7 @@ export function letterDoc(input: {
       test: capital(plainOf(r, info)),
       result: effective(r) === "not_ready" ? "Not ready" : [r.value, r.unit].filter(Boolean).join(" ") || "None",
       range: r.range ?? "None printed",
-      means: effective(r) === "critical" && !called({ call: input.call }, r) ? MEANS.critical_uncalled : MEANS[effective(r)],
+      means: meansOf(r, called({ call: input.call }, r)),
     })),
     personalNote: input.personalNote?.trim() || undefined,
     measures,

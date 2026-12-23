@@ -16,7 +16,7 @@ Until round 5 the status "In range" was called "Normal". The code keeps the key 
 
 **The 45 of 80 that differ from the keys all went to a person, on purpose.** A note anywhere in a report sends every result in it to a person: the lab's call note on Rosa's report (12), the hemolysis note on Kenneth's (17), "CORRECTED RESULT" on Aisha's (5), "Report status: Preliminary" on Helen's (5), and a second MRN on Daniel's (6). Aisha's scanned hematocrit is also still read by OCR as "SSP 3".
 
-**Offline tests** (`npm test`, no keys, no cost): 3,635 checks and 40 full pages run three ways, all passing.
+**Offline tests** (`npm test`, no keys, no cost): 5,394 checks and 40 full pages run three ways, all passing.
 
 | Suite | Checks | What it covers |
 |---|---|---|
@@ -24,9 +24,38 @@ Until round 5 the status "In range" was called "Normal". The code keeps the key 
 | `tests/adversarial.ts` | 847 | 655 lines written to fool the app that must not come out In range, and 192 everyday lines that must |
 | `tests/probes.ts` to `tests/probes5.ts` | 272, 353, 345, 976, 479 | The five probe rounds below |
 | `tests/lines.ts` | 23 | The list of lines the app did not use, and the tick per page on the server |
-| `tests/final.ts` | 40 pages, 3 ways | The final probe: no wrong In range, no softened Critical, no lost row, every danger caught, no false Critical on a clean page, and at least 24 clean results In range |
+| `tests/final.ts` | 40 pages, 3 ways | The final probe: no wrong In range, no softened Critical, no lost row, every danger caught, no false Critical on a clean page. Since round 8 there is no floor for clean results In range as printed: the true number is 0 of 185 |
 | `tests/extra.ts` | 22 | The final single probes, with two known limits asserted as limits |
 | `tests/guards.ts` | 42 | The approval guards: call coverage, the approval race, stale drafts, left-out pages, rereads, the draft line, FHIR status, lowering a Critical, a garbled name |
+| `tests/round8.ts` | 1,759 | Round 8: the recheck's 229 letterhead lines, blank and repeated pages, two MRNs on one page, 30 false claims that someone did something blocked and 17 honest lines allowed, the stored record (CSV, the call's covers, reads that run while a person works), words about a range against the numbers for every status with and without a range, every check on plain code's own lines for every sample and every status, and every recorded reply |
+
+## Round 8: "already called", and the last recheck
+
+**Found while preparing the video.** A live run wrote a care-team line that said "Potassium 6.8 mmol/L (3.5-5.1), critical; care team has already called the patient" when no call was recorded. The cause was one fixed phrase: the facts M1 got for every Critical said "the care team has already called the patient about it", before any call. Now:
+
+- The care team's lines never mention calls. The screen shows the call state from plain code, so a line written before a call never goes stale.
+- The letter's facts say "no call to the patient is recorded yet" unless a recorded call covers that result.
+- A plain-code check blocks any line that says someone was called, phoned, told, notified, informed, contacted, reached or is aware, or that anything was done or arranged (a redraw ordered, a repeat scheduled), unless the record holds it. In the letter the only claim allowed is the recorded call. One rewrite, then plain code's line. 30 false lines are blocked and 17 honest lines are allowed in the tests, with no call, a call that covers another result, a call that covers this one, and a status changed after the call.
+
+**Every fixed phrase that says a person did something,** checked against the stored record: the letter facts and plain code's letter line (fixed: they now depend on `called()`), the care team facts and lines (fixed: no call words at all), the CSV "Call recorded" column (fixed: it showed a call for a Critical the call did not cover; now it shows the call that covered that result, or "No"), the letter table's "We called you about this", the print view's refusal, "Copy text", the call box on the review page, the worklist's next step, "(changed by a clinician)" on a team line, and the FHIR conclusion ("approved by"). The last six already read the stored call, override or approval.
+
+**The recheck of the final code** found 4 blockers and 5 fixes, all fixed in this round:
+
+1. **Letterhead let dangerous lines through.** Any line made of lab words passed ("DO NOT USE FOR MEDICAL DECISIONS", "WITHDRAWN PATHOLOGY REPORT"), any ID with a digit passed ("Report: 88301-DRAFT"), and names passed as places ("Ward: Jane Roe"). Letterhead is now a strict list of shapes ([RULES.md](RULES.md#letterhead-and-footers)). All 229 of the reviewer's lines now send every result to a person and are listed for the tick, at the top of a page and as a footer on one or two pages. **The cost:** on the final probe's ordinary letterhead, clean results In range fell from 24 of 185 to 0 of 185. We accepted that and moved the test's floor to 0.
+2. **A short page was called blank and lost.** A page holding only "POTASSIUM 6.9 HH" was blank, and blank and repeated pages needed no tick. A page with any digit or test name is never blank now, and every left-out page is listed with its lines and needs a tick.
+3. **Two MRNs on one page did nothing.** Every MRN on each page is now compared.
+4. **CSV "Call recorded"** (above).
+5. **A call covered Critical results nobody saw.** The screen now sends the Critical results it shows, and the server refuses the call (409) if they differ.
+6. **A status changed while a read ran was lost** in 7 of 14 tries. Status changes and calls are refused (409) while a read runs, and a person's status is applied again when the read is saved.
+7. **A Critical lowered to In range made the letter say 6.8 "is inside the lab's usual range"** of 3.5 to 5.1. In range is now refused for a value outside its printed range, and a plain-code check compares every word about a range with the numbers.
+8. **Stale text:** Kenneth's sample description said "Not ready, not Critical", and the review page listed the status "normal". Both now say what the app does.
+9. **The README's letterhead exception** now states the strict rule.
+
+**Words about a range with no range printed.** When a clinician set Vitamin B12 412 (no range printed) to In range, the letter said "Inside the range printed on your report" next to "None printed". Any sentence about a range is now allowed only when the result has a printed range and the numbers agree. With no range, the letter says "Your care team reviewed this result. No range is printed on your report.", and High, Low and Abnormal set by a person say the care team marked it so. The same holds in the table, the print view, "Copy text", the care team lines, M1's facts and the FHIR text, and it is tested for every status with and without a range.
+
+**From the live demo check:** a read report grew to 585 to 689 px wide on a 375 px phone (fixed: 375 px now); stored times caused a React hydration error (#418) because the server and the browser formatted them in different time zones (fixed: every stored time on screen is formatted in the browser; no console error on the report pages); plain code's own line for the urinalysis failed two of the app's checks (fixed: every plain-code line, for every sample and every status, now passes every check, 1,266 tests); a status changed by hand replaced only that group's letter line (fixed: the whole letter is thrown away and its approval cleared, as RULES.md said); the cost is about $0.06 a report.
+
+**Demo replies recorded again.** M1's replies for the 8 samples were recorded again live from the cached pages: 26 M1 calls, $0.08, no Text to JSON request, no retries. In the recorded replies 9 lines fail a check and are in plain code's words, and every such line passes every check. The demo replay gives 35 of 80, 0 wrong In range and 0 critical missed, the same as before this round ([full output](../app/eval/RESULTS-charts-demo-round8.md)). Replaying every stored live read gives the same as before: 160 of 405 keyed results match, 0 wrong In range, no critical result missed.
 
 ## The final probe
 
@@ -55,7 +84,9 @@ What changed (the rules are in [RULES.md](RULES.md)):
 | Clean results In range, stripped | 56 of 185 (29 wrongly Critical) | 119 of 185 (none Critical) |
 | Single probes as expected | 13 of 22 | 22 of 22 |
 
-**The safe point.** The goal was most clean results In range as printed. We stopped at 24 of 185, because the lines that still send them to a person carry words that could matter: headings with test names in the middle of a page ("FULL BLOOD COUNT", "UREA AND ELECTROLYTES"), notes in the middle of a page ("Specimens: Blood, Venous", "MICROSCOPIC PERFORMED"), age, sex and fasting lines, children's lab names, a method line, dialysis staff and weight lines, and an Arabic letterhead. Making them silent would need narrower rules of the kind every earlier round found ways through. A person reads them in the list of lines the app did not use.
+Since round 8 the letterhead rule is strict ([above](#round-8-already-called-and-the-last-recheck)): as printed, 0 of 185 clean results are In range and all 185 go to a person, none Critical. Stripped, 119 of 185 are In range, as before.
+
+**The safe point.** The goal was most clean results In range as printed. We stopped at 24 of 185 (0 of 185 since round 8, when the letterhead rule became strict), because the lines that still send them to a person carry words that could matter: headings with test names in the middle of a page ("FULL BLOOD COUNT", "UREA AND ELECTROLYTES"), notes in the middle of a page ("Specimens: Blood, Venous", "MICROSCOPIC PERFORMED"), age, sex and fasting lines, children's lab names, a method line, dialysis staff and weight lines, and an Arabic letterhead. Making them silent would need narrower rules of the kind every earlier round found ways through. A person reads them in the list of lines the app did not use.
 
 **Known limits the prober found and we did not fix:**
 
@@ -262,7 +293,7 @@ After the round 5 fixes, on all five rounds' probes: 0 wrong Normal, 0 critical 
 
 **Runs differ, because Text to JSON does not read a page the same way every time.** Expect a result that went to a person on one run to be answered on the next. These numbers show that the app does what we built it to do on reports we wrote. They do not show how often it is right on real ones. The same team wrote the reports and the answers, so this is a smoke test, not validation.
 
-A report of 1 to 3 pages costs about **$0.055** and takes about 10 to 15 seconds: one Text to JSON request ($0.05) and two M1 calls (about half a cent). The six-page report took 2 requests, $0.12 and about 30 seconds. The eighteen eval runs in [`app/eval/`](../app/eval/) cost $6.46, judge included: $2.11 for the first six, $1.06 for the three after the probe fix, $1.06 for the three after the second probe fix, $1.10 for the three after the third and $1.13 for the three after the fourth. All live calls while building the kit, with smoke tests, runs that crashed and the first two runs after the third fix, which were redone after two more fixes ($0.75), came to about $7.85. Round 5 added only the demo re-record of one sample (about $0.014), and its review added nothing. The final round added one live run of the 8 samples with the judge ($0.51), so the total is about $8.37.
+A report of 1 to 3 pages costs **about $0.06 a report** and takes about 10 to 15 seconds: one Text to JSON request ($0.05) and two M1 calls (about a cent together; three live demo runs cost $0.058 to $0.061). The six-page report took 2 requests, $0.12 and about 30 seconds. The eighteen eval runs in [`app/eval/`](../app/eval/) cost $6.46, judge included: $2.11 for the first six, $1.06 for the three after the probe fix, $1.06 for the three after the second probe fix, $1.10 for the three after the third and $1.13 for the three after the fourth. All live calls while building the kit, with smoke tests, runs that crashed and the first two runs after the third fix, which were redone after two more fixes ($0.75), came to about $7.85. Round 5 added only the demo re-record of one sample (about $0.014), and its review added nothing. The final round added one live run of the 8 samples with the judge ($0.51), and round 8 added the re-record of M1's replies ($0.08), so the total is about $8.45.
 
 The offline tests (`npm test`, no keys needed) are listed in [the final code](#the-final-code).
 

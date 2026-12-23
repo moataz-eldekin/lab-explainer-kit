@@ -11,11 +11,12 @@ import { ErrorNotice } from "@/components/ui/ErrorNotice";
 import { Select, Textarea } from "@/components/ui/Field";
 import type { TestNames } from "@/lib/catalog";
 import { api, asAppError, postJson } from "@/lib/client";
-import { formatDate, formatDay, REPORT_STATUS_LABELS, reportStatus } from "@/lib/format";
+import { LocalTime } from "@/components/LocalDay";
+import { formatDay, REPORT_STATUS_LABELS, reportStatus } from "@/lib/format";
 import { FLAG_LABELS, STATUS_HELP, STATUS_WORDS, TREND_WORDS } from "@/lib/labels";
 import { letterDoc, letterText } from "@/lib/letterdoc";
 import { findQuote } from "@/lib/quote";
-import { approvalBlockers, called, criticals, current, effective, letterBlocked, linesKey, STATUS_ORDER, STRONG_REASON, undecided } from "@/lib/status";
+import { approvalBlockers, called, criticalKeys, criticals, inRangeRefusal, current, effective, letterBlocked, linesKey, STATUS_ORDER, STRONG_REASON, undecided } from "@/lib/status";
 import type { AppError, CheckResult, LabResult, Page, Report, ResultStatus, UnusedPage } from "@/lib/types";
 import { ApiCallsPanel } from "@/components/report/ApiCallsPanel";
 
@@ -121,7 +122,8 @@ export function ReportView({
         router.refresh();
       }),
     );
-  const recordCall = (note: string) => act(async () => setRep((await postJson<ReportResponse>(`/api/reports/${rep.id}/call`, { note })).report));
+  // The call covers the Critical results this screen shows; the server refuses when they changed meanwhile.
+  const recordCall = (note: string) => act(async () => setRep((await postJson<ReportResponse>(`/api/reports/${rep.id}/call`, { note, shown: criticalKeys(rep) })).report));
   const override = (rid: string, body: { status: ResultStatus; reason: string } | { clear: true }) =>
     act(async () => setRep((await api<ReportResponse>(`/api/reports/${rep.id}/results/${rid}`, json(body))).report));
   const editLine = (group: string, text: string) => act(async () => setRep((await api<ReportResponse>(`/api/reports/${rep.id}/letter`, json({ group, text }))).report));
@@ -197,8 +199,8 @@ export function ReportView({
               <div className="flex max-w-3xl flex-col gap-1">
                 <h2 className="text-[20px] font-medium">Read the report</h2>
                 <p className="text-[14px] text-graphite">
-                  Text to JSON pulls every result row from the pages, with the words of the row. Plain code checks each row against its page and gives it a status: normal, high, low, abnormal,
-                  critical, not ready, or needs a look. M1 writes a line per result for you and a plain-language letter for the patient, unless a result is critical.
+                  Text to JSON pulls every result row from the pages, with the words of the row. Plain code checks each row against its page and gives it a status: In range, high, low, abnormal,
+                  critical, not ready, or needs a look. M1 writes a line per result for you, and a plain-language letter for the patient once every critical result has a recorded call.
                 </p>
               </div>
               <div className="flex flex-col gap-1 md:items-end">
@@ -209,7 +211,7 @@ export function ReportView({
                 <span className="text-[12px] text-graphite">
                   {rep.demo
                     ? "Demo mode: nothing is sent."
-                    : `About $${(chunkCount * TEXT_TO_JSON_PRICE + 0.02).toFixed(2)}: ${count(chunkCount, "Text to JSON request")} for ${count(rep.pages.length, "page")}, and M1's lines.`}
+                    : `About $${(chunkCount * TEXT_TO_JSON_PRICE + 0.01).toFixed(2)}: ${count(chunkCount, "Text to JSON request")} for ${count(rep.pages.length, "page")}, and M1's lines (about a cent).`}
                 </span>
               </div>
             </div>
@@ -343,7 +345,9 @@ export function ReportView({
                   <div className="flex flex-col gap-1">
                     <h2 className="text-[18px] font-medium">{rep.approved ? `Approved by ${rep.approved.by}` : "Approve the statuses and the letter"}</h2>
                     {rep.approved ? (
-                      <p className="text-[14px] text-graphite">{formatDate(rep.approved.at)}. Nothing was sent: print the letter, copy it, or export FHIR. Any change clears the approval.</p>
+                      <p className="text-[14px] text-graphite">
+                        <LocalTime iso={rep.approved.at} />. Nothing was sent: print the letter, copy it, or export FHIR. Any change clears the approval.
+                      </p>
                     ) : blockers.length ? (
                       <ul className="list-disc pl-5 text-[14px] text-graphite">
                         {blockers.map((b) => (
@@ -424,7 +428,7 @@ function CallBox({
       </ul>
       {[...(report.earlierCalls ?? []), ...(report.call ? [report.call] : [])].map((c) => (
         <p key={c.at} className="text-[14px] opacity-90">
-          {c.by}, {formatDate(c.at)}: {c.note}
+          {c.by}, <LocalTime iso={c.at} />: {c.note}
         </p>
       ))}
       {open.length ? (
@@ -542,8 +546,10 @@ function ResultRow({
             <Select aria-label="Status" value={choice} onChange={(e) => setChoice(e.target.value as ResultStatus)} className="w-auto py-1.5 text-[14px]">
               <option value="">Pick a status</option>
               {CHOICES.map((c) => (
-                <option key={c} value={c}>
+                // In range is not offered for a value outside the printed range.
+                <option key={c} value={c} disabled={Boolean(inRangeRefusal(r, c))}>
                   {STATUS_WORDS[c]}
+                  {inRangeRefusal(r, c) ? " (outside the printed range)" : ""}
                 </option>
               ))}
             </Select>
@@ -575,7 +581,7 @@ function ResultRow({
                 ? "Critical only from words or a code on the page. You can change it with a reason; the change is kept in the audit log."
                 : isCalled
                   ? "The recorded call covers this result. You can change it with a reason; the change is kept in the audit log."
-                  : `Critical by ${r.criticalBy === "limit" ? "a limit" : "the lab's flag"}. Record the call above first, or give a full reason (at least ${STRONG_REASON} characters). The change is kept in the audit log.`}
+                  : `Critical by ${r.criticalBy === "limit" ? "a limit" : "the lab's flag"}. It needs a recorded call that covers it (record it above), or a full reason (at least ${STRONG_REASON} characters). The change is kept in the audit log.`}
             </p>
           ) : null}
           {drafting ? <p className="text-[12px] text-graphite">The letter is being drafted from these statuses. Wait until it is done.</p> : null}
@@ -623,7 +629,7 @@ function LetterPanel({
     return (
       <div className="flex flex-col gap-2 rounded-[12px] bg-cream p-4 text-[15px]">
         <p className="font-medium">No letter yet: a result is critical.</p>
-        <p className="text-graphite">Call the patient first and record the call above. Then the letter can be drafted.</p>
+        <p className="text-graphite">Each critical result needs a recorded call that covers it. Call the patient, then record the call above. Then the letter can be drafted.</p>
       </div>
     );
   if (!letter)
@@ -840,7 +846,7 @@ function UnusedLines({ report, readOnly, busy, onPage, onTick }: { report: Repor
                   {p.leftOut ? "I looked at this page" : "I read these lines"}
                   {ok && tick ? (
                     <span className="text-[12px] text-graphite">
-                      ({tick.by}, {formatDate(tick.at)})
+                      ({tick.by}, <LocalTime iso={tick.at} />)
                     </span>
                   ) : null}
                 </label>
@@ -924,7 +930,7 @@ function PagePane({ report, page, setPage, result, onClear }: { report: Report; 
       </Fragment>
     );
   return (
-    <div className="flex flex-col gap-3 rounded-[16px] border border-fog bg-paper p-6 md:p-8 lg:sticky lg:top-6 lg:max-h-[calc(100vh-48px)] lg:overflow-hidden">
+    <div className="flex min-w-0 flex-col gap-3 rounded-[16px] border border-fog bg-paper p-6 md:p-8 lg:sticky lg:top-6 lg:max-h-[calc(100vh-48px)] lg:overflow-hidden">
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex w-full min-w-0 items-center gap-2">
           <Button size="sm" variant="secondary" onClick={() => setPage(Math.max(1, p.n - 1))} disabled={p.n <= 1} aria-label="Previous page">

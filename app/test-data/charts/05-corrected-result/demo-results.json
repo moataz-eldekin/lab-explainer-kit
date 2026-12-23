@@ -100,35 +100,35 @@
   }
  },
  "lines": {
-  "2bd5031e90eafc03": {
+  "231e603a88993ca7": {
    "results": [
     {
      "id": "R1",
-     "text": "WBC 5.8 K/uL (range 4.0-10.5). Needs review: corrected result note found on page."
+     "text": "White blood cell count 5.8 K/uL (range 4.0-10.5) \u2014 needs review; page says corrected result and Hemoglobin result was corrected or changed."
     },
     {
      "id": "R2",
-     "text": "Hemoglobin 11.2 g/dL (range 12.0-15.5). Needs review: corrected result note found on page."
+     "text": "Hemoglobin 11.2 g/dL (range 12.0-15.5) \u2014 needs review; lab corrected or changed this result."
     },
     {
      "id": "R3",
-     "text": "Hematocrit SSP: value not ready, range 36.0-46.0. Needs review: test name and value unclear on page."
+     "text": "Hematocrit SSP, value SSP, range 36.0-46.0 \u2014 needs review; test name and value not recognized by plain code."
     },
     {
      "id": "R4",
-     "text": "Platelet count 301 K/uL (range 150-400). Needs review: corrected result note found on page."
+     "text": "Platelet count 301 K/uL (range 150-400) \u2014 needs review; page says corrected result and Hemoglobin result was corrected or changed."
     },
     {
      "id": "R5",
-     "text": "Iron 45 ug/dL (range 50-170). Needs review: corrected result note found on page."
+     "text": "Iron 45 ug/dL (range 50-170) \u2014 needs review; page says corrected result and Hemoglobin result was corrected or changed."
     },
     {
      "id": "R6",
-     "text": "Ferritin 18 ng/mL (range 15-150). Needs review: corrected result note found on page."
+     "text": "Ferritin 18 ng/mL (range 15-150) \u2014 needs review; page says corrected result and Hemoglobin result was corrected or changed."
     }
    ]
   },
-  "9ede42430042c658": {
+  "786eb36504fca158": {
    "groups": [
     {
      "group": "counts",

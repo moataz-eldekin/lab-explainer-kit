@@ -16,7 +16,7 @@ export type Row = {
   specimen?: string;
   page?: number;
 };
-export type Pg = { lines: string[]; rows: Row[]; role?: "current" | "earlier"; name?: string; dob?: string; collected?: string };
+export type Pg = { lines: string[]; rows: Row[]; role?: "current" | "earlier"; name?: string; dob?: string; collected?: string; lab?: string };
 export type Who = { sex?: "female" | "male"; age?: number; dob?: string };
 
 export const PATIENT = "Alex Doe";
@@ -29,7 +29,7 @@ export function run(pages: Pg[], who: Who = { sex: "female", age: 56 }) {
     const n = i + 1;
     const collected = p.collected ?? "2026-11-20";
     const us = `${collected.slice(5, 7)}/${collected.slice(8)}/${collected.slice(0, 4)}`;
-    raw.pages.push({ page: n, patient_name: p.name ?? PATIENT, dob: p.dob ?? who.dob ?? DOB, report_type: "Lab report", collected, lab: "Test Lab" });
+    raw.pages.push({ page: n, patient_name: p.name ?? PATIENT, dob: p.dob ?? who.dob ?? DOB, report_type: "Lab report", collected, lab: p.lab ?? "Test Lab" });
     for (const r of p.rows)
       raw.results.push({
         page: r.page ?? n,
