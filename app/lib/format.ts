@@ -1,4 +1,4 @@
-import { effective } from "./status";
+import { letterBlocked } from "./status";
 import type { Report } from "./types";
 
 export function formatDate(iso: string): string {
@@ -26,8 +26,7 @@ export function reportStatus(c: Pick<Report, "read" | "approved" | "analysis" | 
   if (c.read.status === "error") return "error";
   if (c.read.status !== "done") return "new";
   if (c.approved) return "approved";
-  const crit = (c.analysis?.results ?? []).some((r) => r.role === "current" && effective(r) === "critical");
-  return crit && !c.call ? "call" : "review";
+  return letterBlocked(c) ? "call" : "review";
 }
 
 export const REPORT_STATUS_LABELS: Record<ReportStatus, string> = {

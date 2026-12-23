@@ -7,7 +7,7 @@ import { catalog } from "../lib/catalog";
 import { checkLine, gradeLevel } from "../lib/checks";
 import { toFhirBundle } from "../lib/fhir";
 import { fallbackGroup, fallbackTeam, groupsOf } from "../lib/letter";
-import { approvalBlockers, letterBlocked } from "../lib/status";
+import { approvalBlockers, letterBlocked, resultKey } from "../lib/status";
 import type { LabResult, Line, Report } from "../lib/types";
 import { check, done, eq, one, run } from "./harness";
 
@@ -343,7 +343,8 @@ const rep = (results: LabResult[], extra: Partial<Report> = {}) => ({ analysis: 
 const kCrit = one(K("6.8", { flag: "HH" }).line, K("6.8", { flag: "HH" }).row)!;
 const kNorm = one(K("4.2").line, K("4.2").row)!;
 check("a critical result with no call blocks the letter", letterBlocked(rep([kCrit])));
-check("a recorded call unblocks the letter", !letterBlocked(rep([kCrit], { call: { by: "x", at: "y", note: "" } })));
+check("a recorded call that covers the result unblocks the letter", !letterBlocked(rep([kCrit], { call: { by: "x", at: "y", note: "", covers: [resultKey(kCrit)] } })));
+check("a recorded call that does not cover the result keeps the letter blocked", letterBlocked(rep([kCrit], { call: { by: "x", at: "y", note: "", covers: [] } })));
 check("no critical result: the letter is not blocked", !letterBlocked(rep([kNorm])));
 const look = one(K("4.2", { flag: "H" }).line, K("4.2", { flag: "H" }).row)!;
 check("a result that needs a look blocks approval", approvalBlockers(rep([look], { letter: {} as never })).length > 0);
@@ -434,6 +435,10 @@ eq(
     (i) => i.check === "status",
   ),
   [],
+);
+check(
+  'team: "not ready" about a result that needs a look is a wrong status (final live run, Aisha\'s hematocrit)',
+  checkLine({ line: { about: look.id, text: "Potassium 4.2 mmol/L: value not ready, range 3.5-5.1.", fallback: false }, results: [look], part: "team" }).some((i) => i.check === "status"),
 );
 const up = trend.results.find((r) => r.role === "current")!;
 check(

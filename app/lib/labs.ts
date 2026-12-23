@@ -28,6 +28,7 @@ export function normUnit(u: string | null | undefined): string {
     .replace(/^thousands?(?=\/(?:ul|mm3)$)/, "10^3")
     .replace(/^(?:x)?10(?:\^|\*|e|\()?6\)?(?=\/)|^mil(?:lions?)?(?=\/)|^m(?=\/ul)/, "10^6")
     .replace(/^(?:x)?10(?:\^|\*|e|\()?9\)?(?=\/l$)|^giga(?=\/l$)/, "10^9")
+    .replace(/^(?:x)?10(?:\^|\*|e|\()?12\)?(?=\/l$)/, "10^12")
     .replace(/\/mm3$/, "/ul")
     .replace(/\{1\.73_?m2\}|1\.73m\^?2|1\.73m2/, "1.73m2")
     .replace(/^miu\/l$/, "uiu/ml")
@@ -66,6 +67,15 @@ const UNIT_LIST = [
   "10*6/uL",
   "x10^9/L",
   "x10e9/L",
+  "x10*9/L",
+  "10*9/L",
+  "10E9/L",
+  "x10*3/uL",
+  "x10*6/uL",
+  "x10*12/L",
+  "10*12/L",
+  "x10E12/L",
+  "10E12/L",
   "x10^4/uL",
   "x10\u00b3/\u00b5L",
   "x10\u00b3/uL",

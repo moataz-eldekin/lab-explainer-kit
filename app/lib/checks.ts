@@ -293,7 +293,7 @@ export function checkLine({ line, results, part, dates = [] }: LineInput): Issue
   // In the letter, a result that needs a look or is not ready gets no status words at all: the patient
   // only hears that the care team is checking it, or that it is not ready. In the care team's lines
   // those results are left out of this check: their lines explain a conflict in words ("flagged H, but
-  // inside the range").
+  // inside the range"). Only "not ready" about a result that needs a look is caught there.
   for (const s of sents) {
     const about = named(s, results);
     if (!about.length) continue;
@@ -302,7 +302,12 @@ export function checkLine({ line, results, part, dates = [] }: LineInput): Issue
     const trendUp = TREND_UP.test(s) && about.some((r) => r.trend?.direction === "up");
     const trendDown = TREND_DOWN.test(s) && about.some((r) => r.trend?.direction === "down");
     if (sts.has("look") || sts.has("not_ready")) {
-      if (part !== "letter") continue;
+      // In the care team's lines, "not ready" about results that all need a look is still a wrong status.
+      if (part !== "letter") {
+        if (!sts.has("not_ready") && /\bnot ready\b/i.test(plain))
+          add("status", `"${s.slice(0, 80)}" says not ready about ${about.map((r) => `${plainName(r)} (${statusWord(effective(r))})`).join(", ")}.`);
+        continue;
+      }
       const said: string[] = [];
       if (SAYS_HIGH.test(plain) && !trendUp) said.push("high");
       if (SAYS_LOW.test(plain) && !trendDown) said.push("low");

@@ -1,5 +1,5 @@
 {
-  "letterBlocked": false,
+  "letterBlocked": true,
   "excludedPages": [],
   "flags": [],
   "results": [
@@ -11,8 +11,8 @@
     {
       "test": "Potassium",
       "page": 1,
-      "status": "not_ready",
-      "plant": "hemolyzed potassium past the sample limit: Not ready in this key, written before round 4; since round 4 the app calls it Critical"
+      "status": "critical",
+      "plant": "hemolyzed potassium past the sample limit. This key said Not ready until the final round; it now says Critical, the app's rule since round 4: a value past a critical limit is Critical even when the sample had a problem, and the lab may repeat it."
     },
     {
       "test": "Chloride",

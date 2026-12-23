@@ -34,7 +34,8 @@
       "usual": [
         135,
         145
-      ]
+      ],
+      "lowest": 100
     },
     "potassium": {
       "name": "Potassium",
@@ -74,7 +75,8 @@
       "usual": [
         98,
         107
-      ]
+      ],
+      "lowest": 60
     },
     "co2": {
       "name": "Carbon dioxide (CO2)",
@@ -284,6 +286,7 @@
         4.0,
         5.6
       ],
+      "lowest": 3.0,
       "unitsWithRange": {
         "mmol/mol": [
           20,
@@ -299,7 +302,7 @@
         "albumin",
         "alb"
       ],
-      "measures": "Albumin is a protein made by your liver. It helps keep fluid inside your blood vessels.",
+      "measures": "Your liver makes albumin, a protein that helps keep fluid inside your blood vessels.",
       "link": "https://medlineplus.gov/lab-tests/albumin-blood-test/",
       "units": [
         "g/dL"
@@ -308,6 +311,7 @@
         3.5,
         5.0
       ],
+      "lowest": 1.0,
       "unitsWithRange": {
         "g/L": [
           35,
@@ -333,6 +337,7 @@
         6.0,
         8.3
       ],
+      "lowest": 2.0,
       "unitsWithRange": {
         "g/L": [
           60,
@@ -627,6 +632,7 @@
         0,
         199
       ],
+      "lowest": 50,
       "unitsWithRange": {
         "mmol/L": [
           3.0,
@@ -659,6 +665,7 @@
         0,
         99
       ],
+      "lowest": 10,
       "unitsWithRange": {
         "mmol/L": [
           1.5,
@@ -685,6 +692,7 @@
         40,
         100
       ],
+      "lowest": 10,
       "openHigh": true,
       "unitsWithRange": {
         "mmol/L": [
@@ -712,6 +720,7 @@
         0,
         149
       ],
+      "lowest": 15,
       "unitsWithRange": {
         "mmol/L": [
           0.5,
@@ -734,7 +743,8 @@
       "link": "https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/",
       "units": [
         "uIU/mL",
-        "mIU/L"
+        "mIU/L",
+        "mU/L"
       ],
       "usual": [
         0.45,
@@ -1652,5 +1662,5 @@
       }
     }
   ],
-  "unitNote": "units: the units a number must be in for plain code to call it In range (status \"normal\"; all of them the same unit; \"\" means no unit). unitsWithRange: other units with the usual adult range in that unit. They count only when the printed range is in that unit (the range prints it, or the row's one unit is in a units column) and the range is on that unit's scale (its upper end within 4 times the usual one), so \"Creatinine 1.0 umol/L 0.6-1.2\" goes to a person. A number in any other unit, or with no unit where one is expected, goes to a person. \"usual\" is a usual adult range in the first unit. A printed range far from it looks misread, so the result goes to a person: a high end more than 3 times the usual high (or under 0.4 times it when the usual low is above 0), a low end more than 3 times the usual high, a low end under 0.4 times the usual low for a test with a tight range (not when the printed low is 0), or a width more than 6 times the usual width (or under a quarter of it). \"openHigh\" marks a test with only a lower limit (eGFR, HDL): there, a high end of 999 means no upper end. The same check uses \"unitsWithRange\" for the other units. 36 of the 45 tests have \"usual\"; the 6 urine dipstick tests read as words, the urine culture, the hepatitis C antibody and troponin do not."
+  "unitNote": "units: the units a number must be in for plain code to call it In range (status \"normal\"; all of them the same unit; \"\" means no unit). unitsWithRange: other units with the usual adult range in that unit. They count only when the printed range is in that unit (the range prints it, or the row's one unit is in a units column) and the range is on that unit's scale (its upper end within 4 times the usual one), so \"Creatinine 1.0 umol/L 0.6-1.2\" goes to a person. A number in any other unit, or with no unit where one is expected, goes to a person. \"usual\" is a usual adult range in the first unit. A printed range far from it looks misread, so the result goes to a person: a high end more than 3 times the usual high (or under 0.4 times it when the usual low is above 0), a low end more than 3 times the usual high, a low end under 0.4 times the usual low for a test with a tight range (not when the printed low is 0), or a width more than 6 times the usual width (or under a quarter of it). \"openHigh\" marks a test with only a lower limit (eGFR, HDL): there, a high end of 999 means no upper end. The same check uses \"unitsWithRange\" for the other units. 36 of the 45 tests have \"usual\"; the 6 urine dipstick tests read as words, the urine culture, the hepatitis C antibody and troponin do not. \"lowest\" is the lowest value a test takes in its first unit: a value under it looks misread (a triglyceride of 1.240 mg/dL is a misread 1,240), so the result goes to a person. Only 9 tests have it, and a misread that stays plausible (PSA 1.28 for 12.8) is not caught."
 }

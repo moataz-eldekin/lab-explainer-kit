@@ -4,10 +4,14 @@
  */
 import type { TestNames } from "./catalog";
 import { longDay } from "./format";
-import { effective } from "./status";
-import type { LabResult, Line } from "./types";
+import { called, effective } from "./status";
+import type { LabResult, Line, Report } from "./types";
+
+export const DRAFT_LINE = "DRAFT, NOT APPROVED. A person must approve the statuses and this letter before the patient gets it.";
 
 export type LetterDoc = {
+  /** Set until a person approves the statuses and the letter. Copy text starts with it. */
+  draft?: string;
   greeting: string;
   intro: string;
   sections: Array<{ group: string; title: string; text: string }>;
@@ -25,6 +29,7 @@ export const MEANS: Record<string, string> = {
   low: "Lower than the range printed on your report",
   abnormal: "Not the expected result",
   critical: "We called you about this",
+  critical_uncalled: "Your care team is checking it",
   not_ready: "Not ready yet",
   look: "Your care team is checking it",
 };
@@ -40,6 +45,10 @@ export function letterDoc(input: {
   clinic: { name: string; phone?: string };
   provider: { name: string; credentials?: string };
   info: TestNames;
+  /** The recorded call: "We called you about this" only for the results it covers. */
+  call?: Report["call"];
+  /** The approval. Without it the letter is a draft. */
+  approved?: Report["approved"];
 }): LetterDoc {
   const { info } = input;
   const order = Object.keys(info.groups);
@@ -52,15 +61,16 @@ export function letterDoc(input: {
     if (t) measures.push({ name: t.name, text: t.measures, link: t.link });
   }
   return {
+    draft: input.approved ? undefined : DRAFT_LINE,
     greeting: `Dear ${input.patient},`,
-    intro: `Your lab results${input.collected ? ` from ${longDay(input.collected)}` : ""} are back. This letter explains them in plain words. Your care team has read every result.`,
+    intro: `Your lab results${input.collected ? ` from ${longDay(input.collected)}` : ""} are back. This letter explains them in plain words.`,
     sections: groups.map((g) => ({ group: g, title: info.groups[g] ?? info.groups.other, text: input.lines.find((l) => l.about === g)?.text ?? "" })),
     table: results.map((r) => ({
       id: r.id,
       test: capital(plainOf(r, info)),
       result: effective(r) === "not_ready" ? "Not ready" : [r.value, r.unit].filter(Boolean).join(" ") || "None",
       range: r.range ?? "None printed",
-      means: MEANS[effective(r)],
+      means: effective(r) === "critical" && !called({ call: input.call }, r) ? MEANS.critical_uncalled : MEANS[effective(r)],
     })),
     personalNote: input.personalNote?.trim() || undefined,
     measures,
@@ -73,6 +83,7 @@ export function letterDoc(input: {
 /** The letter as plain text, for copying. */
 export function letterText(d: LetterDoc): string {
   return [
+    ...(d.draft ? [d.draft] : []),
     d.greeting,
     d.intro,
     ...d.sections.map((s) => `${s.title}\n${s.text}`),

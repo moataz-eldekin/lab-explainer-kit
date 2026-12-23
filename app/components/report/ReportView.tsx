@@ -15,7 +15,7 @@ import { formatDate, formatDay, REPORT_STATUS_LABELS, reportStatus } from "@/lib
 import { FLAG_LABELS, STATUS_HELP, STATUS_WORDS, TREND_WORDS } from "@/lib/labels";
 import { letterDoc, letterText } from "@/lib/letterdoc";
 import { findQuote } from "@/lib/quote";
-import { approvalBlockers, criticals, current, effective, letterBlocked, linesKey, STATUS_ORDER, undecided } from "@/lib/status";
+import { approvalBlockers, called, criticals, current, effective, letterBlocked, linesKey, STATUS_ORDER, STRONG_REASON, undecided } from "@/lib/status";
 import type { AppError, CheckResult, LabResult, Page, Report, ResultStatus, UnusedPage } from "@/lib/types";
 import { ApiCallsPanel } from "@/components/report/ApiCallsPanel";
 
@@ -229,7 +229,7 @@ export function ReportView({
           {error ? <ErrorNotice error={error} /> : null}
 
           {done && a ? (
-            <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
+            <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] xl:grid-cols-[1fr_1fr]">
               <div className="flex min-w-0 flex-col gap-6">
                 {crit.length ? <CallBox report={rep} results={crit} readOnly={readOnly} busy={busy} onRecord={recordCall} onPick={pick} /> : null}
 
@@ -279,6 +279,8 @@ export function ReportView({
                             onPick={() => pick(r.id)}
                             readOnly={readOnly}
                             busy={busy}
+                            drafting={rep.letterStep.status === "running"}
+                            isCalled={called(rep, r)}
                             onOverride={(b) => override(r.id, b)}
                           />
                         ))}
@@ -398,11 +400,13 @@ function CallBox({
   onPick: (id: string) => void;
 }) {
   const [note, setNote] = useState("");
+  // Each Critical result needs a call that covers it: one that turns Critical after a call needs a new call.
+  const open = results.filter((r) => !called(report, r));
   return (
     <div role="alert" className="flex flex-col gap-3 rounded-[16px] bg-ink p-6 text-paper md:p-8">
       <h2 className="flex items-center gap-2 text-[22px] font-medium">
         <Phone aria-hidden className="h-5 w-5" strokeWidth={1.5} />
-        {report.call ? "Critical result: call recorded" : "Call the patient first"}
+        {open.length ? "Call the patient first" : "Critical result: call recorded"}
       </h2>
       <ul className="flex flex-col gap-1 text-[15px]">
         {results.map((r) => (
@@ -413,17 +417,21 @@ function CallBox({
             <span className="opacity-80">
               (printed range {r.range ?? "none"}
               {r.flag ? `, lab flag ${r.flag}` : ""}). {r.why}
-            </span>
+            </span>{" "}
+            <span className="text-[13px] font-medium">{called(report, r) ? "Call recorded." : "No call recorded for this result."}</span>
           </li>
         ))}
       </ul>
-      {report.call ? (
-        <p className="text-[14px] opacity-90">
-          {report.call.by}, {formatDate(report.call.at)}: {report.call.note}
+      {[...(report.earlierCalls ?? []), ...(report.call ? [report.call] : [])].map((c) => (
+        <p key={c.at} className="text-[14px] opacity-90">
+          {c.by}, {formatDate(c.at)}: {c.note}
         </p>
-      ) : (
+      ))}
+      {open.length ? (
         <>
-          <p className="text-[14px] opacity-90">No letter is drafted while a result is critical. Call the patient, then record the call here. The app places no call and sends nothing.</p>
+          <p className="text-[14px] opacity-90">
+            No letter is drafted while a critical result has no recorded call. Call the patient, then record the call here. The app places no call and sends nothing.
+          </p>
           {readOnly ? null : (
             <form
               onSubmit={(e) => {
@@ -445,7 +453,7 @@ function CallBox({
             </form>
           )}
         </>
-      )}
+      ) : null}
     </div>
   );
 }
@@ -460,6 +468,8 @@ function ResultRow({
   onPick,
   readOnly,
   busy,
+  drafting,
+  isCalled,
   onOverride,
 }: {
   r: LabResult;
@@ -467,6 +477,10 @@ function ResultRow({
   onPick: () => void;
   readOnly: boolean;
   busy: boolean;
+  /** The letter is being drafted from these statuses: they cannot change meanwhile. */
+  drafting: boolean;
+  /** A recorded call covers this result. */
+  isCalled: boolean;
   onOverride: (b: { status: ResultStatus; reason: string } | { clear: true }) => Promise<void>;
 }) {
   const st = effective(r);
@@ -484,6 +498,8 @@ function ResultRow({
     }
   };
   const needs = r.status === "look" && !r.override;
+  const lowering = r.status === "critical" && choice !== "" && choice !== "critical";
+  const minReason = lowering && r.criticalBy !== "words" && !isCalled ? STRONG_REASON : 3;
   return (
     <article
       id={r.id}
@@ -525,7 +541,7 @@ function ResultRow({
           <div className="flex flex-wrap gap-2">
             <Select aria-label="Status" value={choice} onChange={(e) => setChoice(e.target.value as ResultStatus)} className="w-auto py-1.5 text-[14px]">
               <option value="">Pick a status</option>
-              {CHOICES.filter((c) => r.status !== "critical" || c === "critical").map((c) => (
+              {CHOICES.map((c) => (
                 <option key={c} value={c}>
                   {STATUS_WORDS[c]}
                 </option>
@@ -540,12 +556,12 @@ function ResultRow({
             />
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" disabled={busy || !choice || reason.trim().length < 3} onClick={() => save({ status: choice as ResultStatus, reason })}>
+            <Button size="sm" disabled={busy || drafting || !choice || reason.trim().length < minReason} onClick={() => save({ status: choice as ResultStatus, reason })}>
               <Check aria-hidden className="h-4 w-4" strokeWidth={1.5} />
               Save
             </Button>
             {r.override ? (
-              <Button size="sm" variant="secondary" disabled={busy} onClick={() => save({ clear: true })}>
+              <Button size="sm" variant="secondary" disabled={busy || drafting} onClick={() => save({ clear: true })}>
                 Undo the change
               </Button>
             ) : null}
@@ -553,12 +569,21 @@ function ResultRow({
               Cancel
             </Button>
           </div>
-          {r.status === "critical" ? <p className="text-[12px] text-graphite">A critical result stays critical. Record the call above.</p> : null}
+          {r.status === "critical" ? (
+            <p className="text-[12px] text-graphite">
+              {r.criticalBy === "words"
+                ? "Critical only from words or a code on the page. You can change it with a reason; the change is kept in the audit log."
+                : isCalled
+                  ? "The recorded call covers this result. You can change it with a reason; the change is kept in the audit log."
+                  : `Critical by ${r.criticalBy === "limit" ? "a limit" : "the lab's flag"}. Record the call above first, or give a full reason (at least ${STRONG_REASON} characters). The change is kept in the audit log.`}
+            </p>
+          ) : null}
+          {drafting ? <p className="text-[12px] text-graphite">The letter is being drafted from these statuses. Wait until it is done.</p> : null}
           {problem ? <p className="text-[13px]">{problem}</p> : null}
         </div>
       ) : (
         <div>
-          <Button size="sm" variant={needs ? "primary" : "ghost"} onClick={() => setOpen(true)} disabled={busy} className={needs ? "" : "-ml-2 text-graphite"}>
+          <Button size="sm" variant={needs ? "primary" : "ghost"} onClick={() => setOpen(true)} disabled={busy || drafting} className={needs ? "" : "-ml-2 text-graphite"}>
             {needs ? "Decide" : "Change status"}
           </Button>
         </div>
@@ -623,6 +648,8 @@ function LetterPanel({
     clinic,
     provider: report.provider,
     info,
+    call: report.call,
+    approved: report.approved,
   });
   return (
     <div className="flex flex-col gap-4">
@@ -780,7 +807,9 @@ function Checks({ checks }: { checks: CheckResult[] }) {
 
 function UnusedLines({ report, readOnly, busy, onPage, onTick }: { report: Report; readOnly: boolean; busy: boolean; onPage: (n: number) => void; onTick: (p: UnusedPage, read: boolean) => void }) {
   const unused = report.analysis?.unused;
-  const left = report.pages.filter((p) => p.status !== "ok");
+  // Pages left out whole that are not listed below (duplicates and blank pages): a page left out as another patient's is
+  // listed with all its lines and needs its own tick.
+  const left = report.pages.filter((p) => p.status !== "ok" && !report.analysis?.unused?.some((u) => u.page === p.n));
   if (!unused) return null;
   const total = unused.reduce((t, p) => t + p.lines.length, 0);
   return (
@@ -789,7 +818,8 @@ function UnusedLines({ report, readOnly, busy, onPage, onTick }: { report: Repor
         <h2 className="text-[20px] font-medium">Lines the app did not use</h2>
         <p className="text-[14px] text-graphite">
           Every line on the pages that is not a result row, word for word: headers, footers, notes, comments, and anything the rules skipped. No text rule catches everything, so read each page&apos;s
-          lines and tick it before you approve. {count(total, "line")} on {count(unused.filter((p) => p.lines.length).length, "page")}.
+          lines and tick it before you approve. A page the app left out whole is shown in full: look at it and tick it too. {count(total, "line")} on{" "}
+          {count(unused.filter((p) => p.lines.length).length, "page")}.
         </p>
       </div>
       {unused.map((p) => {
@@ -798,12 +828,16 @@ function UnusedLines({ report, readOnly, busy, onPage, onTick }: { report: Repor
         return (
           <section key={p.page} aria-label={`Page ${p.page}: lines the app did not use`} className="flex flex-col gap-2 border-t border-fog pt-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <button type="button" onClick={() => onPage(p.page)} className="w-fit rounded-[30px] border border-fog px-2 py-0.5 font-mono text-[11px] hover:border-ink">
-                p. {p.page}
-              </button>
+              <span className="flex flex-wrap items-center gap-2">
+                <button type="button" onClick={() => onPage(p.page)} className="w-fit rounded-[30px] border border-fog px-2 py-0.5 font-mono text-[11px] hover:border-ink">
+                  p. {p.page}
+                </button>
+                {p.leftOut ? <span className="text-[13px]">Left out: {p.leftOut}</span> : null}
+              </span>
               {p.lines.length ? (
                 <label className={`flex items-center gap-2 text-[14px] ${readOnly ? "text-graphite" : ""}`}>
-                  <input type="checkbox" checked={ok} disabled={readOnly || busy} onChange={(e) => onTick(p, e.target.checked)} className="h-4 w-4 accent-ink" />I read these lines
+                  <input type="checkbox" checked={ok} disabled={readOnly || busy} onChange={(e) => onTick(p, e.target.checked)} className="h-4 w-4 accent-ink" />
+                  {p.leftOut ? "I looked at this page" : "I read these lines"}
                   {ok && tick ? (
                     <span className="text-[12px] text-graphite">
                       ({tick.by}, {formatDate(tick.at)})

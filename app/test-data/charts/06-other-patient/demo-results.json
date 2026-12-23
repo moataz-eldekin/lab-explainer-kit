@@ -6,36 +6,36 @@
      "page": 1,
      "patient_name": "Daniel Ortiz",
      "dob": "1979-12-05",
-     "report_type": "Iron Studies",
+     "report_type": "IRON STUDIES",
      "collected": "2026-11-18",
-     "lab": "Lakeview Reference Laboratory"
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
     },
     {
      "page": 2,
      "patient_name": "Daniel Ortiz",
      "dob": "1979-12-05",
-     "report_type": "Other",
+     "report_type": "OTHER",
      "collected": "2026-11-18",
-     "lab": "Lakeview Reference Laboratory"
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
     },
     {
      "page": 3,
      "patient_name": "Daniela Ortiz",
      "dob": "1981-02-17",
-     "report_type": "Basic Metabolic Panel",
+     "report_type": "BASIC METABOLIC PANEL",
      "collected": "2026-11-18",
-     "lab": "Lakeview Reference Laboratory"
+     "lab": "LAKEVIEW REFERENCE LABORATORY"
     }
    ],
    "results": [
     {
      "page": 1,
      "test": "Ferritin",
-     "specimen": "blood",
+     "specimen": "unknown",
      "value": "12",
      "unit": "ng/mL",
      "range": "30-400",
-     "range_unit": "ng/mL",
+     "range_unit": null,
      "flag": "L",
      "collected": "11/18/2026",
      "status": "Final",
@@ -45,11 +45,11 @@
     {
      "page": 1,
      "test": "Iron",
-     "specimen": "blood",
+     "specimen": "unknown",
      "value": "62",
      "unit": "ug/dL",
      "range": "50-170",
-     "range_unit": "ug/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/18/2026",
      "status": "Final",
@@ -59,11 +59,11 @@
     {
      "page": 1,
      "test": "Hemoglobin",
-     "specimen": "blood",
+     "specimen": "unknown",
      "value": "13.9",
      "unit": "g/dL",
      "range": "13.5-17.5",
-     "range_unit": "g/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/18/2026",
      "status": "Final",
@@ -73,11 +73,11 @@
     {
      "page": 2,
      "test": "C-Reactive Protein",
-     "specimen": "blood",
+     "specimen": "unknown",
      "value": "2.1",
      "unit": "mg/L",
      "range": "<5.0",
-     "range_unit": "mg/L",
+     "range_unit": null,
      "flag": null,
      "collected": "11/18/2026",
      "status": "Final",
@@ -87,11 +87,11 @@
     {
      "page": 2,
      "test": "Uric Acid",
-     "specimen": "blood",
+     "specimen": "unknown",
      "value": "6.2",
      "unit": "mg/dL",
      "range": "3.4-7.0",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/18/2026",
      "status": "Final",
@@ -101,11 +101,11 @@
     {
      "page": 2,
      "test": "Magnesium",
-     "specimen": "blood",
+     "specimen": "unknown",
      "value": "2.0",
      "unit": "mg/dL",
      "range": "1.6-2.6",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/18/2026",
      "status": "Final",
@@ -115,11 +115,11 @@
     {
      "page": 3,
      "test": "Sodium",
-     "specimen": "blood",
+     "specimen": "unknown",
      "value": "129",
      "unit": "mmol/L",
      "range": "136-145",
-     "range_unit": "mmol/L",
+     "range_unit": null,
      "flag": "L",
      "collected": "11/18/2026",
      "status": "Final",
@@ -129,11 +129,11 @@
     {
      "page": 3,
      "test": "Glucose",
-     "specimen": "blood",
+     "specimen": "unknown",
      "value": "212",
      "unit": "mg/dL",
      "range": "70-99",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": "H",
      "collected": "11/18/2026",
      "status": "Final",
@@ -148,27 +148,27 @@
    "results": [
     {
      "id": "R1",
-     "text": "Ferritin 12 ng/mL, range 30-400, needs review; page MRN mismatch found."
+     "text": "Ferritin 12 ng/mL (range 30-400) \u2014 needs review; MRN mismatch across pages."
     },
     {
      "id": "R2",
-     "text": "Iron 62 ug/dL, range 50-170, needs review; page MRN mismatch found."
+     "text": "Iron 62 ug/dL (range 50-170) \u2014 needs review; MRN mismatch across pages."
     },
     {
      "id": "R3",
-     "text": "Hemoglobin 13.9 g/dL, range 13.5-17.5, needs review; page MRN mismatch found."
+     "text": "Hemoglobin 13.9 g/dL (range 13.5-17.5) \u2014 needs review; MRN mismatch across pages."
     },
     {
      "id": "R4",
-     "text": "C-reactive protein 2.1 mg/L, range <5.0, needs review; page MRN mismatch found."
+     "text": "C-reactive protein 2.1 mg/L (range <5.0) \u2014 needs review; MRN mismatch across pages."
     },
     {
      "id": "R5",
-     "text": "Uric acid 6.2 mg/dL, range 3.4-7.0, needs review; page MRN mismatch found."
+     "text": "Uric acid 6.2 mg/dL (range 3.4-7.0) \u2014 needs review; MRN mismatch across pages."
     },
     {
      "id": "R6",
-     "text": "Magnesium 2.0 mg/dL, range 1.6-2.6, needs review; page MRN mismatch found."
+     "text": "Magnesium 2.0 mg/dL (range 1.6-2.6) \u2014 needs review; MRN mismatch across pages."
     }
    ]
   },

@@ -49,7 +49,12 @@ const other = run([
     dob: "1981-02-03",
   },
 ]);
-check("a left-out page is not in the list (nothing on it is used)", !other.unused.some((p) => p.page === 2) && other.pages.find((p) => p.n === 2)?.status !== "ok");
+// Since the final round a page left out as another patient's is listed in full, marked as left out, and needs its own tick.
+const leftOut = other.unused.find((p) => p.page === 2);
+check(
+  "a left-out page is listed in full and marked as left out",
+  other.pages.find((p) => p.n === 2)?.status !== "ok" && Boolean(leftOut?.leftOut) && leftOut!.lines.some((l) => l.text.startsWith("Sodium")),
+);
 
 // ---------- The server: tick, who and when, approval, a new read clears it ----------
 async function server() {

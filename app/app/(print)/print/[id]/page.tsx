@@ -6,7 +6,7 @@ import { canView, requirePageUser } from "@/lib/auth";
 import { publicInfo } from "@/lib/catalog";
 import { getClinic } from "@/lib/clinic";
 import { letterDoc, letterText } from "@/lib/letterdoc";
-import { current } from "@/lib/status";
+import { current, factsKey, letterBlocked } from "@/lib/status";
 import { getReport } from "@/lib/store";
 
 /** Print-ready (Print, or Save as PDF): the letter to the patient, on the clinic's letterhead. */
@@ -16,6 +16,17 @@ export default async function LetterPage({ params }: PageProps<"/print/[id]">) {
   const { id } = await params;
   const rep = await getReport(id);
   if (!rep || !canView(user, rep) || !rep.analysis || !rep.letter) notFound();
+  // No letter while a Critical result has no recorded call that covers it, or while it was drafted from other statuses.
+  if (letterBlocked(rep) || (rep.letter.facts && rep.letter.facts !== factsKey(rep)))
+    return (
+      <div className="mx-auto flex w-full max-w-[760px] flex-col gap-3 px-6 py-10 text-[16px]">
+        <p className="rounded-[8px] border border-ink px-3 py-2">
+          {letterBlocked(rep)
+            ? "This letter cannot be printed: a result is critical and no recorded call covers it. Call the patient and record the call first."
+            : "This letter cannot be printed: a status changed since it was drafted. Draft the letter again."}
+        </p>
+      </div>
+    );
   const clinic = getClinic();
   const doc = letterDoc({
     patient: rep.patient.name,
@@ -26,14 +37,14 @@ export default async function LetterPage({ params }: PageProps<"/print/[id]">) {
     clinic,
     provider: rep.provider,
     info: publicInfo(),
+    call: rep.call,
+    approved: rep.approved,
   });
 
   return (
     <div className="mx-auto flex w-full max-w-[760px] flex-col gap-5 px-6 py-10 font-sans text-[16px] leading-[1.6] print:max-w-none print:gap-4 print:px-0 print:py-0">
       <PrintBar text={letterText(doc)} backHref={`/reports/${rep.id}`} />
-      {rep.approved ? null : (
-        <p className="rounded-[8px] border border-ink px-3 py-2 text-[13px]">Draft: not approved yet. A person must approve the statuses and the letter before it goes to the patient.</p>
-      )}
+      {rep.approved ? null : <p className="rounded-[8px] border border-ink px-3 py-2 text-[13px]">{doc.draft}</p>}
       <header className="flex flex-col gap-0.5 border-b border-ink pb-3 text-[13px] text-graphite">
         <span className="text-[16px] font-medium text-ink">{clinic.name}</span>
         <span>{[clinic.address, clinic.phone ? `Phone ${clinic.phone}` : null, clinic.fax ? `Fax ${clinic.fax}` : null].filter(Boolean).join(" · ")}</span>

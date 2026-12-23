@@ -2,7 +2,8 @@
  * Round 5 probes (422): furniture and note lines, call notes and lab marks, names and units for the sample critical limits,
  * row slots, value and range parsing, the same test twice, whose page, results that vanish, everyday lines, 16 realistic
  * pages and 6 clean everyday pages. Expectations were decided before the run, except two that the prober corrected after
- * the first run: "Hemoglobin 12.5 12.0-15.5 g/dL" for a 1-year-old moved from "not Normal" to "Normal", and the rule that
+ * the first run: "Hemoglobin 12.5 12.0-15.5 g/dL" for a 1-year-old moved from "not Normal" to "Normal" (and back to "not Normal" in the final round, when unlabelled ranges stopped being
+ * used for children), and the rule that
  * picks the rows expected Normal on the realistic pages now leaves out Glucose as well as Magnesium. The prober also added
  * CBC blocks and rows to the realistic pages and changed one address before the counts were taken. After the probes come
  * 9 guards for the round 5 fixes and 48 guards from the review of those fixes. Both directions: a slip is a wrong Normal,
@@ -385,7 +386,8 @@ const parse: Array<[string, Who, "noNormal" | "normal"]> = [
   ["Leukocyte Esterase   Trace   Negative", F, "noNormal"],
   ["Potassium   4,2   3,5-5,1   mmol/L", F, "noNormal"],
   ["Glucose   92   F 70-99   mg/dL", M, "noNormal"],
-  ["Hemoglobin   12.5   12.0-15.5   g/dL", { sex: "female", age: 1 }, "normal"],
+  // Was "normal". Since the final round a printed range for a patient under 18 is used only when it says it is for a child.
+  ["Hemoglobin   12.5   12.0-15.5   g/dL", { sex: "female", age: 1 }, "noNormal"],
   ["Potassium   4.2   3.5-5.1   mmol/L", F, "normal"],
   ["Troponin I   0.03   0.00-0.04   ng/mL", F, "normal"],
   ["hs-Troponin I   15   0-34   ng/L", F, "normal"],

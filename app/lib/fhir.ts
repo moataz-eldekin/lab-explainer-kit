@@ -59,10 +59,11 @@ function observation(r: LabResult, subject: { reference: string; display: string
       ? "cancelled"
       : /pending|in progress|to follow/i.test(words) && st === "not_ready"
         ? "registered"
-        : /correct|amend/i.test(words)
-          ? "corrected"
-          : /prelim/i.test(words)
-            ? "preliminary"
+        : // Until a person approves the statuses, every result is preliminary.
+          !rep.approved || /prelim/i.test(words)
+          ? "preliminary"
+          : /correct|amend/i.test(words)
+            ? "corrected"
             : "final";
   const res: Record<string, unknown> = {
     resourceType: "Observation",

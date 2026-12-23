@@ -30,7 +30,7 @@
      "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "Color                     Yellow           Yellow"
     },
@@ -44,7 +44,7 @@
      "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "Clarity                   Clear            Clear"
     },
@@ -58,7 +58,7 @@
      "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "Specific Gravity          1.020            1.005-1.030"
     },
@@ -72,7 +72,7 @@
      "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "pH                        6.0              5.0-8.0"
     },
@@ -86,7 +86,7 @@
      "range_unit": null,
      "flag": "A",
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "Protein                   Trace      A     Negative"
     },
@@ -100,7 +100,7 @@
      "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "Glucose                   Negative         Negative"
     },
@@ -114,7 +114,7 @@
      "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "Ketones                   Negative         Negative"
     },
@@ -128,7 +128,7 @@
      "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "Blood                     Negative         Negative"
     },
@@ -142,7 +142,7 @@
      "range_unit": null,
      "flag": null,
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "Nitrite                   Negative         Negative"
     },
@@ -156,7 +156,7 @@
      "range_unit": null,
      "flag": "A",
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "Leukocyte Esterase        1+         A     Negative"
     },
@@ -167,10 +167,10 @@
      "value": "1.8",
      "unit": "ng/mL",
      "range": "0.0-4.0",
-     "range_unit": null,
+     "range_unit": "ng/mL",
      "flag": null,
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "PSA, Total                1.8              0.0-4.0             ng/mL"
     },
@@ -181,10 +181,10 @@
      "value": "0.98",
      "unit": "mg/dL",
      "range": "0.70-1.30",
-     "range_unit": null,
+     "range_unit": "mg/dL",
      "flag": null,
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "Creatinine                0.98             0.70-1.30           mg/dL"
     },
@@ -195,10 +195,10 @@
      "value": ">60",
      "unit": "mL/min/1.73m2",
      "range": ">59",
-     "range_unit": null,
+     "range_unit": "mL/min/1.73m2",
      "flag": null,
      "collected": "11/19/2026",
-     "status": "Final",
+     "status": null,
      "comment": null,
      "quote": "eGFR                      >60              >59                 mL/min/1.73m2"
     }
@@ -246,19 +246,19 @@
     },
     {
      "id": "R10",
-     "text": "WBC esterase in urine: 1+, range Negative, outside expected."
+     "text": "White cells in urine (leukocyte esterase): 1+, range Negative, outside expected."
     },
     {
      "id": "R11",
-     "text": "PSA: 1.8 ng/mL, range 0.0-4.0, within range."
+     "text": "PSA: 1.8 ng/mL, range 0.0-4.0 ng/mL, within range."
     },
     {
      "id": "R12",
-     "text": "Creatinine: 0.98 mg/dL, range 0.70-1.30, within range."
+     "text": "Creatinine: 0.98 mg/dL, range 0.70-1.30 mg/dL, within range."
     },
     {
      "id": "R13",
-     "text": "eGFR: >60 mL/min/1.73m2, range >59, within range."
+     "text": "Kidney filter rate (eGFR): >60 mL/min/1.73m2, range >59 mL/min/1.73m2, within range."
     }
    ]
   },

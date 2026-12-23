@@ -26,8 +26,8 @@
      "specimen": "blood",
      "value": "5.4",
      "unit": "mmol/L",
-     "range": "70-99",
-     "range_unit": "mg/dL",
+     "range": "70-99 mg/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -41,7 +41,7 @@
      "value": "5.3",
      "unit": "%",
      "range": "4.0-5.6",
-     "range_unit": "%",
+     "range_unit": null,
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -55,7 +55,7 @@
      "value": "182",
      "unit": "mg/dL",
      "range": "<200",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -69,7 +69,7 @@
      "value": "58",
      "unit": "mg/dL",
      "range": ">39",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -83,7 +83,7 @@
      "value": "98",
      "unit": "mg/dL",
      "range": "<100",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -97,7 +97,7 @@
      "value": "110",
      "unit": "mg/dL",
      "range": "<150",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -125,7 +125,7 @@
      "value": "1.92",
      "unit": "uIU/mL",
      "range": "0.45-4.50",
-     "range_unit": "uIU/mL",
+     "range_unit": null,
      "flag": null,
      "collected": "11/16/2026",
      "status": "Final",
@@ -136,43 +136,43 @@
   }
  },
  "lines": {
-  "eb853184fc8fb693": {
+  "148c0d2790b0a6e2": {
    "results": [
     {
      "id": "R1",
-     "text": "Blood sugar (glucose): 5.4 mmol/L, printed range 70-99, needs review \u2014 value is in mmol/L but range is in mg/dL."
+     "text": "Blood sugar (glucose) 5.4 mmol/L, printed range 70-99 mg/dL \u2014 needs review: value unit (mmol/L) and range unit (mg/dL) mismatch."
     },
     {
      "id": "R2",
-     "text": "A1c: 5.3%, printed range 4.0-5.6%."
+     "text": "A1c 5.3%, printed range 4.0-5.6, inside range."
     },
     {
      "id": "R3",
-     "text": "Total cholesterol: 182 mg/dL, printed range <200."
+     "text": "Total cholesterol 182 mg/dL, printed range <200, inside range."
     },
     {
      "id": "R4",
-     "text": "HDL cholesterol: 58 mg/dL, printed range >39."
+     "text": "HDL cholesterol 58 mg/dL, printed range >39, inside range."
     },
     {
      "id": "R5",
-     "text": "LDL cholesterol: 98 mg/dL, printed range <100."
+     "text": "LDL cholesterol 98 mg/dL, printed range <100, inside range."
     },
     {
      "id": "R6",
-     "text": "Triglycerides: 110 mg/dL, printed range <150."
+     "text": "Triglycerides 110 mg/dL, printed range <150, inside range."
     },
     {
      "id": "R7",
-     "text": "Hepatitis C antibody: Reactive, printed range Non-reactive."
+     "text": "Hepatitis C antibody Reactive, printed range Non-reactive, outside range."
     },
     {
      "id": "R8",
-     "text": "TSH: 1.92 uIU/mL, printed range 0.45-4.50."
+     "text": "TSH 1.92 uIU/mL, printed range 0.45-4.50, inside range."
     }
    ]
   },
-  "30cc9a5459fd45fd": {
+  "3f254c266bc068d9": {
    "groups": [
     {
      "group": "sugar",
@@ -188,7 +188,7 @@
     },
     {
      "group": "other",
-     "text": "Your hepatitis C antibody was not the result the lab expects."
+     "text": "Your hepatitis C antibody is not the result the lab expects."
     }
    ]
   }

@@ -7,7 +7,7 @@ import { PageHeading } from "@/components/ui/Card";
 import { requirePageUser } from "@/lib/auth";
 import { formatDay, REPORT_STATUS_LABELS, reportStatus } from "@/lib/format";
 import { STATUS_WORDS } from "@/lib/labels";
-import { criticals, current, effective, linesToRead, STATUS_ORDER, undecided } from "@/lib/status";
+import { called, criticals, current, effective, letterBlocked, linesToRead, STATUS_ORDER, undecided } from "@/lib/status";
 import { listProviders, listReports } from "@/lib/store";
 import type { LabResult, Report } from "@/lib/types";
 
@@ -46,12 +46,12 @@ export default async function HomePage() {
   );
 }
 
-/** Every result that is not normal across patients: Critical first, then Needs a look, then the rest. */
+/** Every result that is not normal across reports: Critical first, then Needs a look, then the rest. */
 function Worklist({ reports }: { reports: Report[] }) {
   const rows: Array<{ rep: Report; r: LabResult }> = [];
   for (const rep of reports) if (!rep.approved) for (const r of current(rep)) if (effective(r) !== "normal") rows.push({ rep, r });
   rows.sort((a, b) => STATUS_ORDER.indexOf(effective(a.r)) - STATUS_ORDER.indexOf(effective(b.r)) || a.rep.patient.name.localeCompare(b.rep.patient.name));
-  const patients = new Set(rows.map((x) => x.rep.id)).size;
+  const reportCount = new Set(rows.map((x) => x.rep.id)).size;
   return (
     <section aria-labelledby="open-title" className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -59,7 +59,7 @@ function Worklist({ reports }: { reports: Report[] }) {
           Worklist
         </h2>
         <span className="flex items-center gap-4 text-[14px] text-graphite">
-          {rows.length} result{rows.length === 1 ? "" : "s"}, {patients} patient{patients === 1 ? "" : "s"}, not approved yet
+          {rows.length} result{rows.length === 1 ? "" : "s"}, {reportCount} report{reportCount === 1 ? "" : "s"}, not approved yet
           <a href="/api/worklist" className={buttonClass("secondary", "sm")}>
             <Download aria-hidden className="h-4 w-4" strokeWidth={1.5} />
             CSV
@@ -111,7 +111,7 @@ function Worklist({ reports }: { reports: Report[] }) {
 
 function nextStep(rep: Report, r: LabResult): string {
   const st = effective(r);
-  if (st === "critical" && !rep.call) return "Call the patient first";
+  if (st === "critical" && !called(rep, r)) return "Call the patient first";
   if (r.status === "look" && !r.override) return "Decide the status";
   if (!rep.letter) return "Draft the letter";
   if (!rep.analysis?.unused || linesToRead(rep).length) return "Read the lines not used";
@@ -176,7 +176,7 @@ function ReportList({ reports, activeIds }: { reports: Report[]; activeIds: Set<
 /** Reports with a Critical result and no call first, then those with results to decide. */
 function rank(c: Report): number {
   if (c.approved) return 3;
-  if (criticals(c).length && !c.call) return 0;
+  if (letterBlocked(c)) return 0;
   if (undecided(c).length) return 1;
   return 2;
 }

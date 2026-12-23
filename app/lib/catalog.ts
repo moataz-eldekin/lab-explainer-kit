@@ -22,6 +22,8 @@ export type TestInfo = {
   usual?: [number, number];
   /** The test has only a lower limit: a printed high end of 999 means no upper end. */
   openHigh?: boolean;
+  /** The lowest value the test takes in its first unit: a value under it looks misread (a lost comma or decimal point). */
+  lowest?: number;
 };
 export type Catalog = {
   checkedOn: string;
@@ -215,4 +217,14 @@ export function rangeLooksMisread(key: string | null, unitIsFirst: boolean, othe
   const w = high - low;
   const uw = uHigh - uLow;
   return uw > 0 && (w > uw * 6 || (uLow > 0 && w < uw / 4));
+}
+
+/**
+ * Does a value look misread? Only for tests with a "lowest" value in their first unit: a triglyceride of 1.240 mg/dL is a
+ * misread 1,240, a cholesterol of 2.45 mg/dL is 245. A misread that stays plausible (PSA 1.28 for 12.8) is not caught.
+ */
+export function valueLooksMisread(key: string | null, unitIsFirst: boolean, value: number): boolean {
+  if (!key || !unitIsFirst) return false;
+  const low = catalog().tests[key]?.lowest;
+  return typeof low === "number" && value < low;
 }

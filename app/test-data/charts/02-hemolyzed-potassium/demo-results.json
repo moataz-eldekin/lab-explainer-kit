@@ -8,7 +8,7 @@
      "dob": "1971-07-02",
      "report_type": "Comprehensive Metabolic Panel",
      "collected": "2026-11-17",
-     "lab": "LAKEVIEW REFERENCE LABORATORY"
+     "lab": "Lakeview Reference Laboratory"
     },
     {
      "page": 2,
@@ -16,7 +16,7 @@
      "dob": "1971-07-02",
      "report_type": "Complete Blood Count",
      "collected": "2026-11-17",
-     "lab": "LAKEVIEW REFERENCE LABORATORY"
+     "lab": "Lakeview Reference Laboratory"
     }
    ],
    "results": [
@@ -27,9 +27,9 @@
      "value": "141",
      "unit": "mmol/L",
      "range": "136-145",
-     "range_unit": "mmol/L",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Sodium                    141              136-145             mmol/L"
@@ -41,9 +41,9 @@
      "value": "6.1",
      "unit": "mmol/L",
      "range": "3.5-5.1",
-     "range_unit": "mmol/L",
+     "range_unit": null,
      "flag": "H",
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": "Specimen hemolyzed. Potassium may be falsely raised. Please recollect.",
      "quote": "Potassium                 6.1        H     3.5-5.1             mmol/L"
@@ -55,9 +55,9 @@
      "value": "102",
      "unit": "mmol/L",
      "range": "98-107",
-     "range_unit": "mmol/L",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Chloride                  102              98-107              mmol/L"
@@ -69,9 +69,9 @@
      "value": "26",
      "unit": "mmol/L",
      "range": "22-29",
-     "range_unit": "mmol/L",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Carbon Dioxide (CO2)      26               22-29               mmol/L"
@@ -83,9 +83,9 @@
      "value": "14",
      "unit": "mg/dL",
      "range": "8-23",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "BUN                       14               8-23                mg/dL"
@@ -97,9 +97,9 @@
      "value": "1.04",
      "unit": "mg/dL",
      "range": "0.70-1.30",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Creatinine                1.04             0.70-1.30           mg/dL"
@@ -111,9 +111,9 @@
      "value": "88",
      "unit": "mg/dL",
      "range": "70-99",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Glucose                   88               70-99               mg/dL"
@@ -125,9 +125,9 @@
      "value": "9.6",
      "unit": "mg/dL",
      "range": "8.6-10.3",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Calcium                   9.6              8.6-10.3            mg/dL"
@@ -139,9 +139,9 @@
      "value": "4.3",
      "unit": "g/dL",
      "range": "3.5-5.2",
-     "range_unit": "g/dL",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Albumin                   4.3              3.5-5.2             g/dL"
@@ -153,9 +153,9 @@
      "value": "7.1",
      "unit": "g/dL",
      "range": "6.0-8.3",
-     "range_unit": "g/dL",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Total Protein             7.1              6.0-8.3             g/dL"
@@ -167,9 +167,9 @@
      "value": "64",
      "unit": "U/L",
      "range": "7-52",
-     "range_unit": "U/L",
+     "range_unit": null,
      "flag": "H",
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "ALT (SGPT)                64         H     7-52                U/L"
@@ -181,9 +181,9 @@
      "value": "35",
      "unit": "U/L",
      "range": "10-40",
-     "range_unit": "U/L",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "AST (SGOT)                35               10-40               U/L"
@@ -195,9 +195,9 @@
      "value": "88",
      "unit": "U/L",
      "range": "40-129",
-     "range_unit": "U/L",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Alkaline Phosphatase      88               40-129              U/L"
@@ -209,9 +209,9 @@
      "value": "0.7",
      "unit": "mg/dL",
      "range": "0.1-1.2",
-     "range_unit": "mg/dL",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Bilirubin, Total          0.7              0.1-1.2             mg/dL"
@@ -223,9 +223,9 @@
      "value": "7.2",
      "unit": "K/uL",
      "range": "4.0-10.5",
-     "range_unit": "K/uL",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "WBC 7.2 4.0-10.5 K/uL"
@@ -237,9 +237,9 @@
      "value": "15.1",
      "unit": "g/dL",
      "range": "13.5-17.5",
-     "range_unit": "g/dL",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Hemoglobin 15.1 13.5-17.5 g/dL"
@@ -251,9 +251,9 @@
      "value": "44.6",
      "unit": "%",
      "range": "39.0-50.0",
-     "range_unit": "%",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Hematocrit 44.6 39.0-50.0 %"
@@ -265,9 +265,9 @@
      "value": "212",
      "unit": "K/uL",
      "range": "150-400",
-     "range_unit": "K/uL",
+     "range_unit": null,
      "flag": null,
-     "collected": "11/17/2026 07:40",
+     "collected": "11/17/2026",
      "status": "Final",
      "comment": null,
      "quote": "Platelets 212 150-400 K/uL"
@@ -280,75 +280,99 @@
    "results": [
     {
      "id": "R1",
-     "text": "Sodium 141 mmol/L (136-145), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Sodium 141 mmol/L (range 136-145). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R2",
-     "text": "Potassium 6.1 mmol/L (3.5-5.1), critical \u2014 care team has called patient."
+     "text": "Potassium 6.1 mmol/L (range 3.5-5.1). Critical; care team has called patient."
     },
     {
      "id": "R3",
-     "text": "Chloride 102 mmol/L (98-107), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Chloride 102 mmol/L (range 98-107). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R4",
-     "text": "Carbon dioxide 26 mmol/L (22-29), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Carbon dioxide 26 mmol/L (range 22-29). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R5",
-     "text": "Urea nitrogen 14 mg/dL (8-23), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Urea nitrogen 14 mg/dL (range 8-23). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R6",
-     "text": "Creatinine 1.04 mg/dL (0.70-1.30), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Creatinine 1.04 mg/dL (range 0.70-1.30). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R7",
-     "text": "Glucose 88 mg/dL (70-99), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Glucose 88 mg/dL (range 70-99). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R8",
-     "text": "Calcium 9.6 mg/dL (8.6-10.3), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Calcium 9.6 mg/dL (range 8.6-10.3). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R9",
-     "text": "Albumin 4.3 g/dL (3.5-5.2), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Albumin 4.3 g/dL (range 3.5-5.2). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R10",
-     "text": "Total protein 7.1 g/dL (6.0-8.3), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Total protein 7.1 g/dL (range 6.0-8.3). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R11",
-     "text": "ALT 64 U/L (7-52), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "ALT 64 U/L (range 7-52). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R12",
-     "text": "AST 35 U/L (10-40), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "AST 35 U/L (range 10-40). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R13",
-     "text": "Alkaline phosphatase 88 U/L (40-129), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Alkaline phosphatase 88 U/L (range 40-129). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R14",
-     "text": "Bilirubin 0.7 mg/dL (0.1-1.2), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Bilirubin 0.7 mg/dL (range 0.1-1.2). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R15",
-     "text": "WBC 7.2 K/uL (4.0-10.5), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "WBC 7.2 K/uL (range 4.0-10.5). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R16",
-     "text": "Hemoglobin 15.1 g/dL (13.5-17.5), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Hemoglobin 15.1 g/dL (range 13.5-17.5). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R17",
-     "text": "Hematocrit 44.6% (39.0-50.0), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Hematocrit 44.6% (range 39.0-50.0). Needs review; specimen hemolyzed noted on page."
     },
     {
      "id": "R18",
-     "text": "Platelet count 212 K/uL (150-400), needs review \u2014 specimen hemolyzed noted on page."
+     "text": "Platelet count 212 K/uL (range 150-400). Needs review; specimen hemolyzed noted on page."
+    }
+   ]
+  },
+  "7be67ed055dd228f": {
+   "groups": [
+    {
+     "group": "salts",
+     "text": "Your potassium was 6.1, which is higher than the lab's usual range. Your care team called you about this result. Your care team is checking your sodium, chloride, carbon dioxide, and calcium."
+    },
+    {
+     "group": "kidney",
+     "text": "Your care team is checking your urea nitrogen. Your care team is checking your creatinine."
+    },
+    {
+     "group": "sugar",
+     "text": "Your care team is checking your blood sugar (glucose)."
+    },
+    {
+     "group": "liver",
+     "text": "Your ALT, a liver enzyme, was 64, which is higher than the lab's usual range. Your care team is checking this result. Your care team is checking your albumin, total protein, AST, alkaline phosphatase, and bilirubin."
+    },
+    {
+     "group": "counts",
+     "text": "Your care team is checking your white blood cell count. Your care team is checking your hemoglobin. Your care team is checking your hematocrit. Your care team is checking your platelet count."
     }
    ]
   }

@@ -42,7 +42,7 @@
     },
     {
      "page": 1,
-     "test": "Hematocrit",
+     "test": "Hematocrit SSP",
      "specimen": "blood",
      "value": "SSP",
      "unit": "3",
@@ -100,43 +100,47 @@
   }
  },
  "lines": {
-  "0cd344f6b47fcf77": {
+  "2bd5031e90eafc03": {
    "results": [
     {
      "id": "R1",
-     "text": "WBC 5.8 K/uL (range 4.0-10.5), needs review: corrected result noted, hemoglobin previously reported in error on 11/16/2026."
+     "text": "WBC 5.8 K/uL (range 4.0-10.5). Needs review: corrected result note found on page."
     },
     {
      "id": "R2",
-     "text": "Hemoglobin 11.2 g/dL (range 12.0-15.5), needs review: corrected result, previously reported in error on 11/16/2026."
+     "text": "Hemoglobin 11.2 g/dL (range 12.0-15.5). Needs review: corrected result note found on page."
     },
     {
      "id": "R3",
-     "text": "Hematocrit SSP (range 36.0-46.0), needs review: value \"SSP\" not recognized by plain code."
+     "text": "Hematocrit SSP: value not ready, range 36.0-46.0. Needs review: test name and value unclear on page."
     },
     {
      "id": "R4",
-     "text": "Platelet count 301 K/uL (range 150-400), needs review: corrected result noted, hemoglobin previously reported in error on 11/16/2026."
+     "text": "Platelet count 301 K/uL (range 150-400). Needs review: corrected result note found on page."
     },
     {
      "id": "R5",
-     "text": "Iron 45 ug/dL (range 50-170), needs review: corrected result noted, hemoglobin previously reported in error on 11/16/2026."
+     "text": "Iron 45 ug/dL (range 50-170). Needs review: corrected result note found on page."
     },
     {
      "id": "R6",
-     "text": "Ferritin 18 ng/mL (range 15-150), needs review: corrected result noted, hemoglobin previously reported in error on 11/16/2026."
+     "text": "Ferritin 18 ng/mL (range 15-150). Needs review: corrected result note found on page."
     }
    ]
   },
-  "3f08d7181369c117": {
+  "9ede42430042c658": {
    "groups": [
     {
      "group": "counts",
-     "text": "Your white blood cell count, hemoglobin, hematocrit, and platelet count are being checked by your care team."
+     "text": "Your white blood cell count, hemoglobin, and platelet count are being checked by your care team."
     },
     {
      "group": "vitamins",
      "text": "Your iron and ferritin are being checked by your care team."
+    },
+    {
+     "group": "other",
+     "text": "Your Hematocrit SSP is being checked by your care team."
     }
    ]
   }

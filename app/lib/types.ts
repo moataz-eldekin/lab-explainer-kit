@@ -96,7 +96,13 @@ export type Page = {
 };
 
 /** The lines of one usable page that are not a result row. `n` is the line number on the page, from 1. */
-export type UnusedPage = { page: number; lines: Array<{ n: number; text: string }> };
+export type CallRecord = { by: string; at: string; note: string; covers?: string[] };
+
+/**
+ * Lines of one page that the app did not use. "leftOut" is set for a page the app left out whole (another patient's, by
+ * its name or date of birth): every line is listed, and a person ticks that they looked at the page.
+ */
+export type UnusedPage = { page: number; lines: Array<{ n: number; text: string }>; leftOut?: string };
 
 // ---------- Results ----------
 
@@ -146,8 +152,12 @@ export type LabResult = {
   reasons: string[];
   /** How the value compares with the range when plain code could tell, even if the status is "look". */
   compared?: "inside" | "above" | "below" | "edge" | "unclear";
-  /** Critical: why. "lab" = marked by the lab, "limit" = crossed a limit in config/critical.json. */
-  criticalBy?: "lab" | "limit";
+  /**
+   * Critical: why. "lab" = the lab's critical flag, "limit" = past a limit in config/critical.json or the lab's printed
+   * critical range, "words" = only words or a code on the page. A "words" Critical may be lowered with a reason; a "lab" or
+   * "limit" one only after a recorded call that covers it, or with a reason of 20 characters or more, kept in the audit log.
+   */
+  criticalBy?: "lab" | "limit" | "words";
   trend?: Trend;
   /** A person changed the status. */
   override?: { status: ResultStatus; reason: string; by: string; at: string };
@@ -184,6 +194,8 @@ export type Letter = {
   grade: number;
   source?: unknown;
   key?: string;
+  /** factsKey of the report when the letter was drafted. A letter whose facts changed is not approved. */
+  facts?: string;
   at: string;
 };
 
@@ -238,8 +250,15 @@ export type Report = {
   /** The letter to the patient. Never drafted while a result is Critical and no call is recorded. */
   letter?: Letter;
   letterStep: Step<{ lines: number }>;
-  /** A person called the patient about the Critical results. */
-  call?: { by: string; at: string; note: string };
+  /**
+   * A person called the patient about the Critical results. "covers" lists the results (by resultKey) that were Critical
+   * when the call was recorded: a result that turns Critical later needs a call of its own. Older calls are kept in
+   * earlierCalls.
+   */
+  call?: CallRecord;
+  earlierCalls?: CallRecord[];
+  /** Every change a person made to a Critical result's status. Kept across reads; never cleared. */
+  audit?: Array<{ at: string; by: string; result: string; test: string; value: string | null; from: ResultStatus; to: ResultStatus | "cleared"; reason: string; criticalBy?: string; called: boolean }>;
   /** The clinician's own words, added to the letter. */
   personalNote?: string;
   approved?: { by: string; at: string };

@@ -11,7 +11,7 @@
  *
  * "Normal" is the answer that can hurt most when it is wrong, so it needs every check to pass.
  */
-import { allTestNames, critical, expectedUnits, findTest, normName, rangeLooksMisread, testNameWords } from "./catalog";
+import { allTestNames, critical, expectedUnits, findTest, normName, rangeLooksMisread, testNameWords, valueLooksMisread } from "./catalog";
 import { ageOn, dateOnPage, dateReadings, parseDate } from "./dates";
 import { INJECTION, chartDob, samePatient } from "./facts";
 import {
@@ -84,7 +84,7 @@ const SEE_NOTE = /\bsee (?:note|comment|comments|below|footnote|report|attached)
  * A broad list on purpose: a missed call note is the worse mistake.
  */
 const CRIT_WORDS =
-  /\bcrit(?!eri)\w*|\bpanic\b|\balert\b|\bcall(?:ed|back)\b|\bc\/b\b|\br\/?b\b|\brbv\b|\bread[- ]?back\b|\bnoti?f\w*|\bnotfd\b|\binformed\b|\b(?:tele)?phoned\b|\bby phone\b|\bpaged\b|\breported to\b|\bcommunicated\b|\brelayed\b|\bdiscussed\b|\bspoke (?:with|to)\b|\bverbal\w*|\bcv\b|\bt\/?c\b(?=\s+to\b|\s*$|\s*[,;])|\bt\/c\b|\baware\b|\blife[- ]threatening\b|\bgiven to\b|\bcontacted\b|\backnowledged\b|\bescalated\b|\bleft (?:a )?(?:message|msg|vm|voicemail)\b|\bconveyed\b|\u203c|\btc'?d\b|\bspoke\s+w\/|\bcall\s+placed\b|\bvia\s+(?:tele)?phone\b|\brpt'?d\b|\btel'?d\b|\b(?:msg|vm|voicemail|message)\s+left\b|\bd\/w\b|\brepeated\s+back\b|\bph\.?\s+to\b/i;
+  /\bcrit(?!eri)\w*|\bpanic\b|\balert\b|\bcall(?:ed|back)\b|\bc\/b\b|\br\/?b\b|\brbv\b|\bread[- ]?back\b|\bnoti?f\w*|\bnotfd\b|\binformed\b|\b(?:tele)?phoned\b|\bby phone\b|\bpaged\b|\breported to\b(?!\s+(?:the\s+)?(?:state|county|local|public|cdc|health department)\b)|\bcommunicated\b|\brelayed\b|\bdiscussed\b|\bspoke (?:with|to)\b|\bverbal\w*|\bcv\b|\bt\/?c\b(?=\s+to\b|\s*$|\s*[,;])|\bt\/c\b|\baware\b|\blife[- ]threatening\b|\bgiven to\b|\bcontacted\b|\backnowledged\b|\bescalated\b|\bleft (?:a )?(?:message|msg|vm|voicemail)\b|\bconveyed\b|\u203c|\btc'?d\b|\bspoke\s+w\/|\bcall\s+placed\b|\bvia\s+(?:tele)?phone\b|\brpt'?d\b|\btel'?d\b|\b(?:msg|vm|voicemail|message)\s+left\b|\bd\/w\b|\brepeated\s+back\b|\bph\.?\s+to\b/i;
 /**
  * A printed critical range ("Critical: <2.8 or >6.0", "Crit Range  <120 >160"): the lab's own limits for this row, with a "<" or ">".
  * A value past it is Critical; inside it, the range marks nothing. "CRITICAL: 0.8" (a number with no "<" or ">") is the lab saying
@@ -180,7 +180,17 @@ export function buildResults(report: Pick<Report, "patient" | "pages">, chunks: 
   const pages: Page[] = report.pages.map((p) => {
     const header = headers.get(p.n) ?? p.header;
     if (p.status === "duplicate" || p.status === "blank") return { ...p, header };
-    const match = samePatient(patient, header);
+    let match = samePatient(patient, header);
+    // A read name with digits in it ("A1ex D0e") that is the patient's name once the digits are read as letters: keep the
+    // page and flag it.
+    let misread: string | null = null;
+    if (!match.ok && header?.patientName && /\d/.test(header.patientName)) {
+      const folded = header.patientName.replace(/\b(?=[A-Za-z0-9]*[A-Za-z])(?=[A-Za-z0-9]*\d)[A-Za-z0-9]+\b/g, ocrLetters);
+      if (samePatient(patient, { ...header, patientName: folded }).ok) {
+        match = { ok: true };
+        misread = `name "${header.patientName}", which may be a misread of the patient's name`;
+      }
+    }
     // A patient field for someone else anywhere on the page (Patient, Patient Name, Pt Name, Name at the start of a patient
     // block, DOB, or an MRN that differs from the other pages) leaves the page out. A weaker sign (age, sex, a name that
     // shares part of the patient's name) keeps the page and sends the whole report to a person.
@@ -190,6 +200,7 @@ export function buildResults(report: Pick<Report, "patient" | "pages">, chunks: 
       return { ...p, header, status: "other_patient", note: `This page names another patient (${other.why}). Excluded: nothing on it is used.` };
     }
     if (other) unsureOn.set(p.n, other.why);
+    else if (misread) unsureOn.set(p.n, misread);
     return match.ok
       ? { ...p, header, status: "ok", note: undefined }
       : { ...p, header, status: "other_patient", note: `This page is about another patient (${match.why}). Excluded: nothing on it is used.` };
@@ -327,9 +338,20 @@ export function buildResults(report: Pick<Report, "patient" | "pages">, chunks: 
 
   // Every line of every usable page: notes, unread rows, other text. Notes apply across the whole report, after every page is read.
   const notes: Note[] = [];
+  // Lines printed on two or more usable pages (a running footer or letterhead).
+  const lineCount = new Map<string, number>();
+  for (const p of pages.filter((x) => usable.has(x.n)))
+    for (const t of new Set(
+      p.text
+        .split("\n")
+        .map((l) => l.trim().replace(/\s+/g, " "))
+        .filter(Boolean),
+    ))
+      lineCount.set(t, (lineCount.get(t) ?? 0) + 1);
+  const repeated = new Set([...lineCount].filter(([, k]) => k >= 2).map(([t]) => t));
   for (const p of pages.filter((x) => usable.has(x.n))) {
     const mine = results.filter((r) => r.page === p.n);
-    const { added, unread, notes: pageNotes } = auditPage(p.n, p.text, mine, headers.get(p.n)?.lab ?? null, p.role, patient.name);
+    const { added, unread, notes: pageNotes } = auditPage(p.n, p.text, mine, headers.get(p.n)?.lab ?? null, p.role, patient.name, repeated);
     notes.push(...pageNotes);
     for (const r of added) r.collected = headers.get(p.n)?.collected ?? null;
     results.push(...added);
@@ -373,12 +395,21 @@ export function buildResults(report: Pick<Report, "patient" | "pages">, chunks: 
 /** What plain code keeps about each result while it checks the page: where its row is, and which part of the line it used. */
 /**
  * The lines of each usable page that are not a result row (and not the second line of a row's range), word for word, in page
- * order. Page furniture, notes, headings and anything the rules skipped are all here: no text rule is complete, so a person
+ * order, and every line of a page left out as another patient's. Page furniture, notes, headings and anything the rules skipped are all here: no text rule is complete, so a person
  * reads what the app did not use.
  */
 function unusedLines(pages: Page[], results: LabResult[]): UnusedPage[] {
   const out: UnusedPage[] = [];
   for (const p of pages) {
+    // A page left out as another patient's: every line, so a person looks at the page and ticks it.
+    if (p.status === "other_patient") {
+      const lines = p.text
+        .split("\n")
+        .map((text, i) => ({ n: i + 1, text: text.trimEnd() }))
+        .filter((l) => l.text.trim());
+      out.push({ page: p.n, lines: lines.length ? lines : [{ n: 1, text: "(no text)" }], leftOut: p.note ?? "This page was left out." });
+      continue;
+    }
     if (p.status !== "ok") continue;
     const used = new Set<number>();
     for (const r of results)
@@ -472,6 +503,11 @@ function otherPatientOnPage(text: string, patient: Report["patient"] & { dob?: s
   const lines = text.split("\n");
   const DATE =
     "(\\d{1,2}-[A-Za-z]{3}-\\d{4}|\\d{4}/\\d{1,2}/\\d{1,2}|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2}|[A-Za-z]{3,9}\\.?\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}\\s+[A-Za-z]{3,9}\\.?,?\\s+\\d{4})";
+  const DOB_FIELD = new RegExp(`(?:^|\\s)(?:(?:dob|d\\.o\\.b\\.?|date of birth|birth ?date)(?:\\s*\\/\\s*age)?\\s*[:#]?|born\\s*:)\\s*${DATE}`, "gi");
+  const dobOf = (d: string) =>
+    dateReadings(d.replace(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/, "$1 $2 $3").replace(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/, (_, y, mo, da) => `${y}-${mo.padStart(2, "0")}-${da.padStart(2, "0")}`));
+  // The page prints the patient's own date of birth.
+  const dobHere = Boolean(patient.dob) && [...text.matchAll(DOB_FIELD)].some((m) => dobOf(m[1]).includes(patient.dob!));
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     for (const m of line.matchAll(/(^|\s{2,}|\|\s*|\t|[,;]\s+|\s)(patient\s+name(?:\s*\/\s*(?:id|mrn|no\.?))?|name\s+of\s+patient|patient|pt\.?\s+name|pt\.?|name)(\s*[:#-]\s*|\s{2,}|\s+)/gi)) {
@@ -490,11 +526,17 @@ function otherPatientOnPage(text: string, patient: Report["patient"] & { dob?: s
       let rest = line.slice((m.index ?? 0) + m[0].length);
       // "Patient:" with the name on the next line.
       if (colon && !rest.trim()) rest = (lines.slice(i + 1).find((l) => l.trim()) ?? "").trim();
+      // OCR can print digits inside a name ("A1ex D0e"): read them as the letters they look like, and remember it.
+      const unfolded = rest;
+      rest = rest.replace(/\b(?=[A-Za-z0-9]*[A-Za-z])(?=[A-Za-z0-9]*\d)[A-Za-z0-9]+\b/g, ocrLetters);
       const name = rest
         .match(/^\s*([A-Za-z][A-Za-z ,.'-]*?)(?=\s{2,}|\s*[(#\d|]|\s+(?:dob|d\.o\.b|date of birth|born|birth|sex|gender|age|mrn|id|acct|account)\b|\s*$)/i)?.[1]
         ?.trim()
         .replace(/[,.]+$/, "");
       if (!name || !/^[A-Z]/.test(name)) continue;
+      // The name as printed, before digits were read as letters.
+      const rawName = unfolded.trimStart().slice(0, name.length);
+      const garbled = /\d/.test(rawName);
       // "Name: Lipid Panel", "Test Name: Potassium": a panel or a test, not a person.
       if (isPlainHeading(name) || hasTestToken(name)) continue;
       // A staff member's name ("Collected by  Name: J. Smith RN", "Ordering provider name: Dr. Lee, MD") is not a patient.
@@ -511,7 +553,11 @@ function otherPatientOnPage(text: string, patient: Report["patient"] & { dob?: s
           .find((l) => l.trim()) ?? ""
       ).trim();
       if (generic && (NOT_PATIENT_CONTEXT.test(before) || (!before.trim() && /:\s*$/.test(above) && NOT_PATIENT_CONTEXT.test(above)))) continue;
-      if (samePatient({ name: patient.name } as Report["patient"], { patientName: name, dob: null } as PageHeader).ok) continue;
+      if (samePatient({ name: patient.name } as Report["patient"], { patientName: name, dob: null } as PageHeader).ok) {
+        // Only after reading digits as letters: probably the patient, misread. Keep the page and flag it.
+        if (garbled) unsure ??= `name "${rawName}", which may be a misread of the patient's name`;
+        continue;
+      }
       // A patient field (Patient, Patient Name, Pt Name, or Name at the start of a line) with a name that shares nothing
       // with the patient's name: another patient. Sharing a part ("DOE-SMITH, ALEX"), or a bare "Name:" partway along a line: unsure.
       const tokens = (x: string) =>
@@ -521,7 +567,8 @@ function otherPatientOnPage(text: string, patient: Report["patient"] & { dob?: s
           .filter((w) => w.length > 1);
       const shares = tokens(name).some((w) => tokens(patient.name).includes(w));
       const patientField = !generic || !before.trim();
-      if (patientField && !shares) return { sure: true, why: `name ${name}` };
+      // A garbled name (digits in it) on a page that prints the patient's date of birth: keep the page and flag it.
+      if (patientField && !shares && !(garbled && dobHere)) return { sure: true, why: `name ${name}` };
       unsure ??= `name ${name}`;
     }
     // "Born" counts only as a field ("Born: 05/04/1970"), not in a sentence ("adults born 01/01/1950 or later").
@@ -535,7 +582,9 @@ function otherPatientOnPage(text: string, patient: Report["patient"] & { dob?: s
     }
     // A bare "LAST, FIRST" name (no label), as a whole line or as one part of a line ("SMITH, JOHN   Specimen: TP448812K",
     // "01  SMITH, JOHN"), that is not the patient's: maybe another patient.
-    for (const part of line.split(/\s{2,}|\t/)) {
+    // A result row ("Lead, Venous   4.8   <5.0   ug/dL") prints a unit or a range: its name column is a test, not a person.
+    const resultRow = (line.match(UNIT_RE) ?? []).length > 0 || /\d\s*-\s*\d|[<>]=?\s*\d/.test(line);
+    for (const part of resultRow ? [] : line.split(/\s{2,}|\t/)) {
       const bare = part.trim();
       if (
         LAST_FIRST.test(bare) &&
@@ -973,11 +1022,33 @@ const BLOOD_SPECIMEN =
   /^(?:(?:specimen|sample)(?:\s+type|\s+information)?\s*:\s*(?:serum|plasma|whole blood|blood|venous blood|blood\s*-\s*venous)|(?:serum|plasma|whole blood|venous blood) (?:specimen|sample))\.?$/i;
 
 /** One result: every check, then one status. */
+/** A site code printed at the end of a row, with an optional footnote letter after it ("01", "CV", "AMD", "01 A"). */
+const END_CODE = /\s([A-Z0-9]{1,3})(\s{1,3}[A-Z])?\s*$/;
 /**
- * A lab-code column at the end of a row ("EN", "01"): 2 letters or 2 digits, on a page whose column header ends in "Lab"
- * or whose legend starts a line with that code ("01  BN    Labcorp Burlington"). It names the lab that ran the test.
+ * A site code repeated at the same column on 2 or more result rows of the page ("01", "CV", "MK"): the same 1 to 3
+ * characters, starting at the same column, at the end of rows that print a number. A lab flag (H, L, HH, LL, C, CR, AA,
+ * PH, PL) never counts, and a pure number counts only as 2 digits with a leading 0 ("01", "02"), so a column of values
+ * is never read as a code.
  */
-function labCodeAt(row: string, page: string): number | null {
+function repeatedCode(code: string, page: string): boolean {
+  if (isFlagPiece(code) || (/^\d+$/.test(code) && !/^0\d$/.test(code))) return false;
+  const cols = new Map<number, number>();
+  for (const l of page.split("\n")) {
+    const m = l.match(END_CODE);
+    if (!m || m.index === undefined || m[1] !== code || !/\d/.test(l.slice(0, m.index))) continue;
+    cols.set(m.index, (cols.get(m.index) ?? 0) + 1);
+  }
+  return [...cols.values()].some((n) => n >= 2);
+}
+
+/**
+ * A lab-code column at the end of a row ("EN", "01"), as the span of the code (a footnote letter after it stays on the
+ * row): 2 letters or 2 digits on a page whose column header ends in "Lab" or whose legend starts a line with that code
+ * ("01  BN    Labcorp Burlington"), or a code of 1 to 3 characters repeated at the same column on 2 or more rows.
+ */
+function labCodeAt(row: string, page: string, value: string | null = null): [number, number] | null {
+  const r = row.match(END_CODE);
+  if (r && r.index !== undefined && r[1] !== (value ?? "").trim() && repeatedCode(r[1], page) && /\d/.test(row.slice(0, r.index))) return [r.index, r.index + 1 + r[1].length];
   const m = row.match(/\s(\d{2}|[A-Z]{2})\s*$/);
   if (!m || m.index === undefined) return null;
   const code = m[1];
@@ -987,24 +1058,30 @@ function labCodeAt(row: string, page: string): number | null {
   // Two digits could be another result ("Glucose 92 ... 38"): only a legend line that names the code makes it a lab code,
   // and the same code ends at least 2 rows of the page (a lab code repeats; a stray number does not).
   const rowsEnding = page.split("\n").filter((l) => new RegExp(`\\s${code}\\s*$`).test(l) && /\d/.test(l.slice(0, -code.length))).length;
-  if (/^\d{2}$/.test(code)) return legend && rowsEnding >= 2 ? m.index : null;
-  return legend || header ? m.index : null;
+  if (/^\d{2}$/.test(code)) return legend && rowsEnding >= 2 ? [m.index, row.length] : null;
+  return legend || header ? [m.index, row.length] : null;
 }
 
 /** A column header that ends in "Lab" or "Site": the page prints a lab-code column. */
 function hasLabColumn(page: string): boolean {
   return page.split("\n").some((l) => /\s(?:lab|site|perf(?:orming)?\s+site)\s*$/i.test(l) && /\b(?:result|reference|range|interval|units?)\b/i.test(l));
 }
-/** A flag, a call word or a result word is never a lab code: "HH", "LL", "PH", "CV", "RB", "HI", "LO", "NA", "ND". */
-function mayBeLabCode(code: string): boolean {
+/**
+ * A flag, a call word or a result word is never a lab code: "HH", "LL", "PH", "CV", "RB", "HI", "LO", "NA", "ND". A code
+ * repeated at the same column on 2 or more rows of the page is a code even when it spells a call word ("CV").
+ */
+function mayBeLabCode(code: string, page?: string): boolean {
+  if (page && repeatedCode(code, page)) return true;
   return !(isFlagPiece(code) || CRIT_WORDS.test(code) || /^(?:HI|LO|CV|RB|TC|NA|ND|NP|NR|NG|PE|IP|TF|CX|QN|DC)$/.test(code));
 }
 
 export function judge(x: Input): LabResult {
   const reasons: string[] = [];
   const fullRow = x.row?.row ?? "";
-  const codeAt = x.row ? labCodeAt(fullRow, x.pageText) : null;
-  const row = codeAt === null ? fullRow : fullRow.slice(0, codeAt);
+  const codeSpan = x.row ? labCodeAt(fullRow, x.pageText, x.value) : null;
+  const codeAt = codeSpan?.[0] ?? null;
+  // The code comes out of the row; a footnote letter after it ("01 A") stays.
+  const row = codeSpan === null ? fullRow : (fullRow.slice(0, codeSpan[0]) + fullRow.slice(codeSpan[1])).trimEnd();
   const heading = x.row ? headingAbove(x.pageText, x.row.start) : "";
 
   // ---- The read's value, with a flag or unit printed stuck to it taken off ("125LL", "6.9mmol/L") ----
@@ -1219,16 +1296,18 @@ export function judge(x: Input): LabResult {
   if (v.problem && !(v.problem === "no value is printed" && notReady)) reasons.push(v.problem);
 
   // ---- Critical: the lab's mark, the lab's words, or a sample limit ----
-  let criticalBy: "lab" | "limit" | undefined;
+  // Where a Critical came from: the lab's flag, a crossed limit (the sample limits or the lab's printed critical range),
+  // or only words or a code on the row. Only the last may be lowered with a reason alone.
+  let criticalBy: "lab" | "limit" | "words" | undefined;
   let criticalWhy = "";
   if (isCriticalFlag(flag.kind)) {
     criticalBy = "lab";
     criticalWhy = `The lab marked it critical (${flagText}).`;
   } else if (printedCritWhy) {
-    criticalBy = "lab";
+    criticalBy = "limit";
     criticalWhy = printedCritWhy;
   } else if (CRIT_WORDS.test([prefix, between, flagZone].join(" ").replace(CRIT_COLUMN, " ")) || words.some((w) => saysCritical(w))) {
-    criticalBy = "lab";
+    criticalBy = "words";
     criticalWhy = "The lab's words on this result say it is critical.";
   }
   // The limits apply by the exact name, by the read's name, and by a loose name ("Potassium (K)", "hs-Troponin I").
@@ -1340,9 +1419,27 @@ export function judge(x: Input): LabResult {
     const otherU = !first && exp2 ? (Object.keys(exp2.withRange).find((u) => sameUnit(u, rUnit, groups)) ?? null) : null;
     if (rangeLooksMisread(found.key, first, otherU, range.low, range.high)) reasons.push(`the printed range looks misread (${range.used})`);
   }
+  // A child (under 18, from the age entered or the date of birth): a printed range is used only when it says it is for a
+  // child's age ("Child 1-5 yrs", "Pediatric", "2-12 y"). Many labs print adult ranges on children's reports.
+  if (x.who.age !== undefined && x.who.age < 18 && range.kind === "interval") {
+    const label = `${x.range ?? ""} ${row}`;
+    if (
+      !/\b(?:child(?:ren)?|pediatric|paediatric|peds|infant|newborn|neonat\w*|neonate|juvenile|adolescent)\b|\b\d{1,2}\s*(?:-|to)\s*\d{1,2}\s*(?:y|yr|yrs|years?|mo|mos|months?|d|days?|wk|wks|weeks?)\b/i.test(
+        label,
+      )
+    )
+      reasons.push(`the patient is ${x.who.age === 0 ? "under 1 year old" : `${x.who.age}`}, and the printed range does not say it is for a child`);
+  }
+  // A value far below the lowest one the test can take in its first unit ("Triglycerides 1.240 mg/dL": a misread 1,240)
+  // looks misread: a person reads it.
+  if (v.parsed.kind === "number" && found.key) {
+    const exp3 = expectedUnits(found.key, printed);
+    const inFirst = Boolean(exp3 && exp3.units.some((u) => (u === "" ? !unitUsed : sameUnit(u, unitUsed, groups))));
+    if (valueLooksMisread(found.key, inFirst, v.parsed.value)) reasons.push(`the value looks misread: ${value} is below the lowest value this test takes in ${unitUsed ?? "its unit"}`);
+  }
   // A trailing "C" on a result outside its range is read as critical.
   if (trailingC && !criticalBy && plain && plain !== "normal") {
-    criticalBy = "lab";
+    criticalBy = "words";
     criticalWhy = `The row ends in "C" and the value is outside its range, so it is read as marked critical.`;
   }
 
@@ -1352,7 +1449,9 @@ export function judge(x: Input): LabResult {
   const valueGiven = v.parsed.kind !== "none";
   const sampleProblem = notReady && !/pending|cancelled/.test(notReady);
   // Critical wins: a value past a critical limit is Critical even when the sample had a problem. The lab may repeat it.
-  if (criticalBy === "lab") {
+  if (criticalBy) {
+    // Past a sample limit as well as marked in words: the limit is the stronger reason.
+    if (criticalBy === "words" && limitWhy) criticalBy = "limit";
     status = "critical";
     why = criticalWhy + (notReady ? ` The row also says ${notReady}, so the lab may repeat it.` : "");
   } else if (limitWhy) {
@@ -1742,7 +1841,7 @@ function isPlainHeading(t: string): boolean {
 }
 
 /** A line (or a part of one) that is page furniture by a strict template: a header field, the lab's name and address, a heading, a column header, a legend, the policy line, a footer. Anything else is a note. */
-export function neutralLine(line: string, lab: string | null, inHeader: boolean, patientName: string | null = null): boolean {
+export function neutralLine(line: string, lab: string | null, inHeader: boolean, patientName: string | null = null, pageText: string | null = null): boolean {
   if (/^[-_=*~.|\s]{3,}$/.test(line)) return true;
   if (isLegend(line)) return true;
   let t = line;
@@ -1768,8 +1867,9 @@ export function neutralLine(line: string, lab: string | null, inHeader: boolean,
   if (/^\S.*\(\d{1,2}\)$/.test(t) && isPlainHeading(t.replace(/\s*\(\d{1,2}\)$/, "").replace(/^comp\.\s/i, "Comprehensive "))) return true;
   if (isFurniture(t) || (inHeader && isBrandLine(t)) || isSignOff(t) || isCollectedOn(t) || isOrderedItems(t)) return true;
   // A lab-code legend: "01  BN    Labcorp Burlington    Dir: Sanjai Nagendra, MD", the code and the rest page furniture.
-  const legend = t.match(/^(\d{2}|[A-Z]{2})\s{2,}(?:([A-Z]{2})\s{2,})?(\S.*)$/);
-  if (legend && mayBeLabCode(legend[1]) && (!legend[2] || mayBeLabCode(legend[2])) && neutralLine(legend[3], lab, true, patientName)) return true;
+  const legend = t.match(/^(\d{2}|[A-Z]{2,3})\s{2,}(?:([A-Z]{2})\s{2,})?(\S.*)$/);
+  if (legend && mayBeLabCode(legend[1], pageText ?? undefined) && (!legend[2] || mayBeLabCode(legend[2], pageText ?? undefined)) && neutralLine(legend[3], lab, true, patientName, pageText))
+    return true;
   // Columns of a header line, and header fields run together on one line ("... OR 97630 Lab director: P. Nguyen, MD").
   const chunks = t
     .split(/\s{2,}|\t|\s\|\s|\s-\s/)
@@ -1822,7 +1922,9 @@ function unreadRow(t: string): { printed: string; value: string; key: string | n
     const f = findTest(printed, false);
     // A name the list does not know counts only when it is short, has a critical test's word, and no colon inside ("FAX TO: DR LEE K" is not a name).
     const loose = !/:/.test(printed) && printed.split(/\s+/).length <= 4 ? looseKey(printed) : null;
-    const rest = unstick(rest0.trim());
+    // A time or a date printed between the name and the value ("Troponin T, High Sensitivity   20:52   62   H") is skipped
+    // when looking for the value.
+    const rest = unstick(rest0.trim()).replace(/^(?:\d{1,2}:\d{2}(?::\d{2})?(?:\s*[AaPp][Mm])?|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)\s+(?=[<>]?\d)/, "");
     // A name the list does not know at all counts when the row is marked critical: "Ammonia  210  HH  11-32  umol/L".
     const critMarked = () => {
       const fl = flagTokens(rest.split(/\s+/).slice(1).join(" ").replace(UNIT_RE, " "));
@@ -1906,7 +2008,7 @@ function setStatus(r: LabResult, status: ResultStatus, reason: string, why?: str
   if (status === "critical") {
     if (r.status !== "critical") {
       r.status = "critical";
-      r.criticalBy = "lab";
+      r.criticalBy = "words";
       r.why = why ?? `The lab's words on this page say it is critical: ${reason}.`;
     }
     return;
@@ -1983,6 +2085,7 @@ function auditPage(
   lab: string | null,
   role: "current" | "earlier",
   patientName: string | null = null,
+  repeated: Set<string> = new Set(),
 ): { added: LabResult[]; unread: string[]; notes: Note[] } {
   const lines = text.split("\n");
   const spans = new Map<number, Array<[number, number]>>();
@@ -2000,6 +2103,7 @@ function auditPage(
   let lastNoteLine = -2;
   const rowsOn = (i: number) => mine.filter((r) => hid(r)._line === i);
   const firstRow = Math.min(lines.length, ...mine.map((r) => hid(r)._line ?? lines.length));
+  const lastRow = Math.max(-1, ...mine.flatMap((r) => [hid(r)._line ?? -1, hid(r)._rangeLine ?? -1]));
 
   for (let i = 0; i < lines.length; i++) {
     if (rangeLines.has(i)) continue;
@@ -2007,7 +2111,11 @@ function auditPage(
     for (const [a, b] of spans.get(i) ?? []) line = line.slice(0, a) + " ".repeat(Math.max(0, b - a)) + line.slice(b);
     const t = line.trim();
     if (!t) continue;
-    if (neutralLine(t, lab, i < firstRow, patientName)) continue;
+    if (neutralLine(t, lab, i < firstRow, patientName, text)) continue;
+    // Letterhead above the first row, or a footer after the last row (repeated on pages, or an address, phone, accreditation,
+    // page number, signature or end-of-report line), with nothing in it that could change a result: it stays in the list of
+    // lines the app did not use, which a person reads and ticks, and it does not by itself send the results to a person.
+    if (mine.length && (i < firstRow || (i > lastRow && (repeated.has(t.replace(/\s+/g, " ")) || FOOTER_SHAPE.test(t)))) && plainFurniture(t, patientName, i < firstRow, text)) continue;
     const u = role === "current" ? unreadRow(t) : null;
     if (u && !mine.some((r) => hid(r)._line === i && normName(hid(r)._printed ?? r.test) === normName(u.printed))) {
       const v = parseValue(u.value);
@@ -2251,4 +2359,123 @@ function trends(results: LabResult[]) {
     const direction = Math.abs(a - b) < 1e-9 ? "same" : b > a ? "up" : "down";
     r.trend = { direction, earlier: before.value ?? String(a), earlierUnit: before.unit || before.rangeUnit || null, earlierDate: before.collected, earlierPage: before.page, date: r.collected };
   }
+}
+
+/** Digits OCR prints for letters in a name: 0 o, 1 l, 3 e, 4 a, 5 s, 6 g, 7 t, 8 b. Only inside a word with letters. */
+function ocrLetters(w: string): string {
+  const map: Record<string, string> = { "0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "6": "g", "7": "t", "8": "b" };
+  return w.replace(/\d/g, (d, i) => {
+    const l = map[d] ?? d;
+    return i === 0 || /[A-Z]/.test(w[i - 1] ?? "") ? l.toUpperCase() : l;
+  });
+}
+
+/** The shapes of a footer line: an address, a phone, an accreditation, a page number, a signature, the end of the report. */
+const FOOTER_SHAPE =
+  /\b(?:page\s+\d+(?:\s*(?:of|\/)\s*\d+)?|tel|telephone|phone|fax|p\.?\s?o\.?\s+box|suite|clia|cap|ukas|iso\s*15189|cola|npi|accredit\w*|licen[cs]\w*|director|dir|laborator(?:y|ies)|electronic\w*|e-?sign\w*|digitally|signature|signed|verified|authori[sz]ed|released|reviewed by|end of (?:the )?report|report (?:complete|generated|printed)|printed|generated|https?:\/\/|www\.|reproduc\w*|copyright)\b|\(\d{3}\)\s?\d{3}-\d{4}|\b\d{3}[-.]\d{3}[-.]\d{4}\b|\+\d{1,3}\s\d|\*{2,}\s*end|\b[A-Z]{2}\s+\d{5}(?:-\d{4})?\b/i;
+
+/** Column headings only: "TEST   RESULT   FLAG   UNITS   REFERENCE   SITE". */
+const COLUMN_WORDS = new Set("test tests component name result results value your flag flags units unit reference ref. ref range ranges interval intervals standard site lab code".split(" "));
+/** Words about the sample itself that can change what a result means. */
+const SAMPLE_WORD =
+  /\b(?:hemoly\w*|haemoly\w*|lipem\w*|lipaem\w*|icter\w*|clot\w*|qns|insufficient|leak\w*|unlabel\w*|mislabel\w*|contaminat\w*|dilut\w*|stabilit\w*|unstable|delay\w*|refrigerat\w*|frozen|thaw\w*|urine|csf|fluid|capillary|arterial|cord|swab|stool|timed|fasting|heparin\w*|edta|citrate)\b/i;
+/** Words that make a line more than letterhead, whatever field they sit in. */
+const DANGER_WORD =
+  /\b(?:void|invalid|urgent|stat|asap|post|pre|trough|peak|previous|prior|earlier|historical|cumulative|copy|duplicate|pending|cancel\w*|interim|addend\w*|amend\w*|correct\w*|revis\w*|redraw\w*|recollect\w*|repeat\w*|reject\w*|wrong|pregnan\w*|child\w*|pediatric|paediatric|infant|newborn|neonat\w*|interfer\w*|biotin|warning|caution|alert|attention|important|note|notes|comment\w*|see|abnormal|normal|high|low|positive|negative|reactive|detected|correlat\w*|recommend\w*|clinical|values?|verify|confirm\w*|test(?:ed|ing)?|result\w*|patient|pt|name|dob|birth|age|sex|gender|male|female|years?|months?|weeks?)\b/i;
+/** Organisation words that make a capitalised line a letterhead: "NORTHLINE REFERENCE LABORATORIES". */
+const ORG_WORD = /\b(?:laborator(?:y|ies)|labs|hospital|medical|center|centre|clinic|health|healthcare|pathology|trust|foundation|diagnostics|department|dept|services|kidney|specialty|reference)\b/i;
+/** Letterhead and footer labels, by the kind of value each takes: a date, an ID, a person, a place. */
+const DATE_LABEL = /^(?:coll(?:ected)?|recd|received|reported|date\s+received|date\s+reported|sample\s+date|report\s+date|sample\s+collected|printed|report\s+generated|resulted)$/i;
+const ID_LABEL = /^(?:report|specimen(?:\s+id)?|control\s+id|sample\s+id|lab\s+(?:no|number|id)\.?|acc(?:ession)?\s*#?|nhs\s+no\.?|mrn|acct|account|clia\s*#?|req(?:uisition)?\s*#?)$/i;
+const PERSON_LABEL = /^(?:requesting\s+gp|requesting|gp|consultant|attn|ordered\s+by|ordering(?:\s+(?:provider|physician))?|nephrologist|signed\s+by|lab(?:oratory)?\s+director|dir|director)$/i;
+const PLACE_LABEL = /^(?:ward|practice|client|submitter|location|loc)$/i;
+const EXTRA_FIELD = /^([A-Za-z][A-Za-z .]{0,28}?)\s*(?:#\s*:?|:)\s*(.+)$/;
+/** The same labels with no colon: "Lab No. 26-88120", "REPORT 88301", "Report generated 11/21/2026 05:12". */
+const BARE_FIELD = /^(lab\s+no\.?|report|nhs\s+no\.?|clia|report\s+generated|printed|date\s+(?:collected|received|reported))\s+(\d.*|[A-Z0-9-]*\d[A-Z0-9-]*)$/i;
+/** Department headings with no test name, above the rows: "BIOCHEMISTRY", "HAEMATOLOGY". */
+const DEPARTMENT = /^(?:bio)?chemistry|ha?ematology|serology|immunology|coagulation|endocrinology|microbiology$/i;
+
+/**
+ * A letterhead or footer line made only of pieces from a closed list: a field from EXTRA_FIELD whose value is an ID, a date,
+ * a person or a place; a lab's or hospital's name; an address, a phone number, a web address, a page number; an
+ * accreditation or signature sentence; "End of report"; column headings. No piece may hold a test name, a value with a unit,
+ * a range, a problem, critical, status or sample word, or another person's name. Any doubt keeps the line a note.
+ */
+function plainFurniture(t0: string, patientName: string | null, aboveRows: boolean, pageText = ""): boolean {
+  // Signature phrases are read as one label: "VERIFIED BY: AUTOVERIFICATION", "Authorised by: Duty Biochemist".
+  const t = t0.replace(/\b(?:auto-?verification|auto-?verified)\b/gi, "autosigned").replace(/\b(?:verified|reviewed|authori[sz]ed|released)\s+by\b/gi, "signed by");
+  // A lab-code legend ("01  BN   Northline Burlington   Dir: J. Marsh, MD"): the code, then the lab's name and director.
+  const legend = t.match(/^(\d{2}|[A-Z]{2,3})\s{2,}(?:([A-Z]{2})\s{2,})?(\S.*)$/);
+  if (legend && mayBeLabCode(legend[1], pageText || undefined) && (!legend[2] || mayBeLabCode(legend[2], pageText || undefined)))
+    return legend[3].split(/\s{2,}/).every((c) => plainFurniture(c, patientName, aboveRows, pageText) || (PLACE.test(c) && !DANGER_WORD.test(c) && !hasTestToken(c) && !problemWords(c)));
+  // A web address is read past ("https://mychart.example.org/results").
+  // So is a draw station as the whole value of a location field ("LOC: OUTPATIENT DRAW").
+  const bare = t.replace(/\bhttps?:\/\/\S+|\bwww\.\S+/gi, " ").replace(/\b(loc(?:ation)?\s*:\s*)(?:outpatient|inpatient)\s+draw(?:\s+station)?(?=\s{2,}|$)/gi, "$1Draw Station");
+  if (problemWords(bare) && !/^[A-Za-z .]*\b(?:result|results|flag)\b/i.test(t)) return false;
+  if (CRIT_WORDS.test(t) || SAMPLE_WORD.test(t) || CORRECTED.test(t) || PRELIM.test(t) || unreadRow(t)) return false;
+  // Column headings above the rows, maybe after a section heading ("CHEMISTRY   Result   Flag   Units   Reference").
+  const words = t
+    .toLowerCase()
+    .split(/[^a-z.]+/)
+    .map((w) => w.replace(/\.$/, ""))
+    .filter(Boolean);
+  if (
+    aboveRows &&
+    !/\d/.test(t) &&
+    words.length >= 2 &&
+    words.some((w) => COLUMN_WORDS.has(w)) &&
+    !DANGER_WORD.test(words.filter((w) => !COLUMN_WORDS.has(w)).join(" ")) &&
+    words.every((w) => COLUMN_WORDS.has(w) || (HEADING_OK.has(w) && !hasTestToken(w)))
+  )
+    return true;
+  if (problemWords(bare)) return false;
+  const chunks = t
+    .split(/\s{2,}|\t|\s\|\s/)
+    .map((c) => c.trim())
+    .filter(Boolean);
+  return chunks.every((c) => {
+    if (neutralLine(c, null, aboveRows, patientName)) return true;
+    if (hasTestToken(c) || (c.match(UNIT_RE) ?? []).length) return false;
+    // Shapes: a page number, the end of the report, a web address, a phone, a P.O. box, a fixed sentence.
+    if (/^(?:\*+\s*)?(?:end of (?:the )?report|final report|patient report|pathology report|report)(?:\s*\*+)?$/i.test(c)) return true;
+    if (/^page\s+\d+\s*(?:of|\/)\s*\d+$/i.test(c) || /^https?:\/\/\S+$|^www\.\S+$/i.test(c)) return true;
+    if (/^(?:tel|phone|fax)\s*:?\s*\+?[\d\s().-]{7,20}$/i.test(c) || /^p\.?\s?o\.?\s+box\s+\d{1,6}$/i.test(c)) return true;
+    if (/^questions\?\s+call\s+(?:client\s+services|us|the lab(?:oratory)?)\s+[\d\s().-]{7,16}$/i.test(c)) return true;
+    if (/^(?:ukas|cap|cola)\s+accredited\s+(?:medical\s+)?laboratory(?:\s+no\.?\s*\d+)?$/i.test(c)) return true;
+    if (/^this report (?:is electronically (?:generated|signed|verified)(?: and needs no signature)?|may be reproduced only in full)\.?$/i.test(c)) return true;
+    if (DANGER_WORD.test(c)) return false;
+    // A date and time alone ("11/20/26 0941"), or a one-word brand above the rows ("MyHealthLink").
+    if (onlyDateTime(c.replace(/(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\s+\d{4}\b/, "$1"))) return true;
+    if (aboveRows && /^[A-Z][a-z]+(?:[A-Z][a-z]+)+$/.test(c)) return true;
+    // A labelled field: its value is a date, an ID with a digit, a person with a title or credentials, or a place.
+    if (/^final$/i.test(c) || (aboveRows && DEPARTMENT.test(c))) return true;
+    // A street address with a room or suite: "400 Government Center, Room 12".
+    if (/^\d{1,6}\s+[A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+){0,3},\s*(?:Room|Suite|Ste|Floor|Fl|Bldg|Building|Unit)\s+[A-Za-z0-9]{1,5}$/.test(c)) return true;
+    const f = c.match(EXTRA_FIELD) ?? c.match(BARE_FIELD);
+    if (f) {
+      const label = f[1].trim();
+      const v = f[2]
+        .trim()
+        .replace(/\s+(?:ET|EST|EDT|CT|PT|UTC|GMT)$/, "")
+        .replace(/(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\s+\d{4}$/, "$1");
+      if (DATE_LABEL.test(label)) return onlyDateTime(v);
+      if (ID_LABEL.test(label)) return (ID.test(v) && /\d/.test(v)) || /^\d[\d ]{5,18}\d$/.test(v);
+      if (PERSON_LABEL.test(label))
+        return (
+          /^(?:autosigned|tech\s+\d{1,6}|duty\s+biochemist)$/i.test(v) ||
+          (/\b(?:Dr|MD|DO|NP|PA|RN|PhD|MBBS|RD)\b/.test(v) && isPerson(v.replace(/^Dr\.?\s+/, ""))) ||
+          (label.toLowerCase() === "signed by" && /^lab specialist$/i.test(v))
+        );
+      if (PLACE_LABEL.test(label) && /^(?:outpatient|inpatient)\s+draw(?:\s+station)?$/i.test(v)) return true;
+      if (PLACE_LABEL.test(label)) return PLACE.test(v.replace(/\s*\([A-Z0-9]{2,8}\)$/, "")) && !v.split(/\s+/).some((w) => NOT_IN_NAME.has(w.toLowerCase()));
+      return false;
+    }
+    // A lab's name with its street address: "QUESTAR DIAGNOSTICS-WEST, 8401 FALLBROOK AVE".
+    const named = c.match(/^([^,]+),\s*(\d.*)$/);
+    if (named && ORG_WORD.test(named[1]) && PLACE.test(named[1].trim()) && isAddress(named[2].replace(/,\s*/g, " "))) return true;
+    // A lab's or hospital's name: capitalised words with an organisation word, no sentence.
+    if (ORG_WORD.test(c) && PLACE.test(c)) return true;
+    // A street address or a city line.
+    return (isAddress(c.replace(/,\s*/g, " ")) || CITY.test(c)) && !DANGER_WORD.test(c);
+  });
 }

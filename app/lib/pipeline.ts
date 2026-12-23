@@ -36,7 +36,7 @@ import {
 import { summarize } from "./checks";
 import { buildResults } from "./results";
 import { demoResults } from "./samples";
-import { approvalBlockers, current, letterBlocked, linesKey } from "./status";
+import { approvalBlockers, called, criticals, current, effective, factsKey, letterBlocked, linesKey, lowerCriticalRefusal, resultKey } from "./status";
 import { getReport, updateReport } from "./store";
 import { demoCall, SullyError, TEXT_TO_JSON_PATH, type ChatMessage } from "./sully";
 import type { ApiCall, Issue, LabResult, Letter, Line, Report, ResultStatus } from "./types";
@@ -155,6 +155,15 @@ export async function runRead(id: string, hooks: RunHooks = {}): Promise<Report 
       if (o?.override && o.status === r.status && o.why === r.why) r.override = o.override;
       else if (o?.override) changed = true;
     }
+    // A read that changes any status (new code, a changed limit or test list) or the set of results throws the letter
+    // away: its lines were written from the old statuses.
+    const statusOf = (rs: LabResult[]) =>
+      rs
+        .filter((r) => r.role === "current")
+        .map((r) => `${r.page}|${r.test}|${r.value}|${effective(r)}`)
+        .sort()
+        .join("\n");
+    if (statusOf(fresh.analysis?.results ?? []) !== statusOf(built.results)) changed = true;
 
     // M1: one line per current result for the care team.
     const now = built.results.filter((r) => r.role === "current");
@@ -254,6 +263,8 @@ export async function runLetter(id: string, hooks: RunHooks = {}): Promise<Repor
   const { allow, state } = allower(demo, hooks);
   try {
     if (letterBlocked(start)) throw new Error("A result is critical. Call the patient first and record the call. Then the letter can be drafted.");
+    // The facts the letter is written from. If they change while it is drafted, the draft is thrown away.
+    const facts = factsKey(start);
     const now = current(start);
     if (!now.length) throw new Error("This report has no results to explain.");
     const groups = groupsOf(now);
@@ -285,9 +296,23 @@ export async function runLetter(id: string, hooks: RunHooks = {}): Promise<Repor
       grade: final.grade,
       source: out.raw,
       key,
+      facts,
       at: new Date().toISOString(),
     };
     return await updateReport(id, (c) => {
+      if (factsKey(c) !== facts || letterBlocked(c)) {
+        c.letter = undefined;
+        c.approved = undefined;
+        c.letterStep = {
+          ...c.letterStep,
+          status: "error",
+          finishedAt: new Date().toISOString(),
+          progress: undefined,
+          error: { title: "Draft it again", message: "A status changed while the letter was drafted, so the draft was thrown away. Draft the letter again." },
+        };
+        c.calls.push(...calls.splice(0));
+        return;
+      }
       c.letter = letter;
       c.approved = undefined;
       c.letterStep = { status: "done", startedAt: c.letterStep.startedAt, finishedAt: new Date().toISOString(), result: { lines: letter.lines.length } };
@@ -353,8 +378,12 @@ function merge(a: unknown, b: unknown): unknown {
 /** Records that a person called the patient about the Critical results. */
 export async function recordCall(id: string, by: string, note: string): Promise<Report> {
   return updateReport(id, (c) => {
-    c.call = { by, at: new Date().toISOString(), note: note.trim().slice(0, 2000) };
+    // The call covers the results that are Critical now, and every result an earlier call covered.
+    const covers = [...new Set([...(c.call?.covers ?? []), ...criticals(c).map(resultKey)])];
+    if (c.call) c.earlierCalls = [...(c.earlierCalls ?? []), c.call];
+    c.call = { by, at: new Date().toISOString(), note: note.trim().slice(0, 2000), covers };
     c.approved = undefined;
+    if (c.letter) c.letter.facts = factsKey(c);
   });
 }
 
@@ -363,6 +392,25 @@ export async function setOverride(id: string, rid: string, change: { status: Res
   return updateReport(id, (c) => {
     const r = c.analysis?.results.find((x) => x.id === rid);
     if (!r || r.role !== "current") return;
+    // A Critical is lowered only under the rule in lowerCriticalRefusal, checked here under the store's lock too.
+    if (change && lowerCriticalRefusal(c, r, change.status, change.reason)) return;
+    const from = effective(r);
+    if (r.status === "critical" || from === "critical" || change?.status === "critical")
+      c.audit = [
+        ...(c.audit ?? []),
+        {
+          at: new Date().toISOString(),
+          by: change?.by ?? r.override?.by ?? "",
+          result: r.id,
+          test: r.test,
+          value: r.value,
+          from,
+          to: change ? change.status : "cleared",
+          reason: change?.reason ?? "change undone",
+          criticalBy: r.criticalBy,
+          called: called(c, r),
+        },
+      ];
     if (change) r.override = { ...change, at: new Date().toISOString() };
     else delete r.override;
     refreshLines(c, r);
@@ -384,6 +432,8 @@ function refreshLines(c: Report, r: LabResult) {
   const line = c.letter.lines.find((l) => l.about === r.group);
   const g = groups.find((x) => x.group === r.group);
   if (line && g) Object.assign(line, { text: fallbackGroup(g.results), fallback: true, edited: undefined });
+  // The changed group's line is plain code's again, written from the new status: the letter matches the facts.
+  c.letter.facts = factsKey(c);
   recheck(c);
 }
 
@@ -441,9 +491,17 @@ export async function markLinesRead(id: string, by: string, page: number, read: 
 export async function approve(id: string, by: string): Promise<Report | { error: string }> {
   const r = await getReport(id);
   if (!r) return { error: "Report not found." };
-  const blockers = approvalBlockers(r);
-  if (blockers.length) return { error: blockers.join(" ") };
-  return updateReport(id, (c) => void (c.approved = { by, at: new Date().toISOString() }));
+  // The check runs inside the same store update as the approval, so a change made meanwhile is seen.
+  const refused = { error: "" };
+  const out = await updateReport(id, (c) => {
+    const blockers = approvalBlockers(c);
+    if (blockers.length) {
+      refused.error = blockers.join(" ");
+      return;
+    }
+    c.approved = { by, at: new Date().toISOString() };
+  });
+  return refused.error ? refused : out;
 }
 
 function emptyAnalysis(): NonNullable<Report["analysis"]> {

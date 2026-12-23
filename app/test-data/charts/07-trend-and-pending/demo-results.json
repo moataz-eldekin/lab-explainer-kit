@@ -150,7 +150,7 @@
      "range_unit": null,
      "flag": null,
      "collected": "11/17/2026",
-     "status": "Preliminary",
+     "status": "Pending",
      "comment": "Culture in progress. Final report to follow in 24-48 hours.",
      "quote": "Urine Culture             Pending"
     }
@@ -158,31 +158,31 @@
   }
  },
  "lines": {
-  "b4153fee2bcf2d94": {
+  "e0ce0af22e2c6708": {
    "results": [
     {
      "id": "R4",
-     "text": "A1c 6.6%, range 4.0-5.6%, needs review; preliminary report. Earlier 6.1% on May 12, 2026, up."
+     "text": "A1c 6.6%, range 4.0-5.6%, needs review \u2014 preliminary report. Earlier 6.1% on May 12, 2026, up."
     },
     {
      "id": "R5",
-     "text": "LDL cholesterol 118 mg/dL, range <100, needs review; preliminary report. Earlier 142 mg/dL on May 12, 2026, down."
+     "text": "LDL cholesterol 118 mg/dL, range <100, needs review \u2014 preliminary report. Earlier 142 mg/dL on May 12, 2026, down."
     },
     {
      "id": "R6",
-     "text": "HDL cholesterol 52 mg/dL, range >39, needs review; preliminary report."
+     "text": "HDL cholesterol 52 mg/dL, range >39, needs review \u2014 preliminary report."
     },
     {
      "id": "R7",
-     "text": "Creatinine 1.01 mg/dL, range 0.51-0.95, needs review; preliminary report. Earlier 0.94 mg/dL on May 12, 2026, up."
+     "text": "Creatinine 1.01 mg/dL, range 0.51-0.95, needs review \u2014 preliminary report. Earlier 0.94 mg/dL on May 12, 2026, up."
     },
     {
      "id": "R8",
-     "text": "Kidney filter rate (eGFR) 58 mL/min/1.73m2, range >59, needs review; preliminary report."
+     "text": "Kidney filter rate (eGFR) 58 mL/min/1.73m2, range >59, needs review \u2014 preliminary report."
     },
     {
      "id": "R9",
-     "text": "Urine culture: not ready."
+     "text": "Urine culture not ready."
     }
    ]
   },
@@ -190,15 +190,15 @@
    "groups": [
     {
      "group": "kidney",
-     "text": "Your creatinine and kidney filter rate (eGFR) are being checked by your care team. Your creatinine went up since May 12, 2026."
+     "text": "Your creatinine is 1.01 mg/dL, and your care team is checking this result. It went up from 0.94 mg/dL on May 12, 2026. Your kidney filter rate (eGFR) is 58 mL/min/1.73m2, and your care team is checking this result."
     },
     {
      "group": "sugar",
-     "text": "Your A1c is being checked by your care team. Your A1c went up since May 12, 2026."
+     "text": "Your A1c is 6.6%, and your care team is checking this result. It went up from 6.1% on May 12, 2026."
     },
     {
      "group": "cholesterol",
-     "text": "Your LDL cholesterol and HDL cholesterol are being checked by your care team. Your LDL cholesterol went down since May 12, 2026."
+     "text": "Your LDL cholesterol is 118 mg/dL, and your care team is checking this result. It went down from 142 mg/dL on May 12, 2026. Your HDL cholesterol is 52 mg/dL, and your care team is checking this result."
     },
     {
      "group": "urine",
