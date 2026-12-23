@@ -4,7 +4,7 @@ An open-source app that reads a patient's lab report, checks every result agains
 
 On ordinary letterhead, expect every result to go to a person: 0 of 185 clean results in our last probe came out In range.
 
-**Try it:** live demo and video walkthrough coming soon.
+**Try it:** [live demo](https://sullybuild.vercel.app/lab-explainer) (one click to log in; made-up reports; capped at about 60 live Sully requests a day, after that the samples replay a recorded run). A video walkthrough is coming soon.
 
 **The AI never decides whether a result is in range.** It reads and it writes. The status comes from plain code and the words on the page. The app sends nothing and places no orders.
 
@@ -42,7 +42,7 @@ On ordinary letterhead, expect every result to go to a person: 0 of 185 clean re
 
 **"In range" means inside the range printed on this report, with every word on the row known. It does not mean nothing is wrong.** The lab may print the wrong range, a note may change what a result means, and a rule may miss a line. In the FHIR export the code stays the HL7 "N" (display "Normal"), with "In range (inside the range printed on this report)" as its text.
 
-**The final guard is a person reading the lines the app did not use.** After each read, the review page lists every line of each page that is not a result row, word for word: letterhead, headers, footers, headings, notes, and the lines the rules treated as page furniture. A page left out whole (another patient, a repeat, a blank page) is listed with all its lines, and needs its tick too. A page with any digit or test name is never called blank. The clinician ticks each page. The server refuses approval until every page is ticked, records who ticked and when, and refuses a tick on lines that changed since the screen loaded. Any new read clears every tick and the approval. Why: six probe rounds by AI reviewers each found new slips ([TESTING.md](docs/TESTING.md)). Every rule that calls a line furniture or a harmless note can be wrong.
+**The final guard is a person reading the lines the app did not use.** After each read, the review page lists every line of each page that is not a result row, word for word: letterhead, headers, footers, headings, notes, and the lines the rules treated as page furniture. A page left out whole (another patient, a repeat, a blank page) is listed with all its lines, and needs its tick too. A page with any letter or digit is never called blank, unless it only says it was left blank. The clinician ticks each page. The server refuses approval until every page is ticked, records who ticked and when, and refuses a tick on lines that changed since the screen loaded. Any new read clears every tick and the approval. Why: six probe rounds by AI reviewers each found new slips ([TESTING.md](docs/TESTING.md)). Every rule that calls a line furniture or a harmless note can be wrong.
 
 ## When it asks a person
 

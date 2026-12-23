@@ -237,8 +237,9 @@ export function ReportView({
           {rep.letterStep.status === "error" && rep.letterStep.error ? <ErrorNotice error={rep.letterStep.error} /> : null}
           {error ? <ErrorNotice error={error} /> : null}
 
-          {done && a ? (
-            <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] xl:grid-cols-[1fr_1fr]">
+          {/* Hidden, not removed, while a read runs: a call note, a reason or a letter edit being typed is still there after it. */}
+          {a ? (
+            <div hidden={!done} className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] xl:grid-cols-[1fr_1fr]">
               <div className="flex min-w-0 flex-col gap-6">
                 {crit.length ? <CallBox report={rep} results={crit} readOnly={readOnly} busy={busy} onRecord={recordCall} onPick={pick} /> : null}
 
