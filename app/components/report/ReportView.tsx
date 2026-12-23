@@ -96,6 +96,13 @@ export function ReportView({
       await fn();
     } catch (err) {
       setError(asAppError(err));
+      // A refusal ("changed since this page was loaded", "wait") means the report moved on: show it as it is now, next to
+      // the message, so nobody has to reload.
+      try {
+        setRep((await api<ReportResponse>(`/api/reports/${rep.id}`)).report);
+      } catch {
+        // keep the last known state
+      }
       throw err;
     } finally {
       setBusy(false);
@@ -715,7 +722,27 @@ function LetterPanel({
             </div>
           );
         })}
-        <div className="overflow-x-auto">
+        {/* On a phone each result is a small card, so "What it means" is never cut off. */}
+        <ul className="flex flex-col gap-2 text-[14px] sm:hidden">
+          {doc.table.map((t) => (
+            <li key={t.id} className="flex flex-col gap-0.5 border-t border-fog pt-2">
+              <span className="font-medium">{t.test}</span>
+              <span>
+                <span className="text-graphite">Your result: </span>
+                {t.result}
+              </span>
+              <span>
+                <span className="text-graphite">Range on your report: </span>
+                {t.range}
+              </span>
+              <span>
+                <span className="text-graphite">What it means: </span>
+                {t.means}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto sm:block">
           <table className="w-full text-left text-[14px]">
             <thead className="text-graphite">
               <tr>

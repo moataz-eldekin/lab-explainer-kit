@@ -14,7 +14,7 @@ import { catalog, groupName } from "./catalog";
 import { hashText } from "./extract";
 import { longDay } from "./format";
 import { chat, M1_MODEL, type ChatMessage } from "./sully";
-import { claimFit, NO_RANGE } from "./fit";
+import { claimFit, NO_RANGE, sideShown } from "./fit";
 import { effective } from "./status";
 import type { ApiCall, Issue, LabResult, Line } from "./types";
 
@@ -41,7 +41,7 @@ function statusFact(r: LabResult): string {
   if (st === "normal") return f === "inside" ? STATUS_FACT.normal : `reviewed by the care team; ${none}`;
   if (st === "high") return f === "above" ? STATUS_FACT.high : `marked high by the care team; ${none}`;
   if (st === "low") return f === "below" ? STATUS_FACT.low : `marked low by the care team; ${none}`;
-  if (st === "abnormal" && r.override && f === "none") return `marked not the usual result by the care team; ${none}`;
+  if (st === "abnormal" && !sideShown(r, st)) return `marked not the usual result by the care team; ${none}`;
   return STATUS_FACT[st];
 }
 /** A Critical in the letter says whether a recorded call covers it. The care team's lines never mention calls. */
@@ -190,7 +190,7 @@ export function fallbackSentence(r: LabResult, called = false): string {
       if (f === "below") return `Your ${head} was ${val(r)}. This is lower than the lab's usual range.${range}${trend}`;
       return `Your ${head} was ${val(r)}. Your care team marked this result low.${noRange}${trend}`;
     case "abnormal":
-      if (r.override && f === "none") return `Your ${head} was ${r.value}. Your care team marked this result as not the usual result.${noRange}`;
+      if (!sideShown(r, "abnormal")) return `Your ${head} was ${r.value}. Your care team marked this result as not the usual result.${noRange}`;
       return `Your ${head} was ${r.value}. This is not the usual result.${r.range ? ` The lab expects ${r.range}.` : ""}`;
     case "critical":
       // Only a recorded call that covers this result lets the letter say the patient was called.
@@ -222,7 +222,7 @@ function kindOf(r: LabResult, isCalled: boolean): string {
   if (st === "normal") return f === "inside" ? "inside" : r.override ? `reviewed${none}` : "look";
   if (st === "high") return f === "above" ? "above" : `marked-high${none}`;
   if (st === "low") return f === "below" ? "below" : `marked-low${none}`;
-  if (st === "abnormal") return r.override && f === "none" ? "marked-abnormal-none" : "abnormal";
+  if (st === "abnormal") return sideShown(r, st) ? "abnormal" : `marked-abnormal${none}`;
   if (st === "critical") return isCalled ? "called" : "critical";
   return st;
 }
@@ -241,6 +241,7 @@ const COMPACT: Record<string, (n: string, m: boolean) => string> = {
   "marked-high-none": (n, m) => `Your care team marked your ${n} ${PL(m, "result", "results")} high.${NONE_SAID}`,
   "marked-low": (n, m) => `Your care team marked your ${n} ${PL(m, "result", "results")} low.`,
   "marked-low-none": (n, m) => `Your care team marked your ${n} ${PL(m, "result", "results")} low.${NONE_SAID}`,
+  "marked-abnormal": (n, m) => `Your care team marked your ${n} ${PL(m, "result", "results")} as not the usual result.`,
   "marked-abnormal-none": (n, m) => `Your care team marked your ${n} ${PL(m, "result", "results")} as not the usual result.${NONE_SAID}`,
   called: (n, m) => `Your care team called you about your ${n} ${PL(m, "result", "results")}.`,
   critical: (n, m) => `Your ${n} ${PL(m, "result is", "results are")} critical. Your care team is checking ${PL(m, "it", "them")}.`,
@@ -268,6 +269,8 @@ export function fallbackTeam(r: LabResult): string {
   const trend = r.trend && r.trend.earlierDate ? `; was ${r.trend.earlier} on ${r.trend.earlierDate}` : "";
   // A status a person set that the numbers do not show: the app's label in quotes, never a claim about a range.
   if (r.override && st === "normal" && claimFit(r) !== "inside") return `${head}: status "In range", set by a clinician${claimFit(r) === "none" ? "; no range is printed" : ""}${trend}.`;
+  if (r.override && (st === "high" || st === "low" || st === "abnormal") && !sideShown(r, st))
+    return `${head}: status "${{ high: "High", low: "Low", abnormal: "Abnormal" }[st]}", set by a clinician${claimFit(r) === "none" ? "; no range is printed" : ""}${trend}.`;
   if (r.override) return `${head}: ${statusWord(st)} (changed by a clinician)${trend}.`;
   if (st === "look") return `${head}: needs review (${r.reasons.slice(0, 2).join("; ")})${trend}.`;
   return `${head}: ${statusWord(st)}${trend}.`;

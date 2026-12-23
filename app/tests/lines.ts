@@ -104,7 +104,7 @@ async function server() {
       "approval names the pages to read",
       approvalBlockers(r).some((b) => b.startsWith("Read the lines the app did not use")),
     );
-    for (const x of undecided(r)) r = await setOverride(report.id, x.id, { status: x.status === "look" ? "high" : x.status, reason: "checked the page", by: "Dr. Test" });
+    for (const x of undecided(r)) r = (await setOverride(report.id, x.id, { status: x.status === "look" ? "high" : x.status, reason: "checked the page", by: "Dr. Test" })).report;
     const p1 = unused.find((p) => p.lines.length)!;
     const stale = await markLinesRead(report.id, "Dr. Test", p1.page, true, "00000000");
     check("a tick on lines the person did not see is refused", "error" in stale);

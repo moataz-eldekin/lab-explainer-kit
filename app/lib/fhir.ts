@@ -4,7 +4,7 @@
  * No LOINC codes: the app does not guess codes. Add them from your lab interface.
  * Plain code, no Sully call. Nothing is sent anywhere: the file is for your EHR.
  */
-import { rangeFit } from "./fit";
+import { rangeFit, sideShown } from "./fit";
 import { parseRange } from "./labs";
 import { current, effective } from "./status";
 import type { LabResult, Report } from "./types";
@@ -101,7 +101,10 @@ function observation(r: LabResult, subject: { reference: string; display: string
         ? fit === "inside"
           ? "In range (inside the range printed on this report)"
           : `In range (${byPerson || "set by plain code"})`
-        : interp.display;
+        : // High, Low or Abnormal set by a person when the numbers do not show it: say so, never a side of the range.
+          r.override && (st === "high" || st === "low" || st === "abnormal") && !sideShown(r, st)
+          ? `${interp.display} (${byPerson}; the numbers do not show it)`
+          : interp.display;
   if (interp) res.interpretation = [{ coding: [{ system: V3, ...interp }], text }];
   res.note = [
     { text: r.why },

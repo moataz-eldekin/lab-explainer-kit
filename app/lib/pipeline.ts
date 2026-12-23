@@ -35,7 +35,7 @@ import {
 import { summarize } from "./checks";
 import { buildResults } from "./results";
 import { demoResults } from "./samples";
-import { approvalBlockers, called, criticalKeys, current, effective, factsKey, inRangeRefusal, letterBlocked, linesKey, lowerCriticalRefusal, readRunning } from "./status";
+import { approvalBlockers, called, criticalKeys, current, effective, factsKey, inRangeRefusal, letterBlocked, letterRunning, linesKey, lowerCriticalRefusal, readRunning } from "./status";
 import { getReport, updateReport } from "./store";
 import { demoCall, SullyError, TEXT_TO_JSON_PATH, type ChatMessage } from "./sully";
 import type { ApiCall, Issue, LabResult, Letter, Line, Report, ResultStatus } from "./types";
@@ -59,13 +59,35 @@ function allower(demo: boolean, hooks: RunHooks) {
   return { allow, state };
 }
 
-/** Marks a step as started. Returns false if one is already running. */
+/** Marks a step as started. Returns false if one is already running, or (for the letter) if it may not start now. */
 export async function claim(id: string, step: "read" | "letterStep"): Promise<boolean> {
+  return (await claimStep(id, step)).ok;
+}
+
+/**
+ * Marks a step as started, with every check made under the store's lock, so nothing changes between the check and the
+ * write. The callback may run more than once, so it starts from a clean answer each time.
+ */
+export async function claimStep(id: string, step: "read" | "letterStep"): Promise<{ ok: boolean; refused?: string }> {
   let claimed = false;
+  let refused: string | undefined;
   await updateReport(id, (r) => {
+    claimed = false;
+    refused = undefined;
     const s = r[step];
     const running = s.status === "running" && s.startedAt && Date.now() - new Date(s.startedAt).getTime() < STALE_MS;
-    if (running || (step === "letterStep" && r.read.status === "running")) return;
+    if (running) {
+      refused = step === "read" ? "This report is already being read." : "The letter is already being written.";
+      return;
+    }
+    if (step === "letterStep" && r.read.status !== "done") {
+      refused = r.read.status === "running" ? "The report is being read. Draft the letter when the read is done." : "Read the report first.";
+      return;
+    }
+    if (step === "letterStep" && letterBlocked(r)) {
+      refused = "A critical result needs a recorded call that covers it. Call the patient, then record the call. Then the letter can be drafted.";
+      return;
+    }
     r[step] = {
       ...s,
       status: "running",
@@ -76,7 +98,7 @@ export async function claim(id: string, step: "read" | "letterStep"): Promise<bo
     } as never;
     claimed = true;
   });
-  return claimed;
+  return { ok: claimed, refused };
 }
 
 const STATUSES: ResultStatus[] = ["normal", "high", "low", "abnormal", "critical", "not_ready", "look"];
@@ -400,6 +422,7 @@ function merge(a: unknown, b: unknown): unknown {
 export async function recordCall(id: string, by: string, note: string, shown?: string[]): Promise<{ report: Report; refused?: string }> {
   let refused: string | undefined;
   const report = await updateReport(id, (c) => {
+    refused = undefined;
     if (readRunning(c)) {
       refused = "The report is being read. Record the call when the read is done.";
       return;
@@ -419,13 +442,37 @@ export async function recordCall(id: string, by: string, note: string, shown?: s
   return { report, refused };
 }
 
-/** Changes one result's status, with a reason. The lines about it switch to plain code's wording. */
-export async function setOverride(id: string, rid: string, change: { status: ResultStatus; reason: string; by: string } | null): Promise<Report> {
-  return updateReport(id, (c) => {
+/**
+ * Changes one result's status, with a reason. The lines about it switch to plain code's wording. Every check runs under
+ * the store's lock before anything is written: when one refuses, nothing changes (no status, no audit entry) and the
+ * answer says why. The callback may run more than once, so it starts from a clean answer each time.
+ */
+export async function setOverride(id: string, rid: string, change: { status: ResultStatus; reason: string; by: string } | null): Promise<{ report: Report; refused?: string }> {
+  let refused: string | undefined;
+  const report = await updateReport(id, (c) => {
+    refused = undefined;
     const r = c.analysis?.results.find((x) => x.id === rid);
-    if (!r || r.role !== "current") return;
-    // A Critical is lowered only under the rule in lowerCriticalRefusal, checked here under the store's lock too.
-    if (change && (lowerCriticalRefusal(c, r, change.status, change.reason) || inRangeRefusal(r, change.status))) return;
+    if (!r || r.role !== "current") {
+      refused = "That result does not exist.";
+      return;
+    }
+    // While the report is read, statuses wait: the read would otherwise save over the change.
+    if (readRunning(c)) {
+      refused = "The report is being read. Change statuses when the read is done.";
+      return;
+    }
+    // While the letter is drafted, statuses stay as they are: the letter is written from them.
+    if (letterRunning(c)) {
+      refused = "The letter is being drafted. Change statuses when it is done.";
+      return;
+    }
+    if (change) {
+      const no = inRangeRefusal(r, change.status) ?? lowerCriticalRefusal(c, r, change.status, change.reason);
+      if (no) {
+        refused = no;
+        return;
+      }
+    }
     const from = effective(r);
     if (r.status === "critical" || from === "critical" || change?.status === "critical")
       c.audit = [
@@ -443,12 +490,12 @@ export async function setOverride(id: string, rid: string, change: { status: Res
           called: called(c, r),
         },
       ];
-    if (readRunning(c)) return;
     if (change) r.override = { ...change, at: new Date().toISOString() };
     else delete r.override;
     refreshLines(c, r);
     c.approved = undefined;
   });
+  return { report, refused };
 }
 
 /** The ids of the current results a recorded call covers. */
@@ -471,15 +518,25 @@ function refreshLines(c: Report, r: LabResult) {
 }
 
 /** A person rewrites one letter line. It is checked again, and any problem is shown, but a person's words stand. */
-export async function editLine(id: string, group: string, text: string, by: string): Promise<Report> {
-  return updateReport(id, (c) => {
+export async function editLine(id: string, group: string, text: string, by: string): Promise<{ report: Report; refused?: string }> {
+  let refused: string | undefined;
+  const report = await updateReport(id, (c) => {
+    refused = undefined;
+    if (readRunning(c) || letterRunning(c)) {
+      refused = readRunning(c) ? "The report is being read. Edit the letter when the read is done." : "The letter is being drafted. Edit it when it is done.";
+      return;
+    }
     const line = c.letter?.lines.find((l) => l.about === group);
-    if (!line) return;
+    if (!line) {
+      refused = c.letter ? "That part of the letter does not exist." : "Draft the letter first.";
+      return;
+    }
     line.text = text.replace(/\s+/g, " ").trim().slice(0, 1200);
     line.edited = { by, at: new Date().toISOString() };
     recheck(c);
     c.approved = undefined;
   });
+  return { report, refused };
 }
 
 function recheck(c: Report) {
@@ -508,9 +565,19 @@ export async function markLinesRead(id: string, by: string, page: number, read: 
   const key = linesKey(p);
   // A tick counts only for the lines the person saw: if the report was read again since, they read the new lines first.
   if (read && seen !== key) return { error: `The lines on page ${page} changed since this screen loaded. Reload the page and read them again.` };
-  return updateReport(id, (c) => {
+  let refused = "";
+  const out = await updateReport(id, (c) => {
+    refused = "";
+    // A read saves over every tick, so a tick made while it runs would be lost.
+    if (readRunning(c)) {
+      refused = "The report is being read. Tick the pages when the read is done.";
+      return;
+    }
     const now = c.analysis?.unused?.find((x) => x.page === page);
-    if (!now || linesKey(now) !== key) return;
+    if (!now || linesKey(now) !== key) {
+      refused = `The lines on page ${page} changed since this screen loaded. Reload the page and read them again.`;
+      return;
+    }
     const all = { ...(c.linesRead ?? {}) };
     if (read) all[String(page)] = { by, at: new Date().toISOString(), key };
     else {
@@ -519,6 +586,7 @@ export async function markLinesRead(id: string, by: string, page: number, read: 
     }
     c.linesRead = Object.keys(all).length ? all : undefined;
   });
+  return refused ? { error: refused } : out;
 }
 
 export async function approve(id: string, by: string): Promise<Report | { error: string }> {
@@ -527,6 +595,12 @@ export async function approve(id: string, by: string): Promise<Report | { error:
   // The check runs inside the same store update as the approval, so a change made meanwhile is seen.
   const refused = { error: "" };
   const out = await updateReport(id, (c) => {
+    refused.error = "";
+    // A read or a letter in progress would save over the approval.
+    if (readRunning(c) || letterRunning(c)) {
+      refused.error = readRunning(c) ? "The report is being read. Approve it when the read is done." : "The letter is being drafted. Approve it when it is done.";
+      return;
+    }
     const blockers = approvalBlockers(c);
     if (blockers.length) {
       refused.error = blockers.join(" ");

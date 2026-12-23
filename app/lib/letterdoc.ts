@@ -4,7 +4,7 @@
  */
 import type { TestNames } from "./catalog";
 import { longDay } from "./format";
-import { claimFit, NO_RANGE } from "./fit";
+import { claimFit, NO_RANGE, sideShown } from "./fit";
 import { called, effective } from "./status";
 import type { LabResult, Line, Report } from "./types";
 
@@ -47,7 +47,7 @@ export function meansOf(r: LabResult, isCalled: boolean): string {
   if (st === "normal") return f === "inside" ? MEANS.normal : r.override ? `Your care team reviewed this result.${none}` : MEANS.look;
   if (st === "high") return f === "above" ? MEANS.high : `Your care team marked this result high.${none}`;
   if (st === "low") return f === "below" ? MEANS.low : `Your care team marked this result low.${none}`;
-  if (st === "abnormal" && r.override && f === "none") return `Your care team marked this result as not the usual result.${none}`;
+  if (st === "abnormal" && !sideShown(r, st)) return `Your care team marked this result as not the usual result.${none}`;
   return MEANS[st];
 }
 

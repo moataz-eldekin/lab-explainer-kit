@@ -1,6 +1,6 @@
 # Eval results
 
-Live run on the final code, every page read fresh, with the judge. After this run the line checks were changed to catch "not ready" said about a result that needs a look (the one line the judge did not support); that change touches no status.
+Live run before round 8 (before commit 4de0aa6), every page read fresh, with the judge. The line checks changed after this run, in rounds 7 and 8. After this run the line checks were changed to catch "not ready" said about a result that needs a look (the one line the judge did not support); that change touches no status.
 
 Run 2026-12-23 12:12, set: charts, fresh. 3 of 8 reports pass.
 

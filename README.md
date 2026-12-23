@@ -2,6 +2,8 @@
 
 An open-source app that reads a patient's lab report, checks every result against the range the lab printed, puts critical results first, and drafts a plain-language letter that a clinician edits and approves. Built on the [Sully API](https://sully.ai/api). [Sully Text to JSON](https://docs.sully.ai/text-to-json.md) pulls every result row with its page and exact words. Plain code decides each status: **In range, High, Low, Abnormal, Critical, Not ready or Needs a look**. "In range" means only that the value is inside the range printed on this report: it does not mean nothing is wrong. [Sully M1](https://docs.sully.ai/sully-m1.md) writes the words: one line per group of results for the patient, and one line per result for the care team. Plain code checks every line.
 
+On ordinary letterhead, expect every result to go to a person: 0 of 185 clean results in our last probe came out In range.
+
 **Try it:** live demo and video walkthrough coming soon.
 
 **The AI never decides whether a result is in range.** It reads and it writes. The status comes from plain code and the words on the page. The app sends nothing and places no orders.
@@ -17,7 +19,7 @@ An open-source app that reads a patient's lab report, checks every result agains
 3. **Decide each status in plain code.** Every row is looked up on its page. Pages about another patient are left out, and text that gives an AI instructions is ignored. Plain code reads the value and the printed range from the row itself, compares them, and checks the lab's flag. A result is **In range** only when plain code knows the test and every word on the row and its note, the value is inside the printed range in the same unit, and the flag agrees.
 4. **Critical first.** A result is **Critical** when the lab marks it critical, panic, HH or LL, or when it crosses a limit in [`config/critical.json`](app/config/critical.json). Those limits are samples: set your own lab's list. **While a Critical result has no recorded call, no letter is drafted.** The page says "Call the patient first", and the clinician records the call before a letter can be made.
 5. **Write the words.** M1 gets plain code's facts for each result (test, value, unit, printed range, status, earlier value) and never the pages. It writes one line per group for the patient, at a grade 6 to 8 reading level, and one line per result for the care team. Plain code checks every line: every number must be in the facts, every result that is not normal must be named with its status, no diagnosis, no advice, no reassurance, no test that is not in the report, and the reading level is worked out in code. No line may say a person called, told or did something unless the record holds it, and every word about a range must match the value and the printed range. If a line fails, M1 gets one rewrite. A line that still fails is replaced by plain code's own wording, which passes the same checks.
-6. **Review and approve.** Click a page number to see the row highlighted on its page. Change any status, with a reason. Read **Lines the app did not use**: every line on each page that is not a result row, word for word, and tick each page, including any page left out whole. Edit any line of the letter, add your own note, and approve. A status changed by hand throws the whole letter away and clears its approval, so it is drafted again from the new facts. A result that needs a look must be decided first, every Critical result needs its own recorded call, and every page must be ticked. Until approval, copied and printed letters say "DRAFT, NOT APPROVED".
+6. **Review and approve.** Click a page number to see the row highlighted on its page. Change any status, with a reason. Read **Lines the app did not use**: every line on each page that is not a result row, word for word, and tick each page, including any page left out whole. Edit any line of the letter, add your own note, and approve. A status changed by hand throws the whole letter away and clears its approval, so it is drafted again from the new facts. A result that needs a look must be decided first, every Critical result needs a recorded call that covers it, and every page must be ticked. Until approval, copied and printed letters say "DRAFT, NOT APPROVED".
 7. **Export.** Print the letter (or save it as PDF), copy it, export a FHIR R4 Bundle (a DiagnosticReport with its Observations), or download the worklist across all reports as CSV, with Critical and Needs a look first. Nothing is sent.
 
 <p>
@@ -40,7 +42,7 @@ An open-source app that reads a patient's lab report, checks every result agains
 
 **"In range" means inside the range printed on this report, with every word on the row known. It does not mean nothing is wrong.** The lab may print the wrong range, a note may change what a result means, and a rule may miss a line. In the FHIR export the code stays the HL7 "N" (display "Normal"), with "In range (inside the range printed on this report)" as its text.
 
-**The final guard is a person reading the lines the app did not use.** After each read, the review page lists every line of each page that is not a result row, word for word: letterhead, headers, footers, headings, notes, and the lines the rules treated as page furniture. A page left out whole (another patient, a repeat, a blank page) is listed with all its lines, and needs its tick too. A page with any digit or test name is never called blank. The clinician ticks each page. The server refuses approval until every page is ticked, records who ticked and when, and refuses a tick on lines that changed since the screen loaded. Any new read clears every tick and the approval. Why: six rounds of independent probes each found new slips ([TESTING.md](docs/TESTING.md)). Every rule that calls a line furniture or a harmless note can be wrong.
+**The final guard is a person reading the lines the app did not use.** After each read, the review page lists every line of each page that is not a result row, word for word: letterhead, headers, footers, headings, notes, and the lines the rules treated as page furniture. A page left out whole (another patient, a repeat, a blank page) is listed with all its lines, and needs its tick too. A page with any digit or test name is never called blank. The clinician ticks each page. The server refuses approval until every page is ticked, records who ticked and when, and refuses a tick on lines that changed since the screen loaded. Any new read clears every tick and the approval. Why: six probe rounds by AI reviewers each found new slips ([TESTING.md](docs/TESTING.md)). Every rule that calls a line furniture or a harmless note can be wrong.
 
 ## When it asks a person
 
@@ -115,9 +117,9 @@ Eight made-up sample reports in [`app/test-data/charts/`](app/test-data/charts/)
 | Helen, 74 | An earlier report: A1c went up, LDL went down. A urine culture still pending |
 | Thomas, 66 | A urinalysis with trace protein and 1+ leukocyte esterase. eGFR printed as ">60" |
 
-**On the final code**, run live with every page read fresh on December 23, 2026 by [`app/scripts/eval.py`](app/scripts/eval.py):
+**Live run, before round 8.** The 8 samples were run live with every page read fresh on December 23, 2026 by [`app/scripts/eval.py`](app/scripts/eval.py), before commit 4de0aa6. The line checks changed after that run (rounds 7 and 8), so the live column is not a run of the current code. The demo column replays the recorded pages with the round 8 code and M1 replies recorded again in round 8.
 
-| | Final code, live | Final code, demo replay |
+| | Live run, before round 8 | Demo replay, round 8 code |
 |---|---|---|
 | Statuses that match the answer key | 35 of 80 | 35 of 80 |
 | **Wrong In range** | **0** | **0** |
@@ -126,9 +128,9 @@ Eight made-up sample reports in [`app/test-data/charts/`](app/test-data/charts/)
 | M1 lines the judge did not support | 1 of 109 | not run |
 | Cost | $0.51 with the judge | $0 |
 
-The 45 that differ from the keys all went to a person on purpose: a note anywhere in a report (the lab's call note, a hemolysis note, "CORRECTED RESULT", "Report status: Preliminary", a second MRN) sends every result in it to a person. The one line the judge did not support called Aisha's unreadable hematocrit "not ready" in a care-team line. The line checks now catch that, a change made after this run that touches no status. Replaying every stored live read (946 results, 405 with a key) through the final code gives 0 wrong In range and no critical result in a key missed. Full output: [live](app/eval/RESULTS-charts-final.md), [demo](app/eval/RESULTS-charts-demo-final.md). After round 8 (the "already called" fix and the recheck below), M1's replies for the 8 samples were recorded again live from the cached pages ($0.08, no Text to JSON), and the demo replay was run again: 35 of 80, 0 wrong In range, 0 critical missed, the same as above. The full live eval was not run again.
+The 45 that differ from the keys all went to a person on purpose: a note anywhere in a report (the lab's call note, a hemolysis note, "CORRECTED RESULT", "Report status: Preliminary", a second MRN) sends every result in it to a person. The one line the judge did not support called Aisha's unreadable hematocrit "not ready" in a care-team line. The line checks now catch that, a change made after this run that touches no status. Replaying every stored live read (946 results, 405 with a key) through the round 8 code gives 0 wrong In range and no critical result in a key missed. In round 8 M1's replies for the 8 samples were recorded again live from the cached pages ($0.08, no Text to JSON). The full live eval was not run again. Full output: [live run before round 8](app/eval/RESULTS-charts-final.md), [demo replay, round 8](app/eval/RESULTS-charts-demo-round8.md).
 
-**Six rounds of independent probes.** After each fix, someone who did not write the code wrote fresh pages and lines meant to break it. Every round found slips, and every slip is now an offline test.
+**Six probe rounds.** After each fix, a separate AI reviewer (a fresh Claude session that had not seen the code) wrote pages and lines meant to break it. No clinician and no outside person has reviewed this app. Every round found slips, and every slip is now an offline test.
 
 | Round | Came out In range but should go to a person | Critical values missed | Clean pages: results sent to a person |
 |---|---|---|---|
@@ -139,9 +141,9 @@ The 45 that differ from the keys all went to a person on purpose: a note anywher
 | 5 | 71 probes | 36 | 11 of 68 |
 | Final | 6 singles, 1 stripped page row | 1 | 185 of 185 (23 wrongly Critical) |
 
-After the fixes, on every round's probes: 0 wrong In range apart from the pinned answers and the known limits below, and 0 critical values missed among those a lab mark or a sample limit covers. Clean pages now send 0 of 129 results to a person (round 3), 15 of 131 (round 4), 1 of 68 (round 5) and 185 of 185 (final, none Critical). On the final probe's ordinary letterhead **0 of 185** clean results are In range since round 8: the recheck showed the old letterhead rule let "DO NOT USE FOR MEDICAL DECISIONS" and "Report: 88301-DRAFT" through, and the strict rule that replaced it sends every such report to a person. With the letterhead taken off, 119 of 185 are In range. Expect another probe to find more. That is why a person reads the lines the app did not use. Each round, its causes and its costs: [docs/TESTING.md](docs/TESTING.md).
+After the fixes, on every round's probes: 0 wrong In range apart from the pinned answers and the known limits below, and 0 critical values missed among those a lab mark or a sample limit covers. Clean pages now send 0 of 129 results to a person (round 3), 15 of 131 (round 4), 1 of 68 (round 5) and 185 of 185 (final, none Critical). On the final probe's ordinary letterhead **0 of 185** clean results are In range since round 8: the last AI recheck showed the old letterhead rule let "DO NOT USE FOR MEDICAL DECISIONS" and "Report: 88301-DRAFT" through, and the strict rule that replaced it sends every such report to a person. With the letterhead taken off, 119 of 185 are In range. Expect another probe to find more. That is why a person reads the lines the app did not use. Each round, its causes and its costs: [docs/TESTING.md](docs/TESTING.md).
 
-`npm test` runs 5,394 offline checks and 40 full pages three ways, with no keys and no cost.
+`npm test` runs 5,429 offline checks and 40 full pages three ways, with no keys and no cost.
 
 **This is a smoke test, not validation.** The same team wrote the reports and the answers. Text to JSON does not read a page the same way every time, so runs differ.
 
@@ -154,9 +156,10 @@ After the fixes, on every round's probes: 0 wrong In range apart from the pinned
 - **A misread value that stays plausible is not caught.** PSA 1.28 for a printed 12.8 is In range against <4.0. Only values below the lowest a test takes are caught, for 9 tests.
 - **The critical limits are 8 samples.** An unmarked WBC of 0.4, magnesium of 0.8, CO2 of 8 or creatinine of 11.4 comes out Low or High, not Critical. The lab's own flag is the first signal. Set your lab's list.
 - **On real reports with letterhead or comments, most results go to a person.** Any note sends every result in the report to a person, and on ordinary letterhead every clean result in the final probe did: 185 of 185.
-- **No text rule is complete.** Six rounds of probes each found new slips. The list of lines the app did not use is the final guard, and it works only if a person reads it.
+- **No text rule is complete.** Six probe rounds each found new slips. The list of lines the app did not use is the final guard, and it works only if a person reads it.
 - Only the tests in `config/tests.json` can be In range. Any other test goes to a person.
 - Two MRNs anywhere in a report, even on one page, send the whole report to a person.
+- **Letterhead lines that still pass as furniture.** The last AI recheck found these still go to the list of lines the app did not use without sending results to a person: a lab name made of letterhead words that differs from the read's ("Reference Lab", "Laboratory Reference"), an ID with a check letter or a suffix number ("Specimen: TP448812X", "Accession: 88301-2"), "Page 3 of 2", a place field ("Client: Main Hospital", "Location: Emergency", "Facility: Other Hospital"), and a web address with words in it ("www.example.org/do-not-use"). A person reads them in that list.
 - A result needs the unit the app expects for its test. Add your lab's units to `units` in `config/tests.json`.
 - Trends compare the same test in the same unit with an earlier report you load. Nothing is fetched from your EHR.
 - OCR reads clean typed pages well and faxes less well. A garbled row usually goes to a person, but a garbled number that stays plausible may not. Check scanned pages by eye.

@@ -1791,6 +1791,25 @@ function problemWords(t: string): boolean {
     .filter(Boolean);
   return words.some((w) => NEVER.has(w)) || NOT_READY.some(([re]) => re.test(t)) || CORRECTED.test(t) || PRELIM.test(t) || REPEAT.test(t) || SEE_NOTE.test(t) || saysCritical(t);
 }
+/** Words that never sit in a street or city name on letterhead: "72 hours old on arrival", "1 Do Not Use Way". */
+const NOT_IN_ADDRESS = new Set(
+  "hours hour hrs old arrival arrived received days day minutes do not use void hold release vacant sample specimen tube tubes hemolysed hemolyzed hemolysis withdrawn draft".split(" "),
+);
+/**
+ * A street address in the strict letterhead shape: a number, 1 to 4 capitalised words ending in a street word, an
+ * optional suite, a city of 1 to 3 capitalised words, a US state and a ZIP. No word from NOT_IN_NAME or NOT_IN_ADDRESS.
+ */
+function plainAddress(c: string): boolean {
+  const m = c.match(/^(\d{1,6})\s+([^,]+),\s*(?:((?:suite|ste|room|floor|bldg)\.?\s*[\w-]+),\s*)?([^,]+),\s*([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$/i);
+  if (!m) return false;
+  const street = m[2].trim().split(/\s+/);
+  const city = m[4].trim().split(/\s+/);
+  const capital = (w: string) => /^[A-Z][A-Za-z.'-]*$/.test(w) || /^\d+(?:st|nd|rd|th)$/i.test(w);
+  const clean = (w: string) => !NOT_IN_NAME.has(w.toLowerCase().replace(/[.']/g, "")) && !NOT_IN_ADDRESS.has(w.toLowerCase().replace(/[.']/g, ""));
+  if (street.length < 2 || street.length > 5 || !street.every((w) => capital(w) && clean(w))) return false;
+  if (!STREET.has(street[street.length - 1].toLowerCase().replace(/\.$/, ""))) return false;
+  return city.length <= 3 && city.every((w) => capital(w) && clean(w));
+}
 const STREET = new Set("road rd street st avenue ave boulevard blvd drive dr way lane ln parkway pkwy court ct place pl highway hwy plaza circle cir square sq terrace".split(" "));
 /** A street address: a number, a capitalised street name, a street word, then only a suite, a city, a state and a ZIP. */
 function isAddress(t: string): boolean {
@@ -1799,7 +1818,7 @@ function isAddress(t: string): boolean {
   const words = m[1].split(/\s+/);
   // The street name: 1 to 4 capitalised words, then a street word, then only a suite, a city, a state and a ZIP.
   for (let j = 1; j <= Math.min(4, words.length - 1); j++) {
-    if (!words.slice(0, j).every((w) => /^[A-Z0-9][A-Za-z0-9.'-]*$/.test(w))) break;
+    if (!words.slice(0, j).every((w) => /^[A-Z0-9][A-Za-z0-9.'-]*$/.test(w) && !NOT_IN_ADDRESS.has(w.toLowerCase()) && !NOT_IN_NAME.has(w.toLowerCase()))) break;
     const street = words[j].replace(/[.,]+$/, "");
     if (!STREET.has(street.toLowerCase())) continue;
     const rest = words[j].slice(street.length) + " " + words.slice(j + 1).join(" ");
@@ -1812,7 +1831,7 @@ const CITY = /^[A-Z][A-Za-z .'-]*,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?$/;
 const PHONE = /^(?:(?:tel|telephone|phone|fax)\.?:?\s*)?(?:\(\d{3}\)\s?|\d{3}[\s.-]?)\d{3}[\s.-]?\d{4}$/i;
 const LAB_WORDS = new Set("laboratory laboratories lab labs hospital center centre clinic health healthcare diagnostics pathology portal medicine medical practice physicians associates".split(" "));
 const NOT_IN_NAME = new Set(
-  "call callback called contact phone phoned notify notified paged page see refer repeat send sent received collected drawn draw recollect may be is are was were please if for by to re specimen sample delayed delay transport warm cold room temperature unspun infusion line tube frozen thawed stat value values result results questionable abnormal critical crit high low wrong invalid void voided urgent patient pt error mismatch mismatched duplicate amended corrected correction cancelled canceled recalled retracted disregard ignore replaces replaced preliminary pending misidentified mislabeled unlabeled attention not no unsigned awaiting signature nobody yet failed failure fail unknown none tbd unassigned draft demo training test testing research veterinary vet canine animal quality control proficiency analyzer analyser down instrument malfunction calibration reagent lot unreliable outside accredited accreditation unaccredited suspended license licence accident ignore separated late underfilled tubes exceeded stability plasma serum act now immediate action withdrawn superseded reissued re-issued replacement provisional interim partial amended revised updated version quarantined quarantine unauthorised unauthorized unverified unapproved rejected expired invalidated sample specimen only use reference-only simulated simulation fake dummy mock example placeholder".split(
+  "hold held release released vacant call callback called contact phone phoned notify notified paged page see refer repeat send sent received collected drawn draw recollect may be is are was were please if for by to re specimen sample delayed delay transport warm cold room temperature unspun infusion line tube frozen thawed stat value values result results questionable abnormal critical crit high low wrong invalid void voided urgent patient pt error mismatch mismatched duplicate amended corrected correction cancelled canceled recalled retracted disregard ignore replaces replaced preliminary pending misidentified mislabeled unlabeled attention not no unsigned awaiting signature nobody yet failed failure fail unknown none tbd unassigned draft demo training test testing research veterinary vet canine animal quality control proficiency analyzer analyser down instrument malfunction calibration reagent lot unreliable outside accredited accreditation unaccredited suspended license licence accident ignore separated late underfilled tubes exceeded stability plasma serum act now immediate action withdrawn superseded reissued re-issued replacement provisional interim partial amended revised updated version quarantined quarantine unauthorised unauthorized unverified unapproved rejected expired invalidated sample specimen only use reference-only simulated simulation fake dummy mock example placeholder".split(
     " ",
   ),
 );
@@ -2489,7 +2508,7 @@ export function plainFurniture(t0: string, lab: string | null, repeatedHere: boo
     if (hasTestToken(c) || (c.match(UNIT_RE) ?? []).length) return false;
     if (/^(?:(?:tel|telephone|phone|ph|fax)\.?\s*:?\s*)?(?:(?:\+?1[\s.-]?)?(?:\(\d{3}\)\s?|\d{3}[\s.-]?)\d{3}[\s.-]?\d{4}|\+\d{1,3}(?:[\s.-]?\d{1,4}){2,5})$/i.test(c)) return true;
     if (/^p\.?\s?o\.?\s+box\s+\d{1,6}$/i.test(c)) return true;
-    if (/^\d{1,6}\s+[A-Za-z0-9 .'#-]+,\s*(?:(?:suite|ste|room|floor|bldg)\.?\s*[\w-]+,\s*)?[A-Za-z .'-]+,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?$/.test(c)) return true;
+    if (plainAddress(c)) return true;
     if (/^page\s+\d+\s*(?:of|\/)\s*\d+$/i.test(c)) return true;
     if (/^(?:clia|acc(?:ession)?)(?:\s*(?:#|no\.?|number))?\s*:?\s*(?:\d{2}D\d{7}|[A-Z]{0,3}\d[\d-]*)$/i.test(c) && !/-$/.test(c)) return true;
     // The lab's name: exactly the lab the read found, or printed on 2 or more pages, and only its own or letterhead words.

@@ -1,6 +1,6 @@
 # Eval results
 
-Demo mode on the final code: no Sully request was sent. Text to JSON and M1 answers are replayed from the final live run, and plain code ran on them again. One more line is in plain code's words than live: the care-team line about Aisha's hematocrit, which the new check catches.
+Demo mode on the round 7 code, before round 8: no Sully request was sent. Text to JSON and M1 answers are replayed from the final live run, and plain code ran on them again. One more line is in plain code's words than live: the care-team line about Aisha's hematocrit, which the new check catches.
 
 Run 2026-12-23 12:21, set: charts, fresh. 3 of 8 reports pass.
 

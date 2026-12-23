@@ -94,13 +94,27 @@ async function main() {
   const head = "TEST LAB\nPatient: Alex Doe     DOB: 05/04/1970\nCollected: 11/20/2026\n\n";
   const body = head + rowLines.join("\n");
   const marked = markPages(
-    [body, "POTASSIUM 6.9 HH", body, "", "K 6.9", "Page intentionally left blank"].map((text, i) => ({ n: i + 1, text, role: "current", source: "text", status: "ok" })) as never,
+    [body, "POTASSIUM 6.9 HH", body, "", "K 6.9", "Page intentionally left blank", "K HH", "REACTIVE", "DO NOT USE", "-- . --", "This page intentionally left blank."].map((text, i) => ({
+      n: i + 1,
+      text,
+      role: "current",
+      source: "text",
+      status: "ok",
+    })) as never,
   );
   check("R2 a page holding only POTASSIUM 6.9 HH is read, not called blank", marked[1].status === "ok", marked[1]);
   check("R2 a page holding only K 6.9 is read", marked[4].status === "ok", marked[4]);
   check("R2 an empty page is blank", marked[3].status === "blank");
   check("R2 a page that only says it is blank is blank", marked[5].status === "blank");
   check("R2 a word-for-word repeat is a repeat", marked[2].status === "duplicate");
+  for (const [i, what] of [
+    [6, "K HH"],
+    [7, "REACTIVE"],
+    [8, "DO NOT USE"],
+  ] as const)
+    check(`R2 a page holding only "${what}" is read, not called blank`, marked[i].status === "ok", marked[i]);
+  check("R2 a page of punctuation only is blank", marked[9].status === "blank");
+  check('R2 "This page intentionally left blank." is blank', marked[10].status === "blank");
   const { buildResults } = await import("../lib/results");
   const built = buildResults({ patient: { name: "Alex Doe", dob: "1970-05-04", sex: "female", age: 56 }, pages: marked } as never, [
     {
@@ -295,7 +309,7 @@ async function main() {
   const stale = s.criticalKeys(r);
   const first = await p.recordCall(r.id, "Dr A", "called about potassium", stale);
   check("R5 a call with the Critical results the screen showed is recorded", !first.refused && Boolean(first.report.call), first.refused);
-  r = await p.setOverride(r.id, by(r, "Glucose").id, { status: "critical", reason: "raised after the call", by: "Dr T" });
+  r = (await p.setOverride(r.id, by(r, "Glucose").id, { status: "critical", reason: "raised after the call", by: "Dr T" })).report;
   check("R5 CSV: the covered Critical shows the call that covered it", csvRow(r, "Potassium").includes("Dr A, "), csvRow(r, "Potassium"));
   check("R5 CSV: a Critical raised after the call says No", /"No","No"$/.test(csvRow(r, "Glucose")), csvRow(r, "Glucose"));
   const refused = await p.recordCall(r.id, "Dr B", "called about potassium only", stale);
@@ -316,7 +330,7 @@ async function main() {
   // Status and call changes wait while a read runs.
   r = await mk([Na, Kc, Glu]);
   await p.claim(r.id, "read");
-  const during = await p.setOverride(r.id, by(r, "Glucose").id, { status: "critical", reason: "raised while reading", by: "Dr T" });
+  const during = (await p.setOverride(r.id, by(r, "Glucose").id, { status: "critical", reason: "raised while reading", by: "Dr T" })).report;
   check("R5 a status change while a read runs is refused, not saved over", !by(during, "Glucose").override);
   const callDuring = await p.recordCall(r.id, "Dr T", "called", s.criticalKeys(r));
   check("R5 a call while a read runs is refused", Boolean(callDuring.refused) && !callDuring.report.call);
@@ -328,7 +342,7 @@ async function main() {
     await p.claim(x.id, "read");
     const reading = p.runRead(x.id);
     await new Promise((z) => setTimeout(z, d));
-    const o = await p.setOverride(x.id, g, { status: "critical", reason: "ketotic, on SGLT2", by: "Dr T" });
+    const o = (await p.setOverride(x.id, g, { status: "critical", reason: "ketotic, on SGLT2", by: "Dr T" })).report;
     const applied = Boolean(by(o, "Glucose").override);
     await reading;
     x = (await st.getReport(x.id))!;
@@ -336,11 +350,46 @@ async function main() {
   }
   check("R5 a raise made during a read is either refused or kept, never lost (14 tries)", lost === 0, `${lost} of 14 lost`);
 
+  // A read and a status change sent together, 40 times: never "changed" without the change, never an audit entry without it.
+  let silent = 0;
+  let orphanAudit = 0;
+  let refusedCount = 0;
+  for (let i = 0; i < 40; i++) {
+    let x = await mk([Na, Kc, Glu]);
+    const g = by(x, "Glucose").id;
+    const [, o] = await Promise.all([p.claim(x.id, "read").then((ok) => (ok ? p.runRead(x.id) : undefined)), p.setOverride(x.id, g, { status: "critical", reason: "ketotic, on SGLT2", by: "Dr T" })]);
+    x = (await st.getReport(x.id))!;
+    const audits = (x.audit ?? []).filter((e) => e.result === g).length;
+    const kept = s.effective(by(x, "Glucose")) === "critical";
+    if (o.refused) refusedCount++;
+    if (!o.refused && !kept) silent++;
+    if (audits !== (o.refused ? 0 : 1)) orphanAudit++;
+  }
+  check("R5 sent together with a read 40 times: no answer of changed without the change", silent === 0, `${silent} of 40 (${refusedCount} refused)`);
+  check("R5 sent together with a read 40 times: an audit entry only with the change", orphanAudit === 0, `${orphanAudit} of 40`);
+  // Every other write refuses, and says so, while a read runs.
+  {
+    const x = await mk([Na, Glu]);
+    const u = x.analysis!.unused!.find((v) => v.lines.length);
+    await p.claim(x.id, "read");
+    const t = u ? await p.markLinesRead(x.id, "Dr T", u.page, true, s.linesKey(u)) : { error: "no lines" };
+    check("R5 a tick while a read runs is refused", "error" in t, t);
+    const ap = await p.approve(x.id, "Dr T");
+    check("R5 approval while a read runs is refused", "error" in ap && /being read/.test(ap.error), ap);
+    const ed = await p.editLine(x.id, "Blood sugar", "Your blood sugar was high.", "Dr T");
+    check("R5 a letter edit while a read runs is refused", Boolean(ed.refused), ed.refused);
+    const cl = await p.claimStep(x.id, "letterStep");
+    check("R5 the letter does not start while a read runs", !cl.ok && /being read/.test(cl.refused ?? ""), cl);
+    await p.runRead(x.id);
+    const bad = await p.editLine(x.id, "No such group", "Text.", "Dr T");
+    check("R5 an edit to a part of the letter that does not exist is refused", Boolean(bad.refused), bad.refused);
+  }
+
   // In range is never offered outside the printed range.
   r = await mk([Na, Kc]);
   await p.recordCall(r.id, "Dr T", "called about potassium", s.criticalKeys(r));
   check("R5 In range is refused for 6.8 against 3.5-5.1", Boolean(s.inRangeRefusal(by(r, "Potassium"), "normal")));
-  r = await p.setOverride(r.id, by(r, "Potassium").id, { status: "normal", reason: "a full reason of more than twenty characters", by: "Dr T" });
+  r = (await p.setOverride(r.id, by(r, "Potassium").id, { status: "normal", reason: "a full reason of more than twenty characters", by: "Dr T" })).report;
   check("R5 the store refuses it too", s.effective(by(r, "Potassium")) === "critical");
   check("R5 High is allowed for it", !s.inRangeRefusal(by(r, "Potassium"), "high"));
 
@@ -351,7 +400,7 @@ async function main() {
   await tick(r.id);
   const ap = await p.approve(r.id, "Dr T");
   check("R5 setup: a drafted and approved letter", Boolean(r.letter) && !("error" in ap), ap);
-  r = await p.setOverride(r.id, by(r, "Glucose").id, { status: "low", reason: "misread, 63", by: "Dr T" });
+  r = (await p.setOverride(r.id, by(r, "Glucose").id, { status: "low", reason: "misread, 63", by: "Dr T" })).report;
   check("R5 a status change by hand throws the letter away", !r.letter);
   check("R5 and clears the approval", !r.approved);
   await p.claim(r.id, "letterStep");
@@ -362,7 +411,7 @@ async function main() {
   // A Critical lowered after its call: no line claims a call or a side the numbers do not show.
   r = await mk([Na, Kc]);
   await p.recordCall(r.id, "Dr T", "called about potassium", s.criticalKeys(r));
-  r = await p.setOverride(r.id, by(r, "Potassium").id, { status: "high", reason: "rechecked, haemolysed", by: "Dr T" });
+  r = (await p.setOverride(r.id, by(r, "Potassium").id, { status: "high", reason: "rechecked, haemolysed", by: "Dr T" })).report;
   await p.claim(r.id, "letterStep");
   r = (await p.runLetter(r.id))!;
   const issues = [...(r.letter?.issues ?? []), ...(r.analysis?.teamIssues ?? [])].filter((i) => i.check === "action" || i.check === "range");
@@ -438,6 +487,57 @@ async function main() {
       const expect = want === "preliminary" && approved ? "final" : want;
       check(`R6 FHIR: "${value}"${approved ? " (approved)" : ""} is ${expect}`, obs.status === expect, obs.status);
     }
+  }
+  // High, Low or Abnormal set by a person on a value inside its range: only the person's decision, never "not the usual",
+  // "the lab expects" or a side of the range, in the sentence, the compact line, the table, M1's facts, the team line and FHIR.
+  {
+    const inside = cases[0][1];
+    const OFF = /not the (?:usual|expected) result|the lab expects|higher than|lower than|above the|below the/i;
+    const strip = (t: string) => t.replace(/(?:your care team|the care team) marked [^.;]*?as not the usual results?/gi, " ");
+    for (const status of ["high", "low", "abnormal"] as ResultStatus[]) {
+      const r6 = { ...inside, override: { status, reason: "a person's decision", by: "Dr T", at: "" } } as LabResult;
+      const sentence = L.fallbackSentence(r6);
+      check(`R6 inside, hand-set ${status}: the letter sentence is the person's decision`, /Your care team marked this result/.test(sentence) && !OFF.test(strip(sentence)), sentence);
+      const many = Array.from({ length: 6 }, (_, i) => ({ ...r6, id: `R${i + 1}`, test: ["Potassium", "Sodium", "Chloride", "Calcium", "Glucose", "Creatinine"][i] }) as LabResult);
+      const compact = L.fallbackGroup(many);
+      check(`R6 inside, hand-set ${status}: the compact line is the person's decision`, /Your care team marked/.test(compact) && !OFF.test(strip(compact)), compact);
+      const means = meansOf(r6, false);
+      check(`R6 inside, hand-set ${status}: the table says the care team marked it`, /Your care team marked this result/.test(means) && !OFF.test(strip(means)), means);
+      const fact = JSON.stringify(L.factOf(r6));
+      check(
+        `R6 inside, hand-set ${status}: M1's fact is the person's decision`,
+        /marked [^"]*by the care team/.test(fact) && !/not the result the lab expects|(?:above|below) the printed range/.test(fact),
+        fact,
+      );
+      const team = L.fallbackTeam(r6);
+      check(`R6 inside, hand-set ${status}: the team line quotes the status set by a clinician`, /set by a clinician/.test(team) && !OFF.test(team), team);
+      const rep = {
+        id: "0f0e0d0c-0b0a-4908-8706-050403020997",
+        title: "t",
+        patient: { name: "Alex Doe", sex: "female", age: 56 },
+        analysis: { results: [r6], collected: null },
+        updatedAt: "",
+      } as unknown as Report;
+      const obs = toFhirBundle(rep).entry.find((e) => e.resource.resourceType === "Observation")!.resource as { interpretation?: Array<{ text: string }> };
+      check(`R6 inside, hand-set ${status}: FHIR says a person set it`, /set by Dr T; the numbers do not show it/.test(obs.interpretation?.[0]?.text ?? ""), obs.interpretation?.[0]?.text);
+    }
+    const ab = { ...inside, override: { status: "abnormal" as ResultStatus, reason: "a person's decision", by: "Dr T", at: "" } } as LabResult;
+    for (const text of [
+      "Your potassium was 4.2 mmol/L. This is not the usual result.",
+      "Your potassium was 4.2 mmol/L. The lab expects 3.5-5.1.",
+      "Your potassium was 4.2 mmol/L, not the expected result.",
+      "Your potassium was 4.2 mmol/L, which is not what the lab expects.",
+    ]) {
+      const iss = ck.checkLine({ line: { about: "g", text, fallback: false }, results: [ab], part: "letter", dates: [ab.collected], calledIds: new Set() });
+      check(
+        `R6 blocked for a value inside its range: "${text}"`,
+        iss.some((i) => i.check === "range"),
+        iss,
+      );
+    }
+    const ok = "Your potassium was 4.2 mmol/L. Your care team marked this result as not the usual result.";
+    const okIss = ck.checkLine({ line: { about: "g", text: ok, fallback: false }, results: [ab], part: "letter", dates: [ab.collected], calledIds: new Set() });
+    check(`R6 allowed: "${ok}"`, !okIss.length, okIss);
   }
   // False claims are blocked.
   const b12 = { ...cases[3][1], override: { status: "normal" as ResultStatus, reason: "fine for her", by: "Dr T", at: "" } };

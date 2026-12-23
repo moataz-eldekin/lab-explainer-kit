@@ -131,6 +131,10 @@ const RANGE_BELOW = new RegExp(String.raw`\b(?:below|lower than|under|beneath)\s
 const RANGE_OUTSIDE = new RegExp(String.raw`\b(?:outside(?:\s+of)?|out of)\s+(?:the\s+|your\s+|its\s+)?(?:[\w']+\s+){0,3}${RANGE_NOUN}\b`, "i");
 const RANGE_WORD = new RegExp(String.raw`\b${RANGE_NOUN}\b`, "i");
 const NO_RANGE_SAID = /\bno (?:reference )?range (?:is|was) printed(?: on (?:your|the|this) report)?\.?/gi;
+/** "Not the usual result", "the lab expects 3.5-5.1": a claim that the value is off what the lab expects. */
+const NOT_EXPECTED = /\bnot (?:the|what the lab) (?:usual|expected|result the lab expects)\b|\bnot what the lab expects\b|\bthe lab expects\b|\bunexpected\b/i;
+/** "Your care team marked this result as not the usual result": a person's decision, not a claim about the numbers. */
+const MARKED_AS = /\b(?:your care team|the care team|a clinician) marked [^.;]*?\bas not the usual results?\b/gi;
 /** Words that say a status. Used to catch the wrong status on a result. */
 const SAYS_HIGH = /\b(?:high|higher|above|elevated|raised)\b/i;
 const SAYS_LOW = /\b(?:low|lower|below|decreased|reduced)\b/i;
@@ -373,8 +377,9 @@ export function checkLine({ line, results, part, dates = [], calledIds = new Set
       for (const clause0 of s.replace(/"[^"]*"|\u201c[^\u201d]*\u201d/g, " ").split(/[,;:]|\s(?:and|but|while|whereas)\s/i)) {
         const here = namedExactly(clause0, results);
         if (here.length) last = here;
-        const clause = clause0.replace(NO_RANGE_SAID, " ");
+        const clause = clause0.replace(NO_RANGE_SAID, " ").replace(MARKED_AS, " ");
         const claims: Array<[RegExp, (f: string) => boolean, string]> = [
+          [NOT_EXPECTED, (f) => f !== "inside", "it is not what the lab expects"],
           [RANGE_INSIDE, (f) => f === "inside", "inside the range"],
           [RANGE_ABOVE, (f) => f === "above", "above the range"],
           [RANGE_BELOW, (f) => f === "below", "below the range"],

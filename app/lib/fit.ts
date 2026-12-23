@@ -39,5 +39,19 @@ export function claimFit(r: LabResult): Fit {
   return r.status === "normal" ? "inside" : r.status === "high" ? "above" : r.status === "low" ? "below" : "unknown";
 }
 
+/**
+ * The numbers show the side this status claims: High above the range, Low below it, Abnormal outside it (or, with no
+ * person's change, a word result plain code judged). A status a person set that the numbers do not show is worded as the
+ * person's decision ("Your care team marked this result ..."), never as a claim about the range.
+ */
+export function sideShown(r: LabResult, st: string): boolean {
+  const f = claimFit(r);
+  if (st === "high") return f === "above";
+  if (st === "low") return f === "below";
+  if (st === "abnormal") return f === "above" || f === "below" || (!r.override && f !== "inside");
+  if (st === "normal") return f === "inside";
+  return true;
+}
+
 /** Words for a status set by a person when no range is printed: no sentence about a range, only the stored decision. */
 export const NO_RANGE = "No range is printed on your report.";

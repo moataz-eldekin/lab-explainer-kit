@@ -1,5 +1,7 @@
 # Eval results
 
+Demo mode on the round 8 code: no Sully request was sent. The pages are replayed from the live run before round 8, and M1's replies from the round 8 re-record.
+
 Run 2026-12-23 13:00, set: charts, fresh. 3 of 8 reports pass.
 
 - Right statuses: 35 of 80

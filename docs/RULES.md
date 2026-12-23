@@ -73,7 +73,7 @@ Anything else is a note and sends every result in the report to a person: "DO NO
 
 ## Pages the app leaves out
 
-A page is left out whole when it is about another patient, repeats another page, or is blank. A page is blank only when it has no digit and no test name: a page holding only "POTASSIUM 6.9 HH" is read like the others or sent to a person, never called blank. Every left-out page is listed in **Lines the app did not use** with all its lines, and approval needs its tick.
+A page is left out whole when it is about another patient, repeats another page, or is blank. A page is blank only when it has no letter or digit at all, or says only that it was left blank ("This page intentionally left blank"). A page holding only "POTASSIUM 6.9 HH", "K HH", "REACTIVE" or "DO NOT USE" is read like the others, never called blank. Every left-out page is listed in **Lines the app did not use** with all its lines, and approval needs its tick.
 
 Every MRN on each page is compared. Two different MRNs on one page, or an MRN that differs from another page's, send the whole report to a person.
 
@@ -83,6 +83,7 @@ Plain code checks every line M1 writes, and every line it writes itself, before 
 
 - **No claim that a person did something** unless the record holds it. The care team's lines never say anyone was called, phoned, told, notified, informed, contacted, reached or is aware, and never say anything was done or arranged (a redraw ordered, a repeat scheduled). The screen shows the recorded call from plain code, so a line written before a call never goes stale. In the letter, the only claim allowed is "we called you" about a Critical that a recorded call covers. A line that fails gets one rewrite, then plain code's own line.
 - **Every word about a range matches the numbers.** "Inside", "within", "above", "below", "outside" or "usual range" is allowed only when the result has a printed range and the value sits there. With no printed range, a status a person set reads "Your care team reviewed this result. No range is printed on your report." (In range), "Your care team marked this result high." (High, Low, Abnormal the same way), never a side of a range. The same holds for the letter's table, the print view, "Copy text", the care team lines and the FHIR text.
+- **A status a person set that the numbers do not show is worded as the person's decision.** High, Low or Abnormal set by hand on a value inside its range reads "Your care team marked this result high" (or low, or "as not the usual result"), never "not the usual result", "not the expected result" or "the lab expects 3.5-5.1"; the range check blocks those for a value inside its range. FHIR adds "set by <name>; the numbers do not show it".
 - **In range is refused** for a value outside its printed range, on the screen and on the server.
 
 ## Lowering a Critical
@@ -101,5 +102,5 @@ A Critical from a limit or a lab flag can be lowered only after a recorded call 
 - **No letter while a Critical has no call.** The app refuses to draft, print or approve a letter while any Critical result has no recorded call.
 - **The letter matches the statuses.** A letter remembers the facts it was drafted from (every result's status and whether it was called). If a status changes while it is drafted, the draft is thrown away. If a status changes later (by hand, or in a reread, for example after a config change), the whole letter is thrown away and its approval is cleared, so no line written from old facts stays. It must be drafted again. The care team line for a result changed by hand is replaced by plain code's line.
 - **Every line read.** Every page with lines the app did not use needs an "I read these lines" tick. A page left out whole (another patient, a repeat, a blank page) is listed with all its lines and needs its own tick.
-- **Approval is checked inside the write.** The blockers are checked inside the same store update that approves, so two clicks cannot slip past each other.
-- **Draft until approved.** "Copy text" and the printed page carry "DRAFT, NOT APPROVED" until the letter is approved, and the FHIR export marks every observation "preliminary" until then.
+- **Every write is checked inside the write.** A status change, a call, a tick, an approval, a letter edit and the start of a letter check their rules inside the same store update that writes them, so two clicks cannot slip past each other. A refusal is a 409 that changes nothing (no status, no audit entry), and the screen then loads the report again.
+- **Draft until approved.** "Copy text" and the printed page carry "DRAFT, NOT APPROVED" until the letter is approved, and the FHIR export marks every observation "preliminary" until then, with two exceptions: a result that is not ready because it is pending or in progress is "registered", and one that was cancelled or not performed is "cancelled".

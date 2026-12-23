@@ -137,7 +137,7 @@ async function main() {
   check("G1 letter drafted after the call", Boolean(r.letter));
   check("G1 the letter says we called about the covered result", /We called you about this/.test(docOf(r)));
   await tick(r.id);
-  r = await p.setOverride(r.id, byTest(r, "Glucose").id, { status: "critical", reason: "patient on SGLT2, ketotic", by: "Dr T" });
+  r = (await p.setOverride(r.id, byTest(r, "Glucose").id, { status: "critical", reason: "patient on SGLT2, ketotic", by: "Dr T" })).report;
   check("G1 a new Critical after the call blocks again", s.letterBlocked(r), s.approvalBlockers(r).join(" "));
   check("G1 the old letter is thrown away", !r.letter);
   check("G1 approval refused", !approved(await p.approve(r.id, "Dr T")));
@@ -173,7 +173,9 @@ async function main() {
     await tick(r.id);
     const a = await p.approve(r.id, "Dr T");
     const line = f.letter?.lines.find((l) => l.about === sod.group)?.text;
-    if (approved(a) && line && !/low/i.test(line)) stale++;
+    // The change is refused while the letter is drafted (409, nothing written), or applied and the letter thrown away.
+    const sodLow = s.effective(f.analysis!.results.find((x) => x.id === sod.id)!) === "low";
+    if (approved(a) && line && sodLow && !/low/i.test(line)) stale++;
     r = await mk([page([Na, K, Glu])]);
     await p.claim(r.id, "letterStep");
     await Promise.all([p.runLetter(r.id), p.setOverride(r.id, r.analysis!.results[0].id, { status: "critical", reason: "x reason", by: "Dr T" })]);
@@ -240,10 +242,10 @@ async function main() {
   let kr = byTest(r, "Potassium");
   check("G7 potassium 6.8 is Critical by a limit", kr.criticalBy === "limit", String(kr.criticalBy));
   check("G7 a short reason does not lower a limit Critical", Boolean(s.lowerCriticalRefusal(r, kr, "high", "lab error")));
-  r = await p.setOverride(r.id, kr.id, { status: "high", reason: "lab error", by: "Dr T" });
+  r = (await p.setOverride(r.id, kr.id, { status: "high", reason: "lab error", by: "Dr T" })).report;
   check("G7 the pipeline refuses it too", s.effective(byTest(r, "Potassium")) === "critical");
   check("G7 a full reason lowers it", !s.lowerCriticalRefusal(r, kr, "high", "hemolyzed sample, lab confirmed on the phone"));
-  r = await p.setOverride(r.id, kr.id, { status: "high", reason: "hemolyzed sample, lab confirmed on the phone", by: "Dr T" });
+  r = (await p.setOverride(r.id, kr.id, { status: "high", reason: "hemolyzed sample, lab confirmed on the phone", by: "Dr T" })).report;
   check("G7 lowered, and in the audit log", s.effective(byTest(r, "Potassium")) === "high" && r.audit?.some((x) => x.result === kr.id && x.to === "high" && x.from === "critical") === true);
   r = await mk([page([Na, Kc])]);
   kr = byTest(r, "Potassium");

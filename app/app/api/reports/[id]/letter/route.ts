@@ -1,7 +1,7 @@
 import { after, NextResponse } from "next/server";
 import { requireReportAccess } from "@/lib/auth";
 import { errorResponse, readJsonBody } from "@/lib/http";
-import { claim, editLine, runLetter, setPersonalNote } from "@/lib/pipeline";
+import { claimStep, editLine, runLetter, setPersonalNote } from "@/lib/pipeline";
 import { letterBlocked } from "@/lib/status";
 import { getReport } from "@/lib/store";
 
@@ -18,7 +18,9 @@ export async function POST(_request: Request, ctx: RouteContext<"/api/reports/[i
       { title: "Call the patient first", message: "A critical result needs a recorded call that covers it. Call the patient, then record the call. Then the letter can be drafted." },
       409,
     );
-  if (!(await claim(rep.id, "letterStep"))) return errorResponse({ title: "Already running", message: "The letter is already being written." }, 409);
+  // Checked again under the store's lock: a status may have changed since the checks above.
+  const claimed = await claimStep(rep.id, "letterStep");
+  if (!claimed.ok) return errorResponse({ title: "Not now", message: claimed.refused ?? "The letter is already being written." }, 409);
   after(() => runLetter(rep.id));
   return NextResponse.json({ report: await getReport(rep.id) });
 }
@@ -31,6 +33,7 @@ export async function PUT(request: Request, ctx: RouteContext<"/api/reports/[id]
   if (!body) return errorResponse({ title: "Check the form", message: "Send JSON." });
   if (typeof body.personalNote === "string") return NextResponse.json({ report: await setPersonalNote(access.report.id, body.personalNote) });
   if (typeof body.group !== "string" || typeof body.text !== "string" || !body.text.trim()) return errorResponse({ title: "Check the form", message: "Send the group and the new text." });
-  if (!access.report.letter) return errorResponse({ title: "No letter", message: "Draft the letter first." }, 409);
-  return NextResponse.json({ report: await editLine(access.report.id, body.group, body.text, access.user.name) });
+  const out = await editLine(access.report.id, body.group, body.text, access.user.name);
+  if (out.refused) return errorResponse({ title: "Not changed", message: out.refused }, 409);
+  return NextResponse.json({ report: out.report });
 }
